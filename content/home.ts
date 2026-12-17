@@ -17,6 +17,7 @@ import type {
   MediaAsset,
   MetricData,
   Milestone,
+  NavChild,
   NavItem,
   NewsItem,
   Partner,
@@ -75,15 +76,8 @@ export const navigation: NavItem[] = [
   { label: "Site Tour", href: "/site-tour" },
   { label: "News", href: "/news" },
   { label: "Blogs", href: "/blogs" },
-  // client round 7: the Path Group tab sits last, just before the Enquire button
-  {
-    label: "Path Group",
-    href: "/path-group",
-    children: [
-      { label: "Highlight", href: "/path-group#highlight", note: "31 years · 18 states · 6,500 lane km" },
-      { label: "About Path", href: "/path-group#about", note: "Our story, mission and verticals" },
-    ],
-  },
+  // client round 7: this tab sits last, just before the Enquire button. Round 10: "Path Group" is now "About", with no dropdown.
+  { label: "About", href: "/path-group" },
 ];
 
 export const hero = {
@@ -110,10 +104,10 @@ export const scale = {
   metric: { value: 400, unit: "Acres", label: "400-acre integrated development" } satisfies MetricData,
   result: ["Integrated", "Logistics", "Ecosystem"],
   nodes: [
-    { id: "location", icon: "crosshair", label: "Location", text: "Strategic Dobbaspet, Bengaluru location", href: "#connectivity", image: "/client/345.webp" },
-    { id: "connectivity", icon: "network", label: "Connectivity", text: "Road + Rail + Air + Ports", href: "#connectivity", image: "/client/image-1729245560924.webp" },
-    { id: "ecosystem", icon: "warehouse", label: "Ecosystem", text: "Warehousing + Dry Port + Logistics + Commercial", href: "#explore", image: "/client/image-1729245699855.webp" },
-    { id: "legacy", icon: "legacy", label: "Legacy", text: "PATH Group's infrastructure experience", href: "#path-group", image: "/client/image-1729245444632.webp" },
+    { id: "location", icon: "crosshair", label: "Location", text: "Strategic Dobbaspet, Bengaluru location", image: "/client/345.webp" },
+    { id: "connectivity", icon: "network", label: "Connectivity", text: "Road + Rail + Air + Ports", image: "/client/image-1729245560924.webp" },
+    { id: "ecosystem", icon: "warehouse", label: "Ecosystem", text: "Warehousing + Dry Port + Logistics + Commercial", image: "/client/image-1729245699855.webp" },
+    { id: "legacy", icon: "legacy", label: "Legacy", text: "PATH Group's infrastructure experience", image: "/client/image-1729245444632.webp" },
   ] satisfies ScaleNode[],
 };
 
@@ -232,6 +226,11 @@ export const milestones: Milestone[] = [
 export const statusLastUpdated: string | null = null;
 
 export const pathGroup = {
+  /** The "On this page" links of the About PATH page. */
+  onPage: [
+    { label: "Highlight", href: "/path-group#highlight" },
+    { label: "About Path", href: "/path-group#about" },
+  ] satisfies NavChild[],
   headline: { from: "From building infrastructure", to: ["To connecting", "India's *supply chains*"] },
   /** The four figures the client gave in round 5: 31 years · 18 states · 6,500 lane km · approximately 6,000 workforce. */
   metrics: [
@@ -375,15 +374,19 @@ export const glance: (MetricData & { id: string; zone: string })[] = [
   { id: "bonded", zone: "icd", prefix: "~", value: 0.78, decimals: 2, unit: "Mn sq. ft.", label: "of customs-bonded infrastructure" },
 ];
 
-/** §05.5 — the client's own renders (pathlogicity.com), shown as a pinned horizontal gallery. Illustrative. */
+/**
+ * §05.5 — the client's own renders (pathlogicity.com), shown on the drawing-to-render stage. Illustrative.
+ * "Grade-A warehousing" and "Solar roofs, green belts" were the same image file (image-1729245154858 = …699855), so round 10
+ * shows it once with both captions. If the client has a separate solar render, add it back as its own entry.
+ */
 const render = (src: string, alt: string): MediaAsset => ({ slot: "Render", spec: "Client render · 16:10", src, alt });
+const sketch = (name: string) => `/client/renders-sketch/${name}.webp`;
 export const renders: GalleryItem[] = [
-  { id: "gate", title: "The entry gate", caption: "Arrival from the approach road", media: render("/client/image-1729245469753.webp", "Render of the Path Logicity entry gate") },
-  { id: "icd", title: "Container yard & ICD", caption: "Gantry cranes at the inland container depot", media: render("/client/image-1729245560924.webp", "Render of the container yard with gantry cranes") },
-  { id: "aerial", title: "Rail terminal & warehousing", caption: "The park from above", media: render("/client/image-1720613648983.webp", "Aerial render of Path Logicity with the rail terminal") },
-  { id: "warehousing", title: "Grade-A warehousing", caption: "5.2 million sq. ft. total warehousing area", media: render("/client/image-1729245699855.webp", "Render of Grade-A warehousing rows") },
-  { id: "green", title: "Solar roofs, green belts", caption: "Sustainability built into the layout", media: render("/client/image-1729245154858.webp", "Render of warehouses with rooftop solar and green belts") },
-  { id: "plan", title: "The master plan", caption: "Official layout of the park", media: render("/client/image-1731136566206.webp", "Official Path Logicity master plan"), fit: "contain" },
+  { id: "aerial", title: "Rail terminal & warehousing", caption: "The park from above", media: render("/client/image-1720613648983.webp", "Aerial render of Path Logicity with the rail terminal"), sketch: sketch("aerial") },
+  { id: "gate", title: "The entry gate", caption: "Arrival from the approach road", media: render("/client/image-1729245469753.webp", "Render of the Path Logicity entry gate"), sketch: sketch("gate") },
+  { id: "icd", title: "Container yard & ICD", caption: "Gantry cranes at the inland container depot", media: render("/client/image-1729245560924.webp", "Render of the container yard with gantry cranes"), sketch: sketch("icd") },
+  { id: "warehousing", title: "Grade-A warehousing", caption: "5.2 million sq. ft. total warehousing area · solar roofs and green belts", media: render("/client/image-1729245699855.webp", "Render of Grade-A warehousing rows with rooftop solar and green belts"), sketch: sketch("warehousing") },
+  { id: "plan", title: "The master plan", caption: "Official layout of the park", media: render("/client/image-1731136566206.webp", "Official Path Logicity master plan"), sketch: sketch("plan"), fit: "contain" },
 ];
 
 /**

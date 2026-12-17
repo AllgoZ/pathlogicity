@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { Homepage } from "@/lib/content";
 import { gsap, MQ, ScrollTrigger } from "@/lib/motion/gsap";
@@ -25,7 +24,7 @@ export function ScaleIndex({ data }: { data: Homepage["scale"] }) {
   const [active, setActive] = useState<string | null>(null);
   // Client round 9: the previews used to appear only on hover. On desktop the list now holds the screen for a moment and the
   // previews open ONE AT A TIME as the visitor scrolls: the first opens, closes as the second opens, and so on (each lights
-  // its branch); after the fourth the page moves on. Scrolling back reverses it. The pointer (or keyboard focus) still shows
+  // its branch); after the fourth the page moves on. Scrolling back reverses it. The pointer still shows
   // the row it is on. Phones get each photo inline instead (below); reduced motion keeps the original hover-only previews.
   const paused = useRef(false);
   const [hover, setHover] = useState<string | null>(null);
@@ -108,12 +107,12 @@ export function ScaleIndex({ data }: { data: Homepage["scale"] }) {
         pin: true,
         anticipatePin: 1,
         invalidateOnRefresh: true,
-        refreshPriority: 1, // measured before the pins further down the page (Renders), which sit on top of this one's scroll space
+        refreshPriority: 1, // measured first: everything further down the page sits on top of this pin's scroll space
         onUpdate: (self) => sync(self.progress),
         onRefresh: (self) => sync(self.progress),
       });
-      // this pin adds scroll space ABOVE every later section; the ones measured before it existed (the Renders pin) would
-      // start 1.4 screens too early and leave a blank stretch after they release, so re-measure everything once
+      // this pin adds scroll space ABOVE every later section; triggers measured before it existed would fire 1.4 screens too
+      // early, so re-measure everything once
       const raf = requestAnimationFrame(() => ScrollTrigger.refresh());
       return () => cancelAnimationFrame(raf);
     });
@@ -183,12 +182,10 @@ export function ScaleIndex({ data }: { data: Homepage["scale"] }) {
         <ul ref={list} data-nodes className="relative border-l border-ink/10 lg:border-l-0" onMouseLeave={give}>
           {data.nodes.map((n, i) => (
             <li key={n.id} data-node={n.id} className="border-b border-ink/10 first:border-t lg:first:border-t-0 lg:last:border-b-0">
-              <Link
-                href={n.href}
+              {/* client round 10: the points do not redirect. They are plain blocks; the pointer still shows a row's preview */}
+              <div
                 data-active={active === n.id}
                 onMouseEnter={() => take(n.id)}
-                onFocus={() => take(n.id)}
-                onBlur={give}
                 className="group relative flex items-start gap-5 py-6 pl-6 lg:gap-6 lg:py-8 lg:pl-0"
               >
                 {/* preview — wipes in beside the node as the section arrives, then stays open (desktop) */}
@@ -233,12 +230,7 @@ export function ScaleIndex({ data }: { data: Homepage["scale"] }) {
                     </span>
                   ) : null}
                 </span>
-                <Icon
-                  name="arrow-right"
-                  size={18}
-                  className={`mt-6 shrink-0 transition-all duration-300 ${active === n.id ? "translate-x-0 text-indigo-700 opacity-100" : "-translate-x-2 opacity-0"}`}
-                />
-              </Link>
+              </div>
             </li>
           ))}
         </ul>

@@ -2,7 +2,7 @@
 
 > Living status document. **Update the "Status" and "Change log" sections whenever work lands**
 > (newest first). How the system works is in [`ARCHITECTURE.md`](./ARCHITECTURE.md).
-> **Last updated: 2026-11-17** — rounds 8 and 9 (hero redo, Scale previews, nav dropdowns, sideways Renders) are committed and pushed to `main` together; rounds 5 to 7 were already there (round 7 = `ab248c3`). See §1 and the change log.
+> **Last updated: 2026-12-18** — client round 10 (Scale, header, Renders, verticals, Amenities, News) is committed and pushed to `main`; rounds 5 to 9 were already there. See §1 and the change log.
 
 ---
 
@@ -14,17 +14,18 @@
 | Inner pages | **Built:** `/path-group`, `/logicity-advantage`, `/sustainability`, `/site-tour`, `/news`, `/blogs` (each a `PageHero` plus the homepage sections). Blogs shows a designed empty state until real posts exist |
 | Enquiry form | Wired to `POST /api/enquiry`. **Needs `ENQUIRY_WEBHOOK_URL`** (e.g. in Vercel) or production shows a call/email fallback instead of sending |
 | Parked by decision | **Constra** project-status content (the viewer is built; the footage is not on the site) |
-| Branch | `main` = `origin/main` (see `git log`; the round 8 + 9 commit is the newest). Also pushed: `client-round-2`, `mobile-polish`, `hero-line-mobile` (all fully merged — safe to delete) |
+| Branch | `main` = `origin/main` (see `git log`; the round 10 commit is the newest). Also pushed: `client-round-2`, `mobile-polish`, `hero-line-mobile` (all fully merged — safe to delete) |
 | Client round 5 | **Done and on `main`**: plan in `docs/PLAN-CLIENT-ROUND-5.md`, audit in `docs/AUDIT-CLIENT-ROUND-5.md`. Warehouse 17 photo and the Constra URL are in; still waiting on the Constra figures and collateral links (see §4) |
 | Client round 6 | **Implemented, on `main`** (2026-10-30): section numbers removed (main sections show their name only; sub-sections and item counters show a bullet), PATH Group **not** moved (client: "skip for now"), larger PATH Group images from pathltd.com, site yellow now the map's `#FFCA00`. Plan and what shipped: `docs/PLAN-CLIENT-ROUND-6.md` |
 | Client round 7 | **Implemented, on `main`** (2026-11-04): tab icon, Path Group tab last, darker dropdown text, verticals heading "PATH Group", Renders before it and renamed "Path Logicity, in renders", new Highway Construction and Road Engineering photos, CSR tab (empty), hero cursor fix, 400-acre previews autoplay, 5.2 Mn sq. ft. total warehousing area, authorities = NHLML + Bengaluru MMLP. Plan, questions and image audit: `docs/PLAN-CLIENT-ROUND-7.md` |
-| Round 9 | **Implemented and committed** (2026-11-17): hero photo `hero2.png` → `hero-v4.webp` (+ `hero-v4-sketch.webp`); Scale previews open one at a time with the scroll (pinned list, ~1.4 viewports); Renders slide sideways with the scroll on desktop (pinned, ~2 viewports); nav dropdowns restyled (deep ink); **hero redone** (no white card, headline bottom-left on the photograph, develop-from-drawing intro, gold route line, no lens, no pin). Plan: `docs/PLAN-HERO-REDESIGN-R9.md` |
+| Client round 10 | **Implemented, on `main`** (2026-12-18): Scale rows are no longer links; header **About** replaces Path Group (no dropdown); Renders is a drawing-to-render stage (no pin); verticals are slats that open; Amenities is a hub; News is a story deck; all four play by themselves until the visitor takes over. Plan, checks and questions: `docs/PLAN-CLIENT-ROUND-10.md` |
+| Round 9 | **Implemented and committed** (2026-11-17): hero photo `hero2.png` → `hero-v4.webp` (+ `hero-v4-sketch.webp`); Scale previews open one at a time with the scroll (pinned list, ~1.4 viewports); Renders slid sideways with the scroll (replaced in round 10); nav dropdowns restyled (deep ink); **hero redone** (no white card, headline bottom-left on the photograph, develop-from-drawing intro, gold route line, no lens, no pin). Plan: `docs/PLAN-HERO-REDESIGN-R9.md` |
 | Client round 8 | **Implemented, committed with round 9** (2026-11-14): new hero from `prompts/hero.webp` with new motion, brighter yellow (`#ffd60a`), 400-acre previews auto-open one by one, partner logos scroll slowly left to right, hover-only effects play in turn (`ui/Flow`). Plan, hover audit and questions: `docs/PLAN-CLIENT-ROUND-8.md` |
 | Hero redesign (round 6, superseded by round 8) | **Implemented, on `main`** (2026-10-30, client: "hero is plain, make it interactive"): see `docs/PLAN-HERO-REDESIGN.md` and ARCHITECTURE M23. Desktop and phone; **not yet tried on a physical device** |
 | Pull request | PR #1 (round 2) was merged earlier. Round 4 went to `main` by fast-forward/merge, with no PR |
-| Uncommitted | Nothing, apart from these two docs while they are being updated |
-| Quality | Typecheck clean · build passes · Lighthouse desktop **98**/100/100/100 · mobile **~70** (57–72)/100/100/100 · CLS 0 · Chromium, Firefox and WebKit clean · no overflow 320–1920px |
-| Browsers | Edge, Firefox, WebKit (Safari engine) checked headless. **No physical-device pass yet** |
+| Uncommitted | Nothing |
+| Quality | Typecheck clean · build passes · accessibility / best practices / SEO **100** on `/`, `/news`, `/path-group`, `/logicity-advantage` · CLS 0 · performance on this machine: desktop ~90, mobile ~46, the same as the round 9 build measured alongside (earlier records: 98 and ~70) · no sideways overflow at 320–1440px (Chromium) |
+| Browsers | Round 10 checked in headless Chromium (desktop, touch phone, reduced motion). Firefox and WebKit were last checked in round 4. **No physical-device pass yet** |
 
 ---
 
@@ -59,6 +60,11 @@ npm run typecheck
 | PATH Group verticals, About, figures | `pathGroup` in `content/home.ts` (`verticals`, `about`, `metrics`); images and sources in `public/client/path-group/` |
 | Leased / available space and Constra links | `leasing` and `constra` in `content/home.ts`, shown by `project-status/SpaceAvailability.tsx` |
 | Scale previews (open one at a time on scroll) | `components/stats/ScaleIndex.tsx` (the `ScrollTrigger.create` pin: `end` = pin length, `sync` = which preview is open at which progress) |
+| Renders stage | `components/gallery/RendersGallery.tsx`; the stops are `renders` in `content/home.ts` (`src` + `sketch`). New render: add it to `RENDERS` in `scripts/make-render-sketches.py`, run it, point `sketch` at the file |
+| Verticals (slats / tap rows) | `components/path-group/PathVerticals.tsx` + the `.v-*` block in `app/globals.css`; content `pathGroup.verticals` |
+| Amenities hub | `components/advantage/Amenities.tsx` (`DESKTOP_ANGLES` places the names round the window) + `.hub*` in `app/globals.css` |
+| News deck | `components/news/NewsPreview.tsx` + `.deck-card` in `app/globals.css`; an item with an `href` gets "Read more" |
+| Self-playing timing (round 10) | `DWELL` at the top of each of those four components; the shared rules are in `lib/motion/useAutoplay.ts` |
 | The page-wide route line | `components/navigation/RouteSpine.tsx` |
 | Motion for a section | `useMotion(ref, mm => mm.add(MQ.motion, …))`, lazy and reduced-motion safe |
 | Official plan zones | `scripts/generate-plan-zones.py` — re-run after any new plan drawing (`pip install numpy opencv-python-headless pillow`); the legend colour → zone mapping is `ZONES`; output is `master-plan/officialZones.ts` (do not hand-edit) |
@@ -72,7 +78,7 @@ npm run typecheck
 | Enquiry rules / destination | `lib/enquiry.ts` (shared validation) · `app/api/enquiry/route.ts` · `ENQUIRY_WEBHOOK_URL` |
 | Auto-playing hover effects | `components/ui/Flow.tsx`: add `data-flow` to each item and `group-data-[lit=true]:` next to every `group-hover:` class |
 | Partner logo speed / copies | `COPIES` and the seconds-per-logo in `components/ui/PartnerLogos.tsx`; keyframes in `app/globals.css` |
-| Phone-only behaviour | `providers/MobileMotion.tsx` (reveals) · `ui/ImageViewer.tsx` · `ui/Rail.tsx` · `Nav.tsx` (menu) · `MobileActionBar.tsx` · see `docs/PLAN-MOBILE.md` |
+| Phone-only behaviour | `providers/MobileMotion.tsx` (reveals) · `ui/ImageViewer.tsx` · `Nav.tsx` (menu) · `MobileActionBar.tsx` · see `docs/PLAN-MOBILE.md` |
 | Design rationale | `docs/REDESIGN-PLAN-R4.md` (current) · `docs/PLAN-*.md` (features) · `docs/CLIENT-CHANGES-PLAN.md` (round 2) · `docs/UI-PLAN.md` (original spec) |
 | QA results and how to re-run | `docs/redesign/QA-REPORT-R4.md` · screenshots in `docs/redesign/r4/` |
 
@@ -110,6 +116,7 @@ drop.
 | 21 | **Full-resolution PATH Group imagery** (round 6, "HD in 05"): pathltd.com serves at most 1200 px for a clean highway photo, and 476×625 for IT solutions. Ask for the originals of the banner, IT solutions, toll operations, wayside, engineering and the brand artwork | `public/client/path-group/` |
 | 22 | **Round 7**: a **Majhi Mumbai photo** (none supplied); **CSR** images and text for the News tab (`news` items with `type: "csr"`); the **Bengaluru MMLP Private Limited** logo and role (`partners[]`, currently a name chip); confirmation that RVNL and KIADB are to stay removed; what "front page image needs to be worked on" means; originals for the hero, PATH Group banner and IT Solutions (HD audit in the plan). Also unsure whether the Blogs/Media images in the client's note mean the vertical cards (done) or real posts | `content/home.ts`, `public/client/` |
 | 23 | **Round 8**: confirm the hero photograph is meant as an *illustrative image* (it shows a European logistics park, not the site; the front page no longer uses the Warehouse 17 photo); if the studio has the original line art of the whole scene, send it to replace the generated pencil layer; an exact brand yellow if `#ffd60a` is not the one; the Bengaluru MMLP logo (the chip still shows a name) | `content/home.ts`, `public/client/hero-v3*.webp` |
+| 24 | **Round 10**: is there a separate render for "Solar roofs, green belts" (it was the same file as "Grade-A warehousing", so they are one stop now)? News, media-coverage, events and CSR items with date, source and link: the story deck has only three project updates | `renders`, `news` in `content/home.ts` |
 | 17 | The footer address is PATH's Indore registered office — confirm what should show | `settings.address` |
 
 ---
@@ -119,8 +126,8 @@ drop.
 | Priority | Item | Notes |
 |---|---|---|
 | High | **Set `ENQUIRY_WEBHOOK_URL`** in production once the client names a destination | Until then the live form shows the call/email fallback |
-| Medium | **Mobile performance** ~70 → 85+ | Convert animation-only below-the-fold sections to server components with CSS reveals; dynamic-import the GSAP scenes for the maps, plan and site tour. The Advantage page is the heaviest (63–66). See QA-REPORT-R4 "Remaining" |
-| Medium | **Real-device pass** | Physical iPhone (Safari) + mid-range Android: plan pan, image viewer swipe, rail focus, the route spine in the margin, the phone hero line, the Gati Shakti map taps |
+| Medium | **Mobile performance** → 85+ | 46 on 2026-12-18 (the previous build scored the same on that machine; ~70 on an earlier record). Convert animation-only below-the-fold sections to server components with CSS reveals; dynamic-import the GSAP scenes for the maps, plan and site tour. The Advantage page is the heaviest (63–66 in round 4). See QA-REPORT-R4 "Remaining" |
+| Medium | **Real-device pass** | Physical iPhone (Safari) + mid-range Android: plan pan, image viewer swipe, the renders line drag (sideways draws, up/down scrolls), the news and amenities swipes, the verticals tap rows, the route spine in the margin, the Gati Shakti map taps |
 | Medium | **Constra section** | Parked. Build the viewer modes (timelapse / before-after / drone) once the client confirms which files may be published (`docs/REDESIGN-PLAN-R4.md` §3.4) |
 | Low | Delete the unused leftovers listed in §3 | |
 | Low | CMS integration | Swap the getters in `lib/content/index.ts`; models in `lib/content/types.ts` mirror the schema |
@@ -131,8 +138,11 @@ drop.
 
 ## 6. Known quirks
 
-- **Hero pin on desktop:** the hero holds for 140% of a viewport so the route can draw down into §02. This is
-  the only pinned scene; phones and reduced motion have none. The nav turns solid after the hero.
+- **One pinned scene:** the Scale list (desktop, about 1.4 viewports). The hero and the renders no longer pin; phones and
+  reduced motion have none. The nav turns solid after the hero.
+- **Next.js upgrade reminder:** `next.config.ts` sets `experimental.agentUpgrade: "security"`, so a `next build` run by a
+  coding agent can stop once with `SecurityFatalError`; the same command then builds. People and CI are not stopped. A
+  security upgrade is being advertised (2026-12-18) and **has not been applied**.
 - **Route spine:** it is measured from real section tops and re-measured on resize and shortly after load
   (lazy sections). If a section is added or reordered, it adapts; it starts at `#explore` (§03) and ends at
   `#enquire`.
@@ -159,6 +169,7 @@ drop.
 
 | Date | Change |
 |---|---|
+| 2026-12-18 | **Client round 10** (`docs/PLAN-CLIENT-ROUND-10.md`): Scale rows are no longer links; header **About** replaces Path Group, with no dropdown (footer column folded into "Navigate"; `/path-group` keeps its address, titled About PATH). Four sections redesigned: **Renders** is one stage where a pencil drawing turns into the render behind a gold line (five stops; two identical images merged; new `scripts/make-render-sketches.py`); **verticals** are upright slats that open (tap rows on phones); **Amenities** is a hub with a round window; **News** is a deck you can throw. All four play by themselves until the visitor takes over (`useAutoplay`, `AutoplayToggle`), still under reduced motion. The Renders pin and `ui/Rail` are removed. Also fixed: an older sideways overflow on narrow touch screens (`overflow-x-clip` on `#status`) |
 | 2026-11-17 | **Round 9** (`docs/PLAN-HERO-REDESIGN-R9.md`): **hero redone** — the white frosted card is gone; kicker, two-row headline (`*Multimodal*` in gold), a gold route line, copy and actions sit on the photograph over one eased deep-ink foot gradient; intro = pencil drawing → photograph develops behind a gold edge → words rise → route line draws and pings → actions rise; no lens / ring / reticle, **no pin**, no route across the photo; scroll exit by parallax; sticky nav veil; phone drag-to-look-around kept. Hero photo is now `hero-v4.webp`. **Scale previews** open one at a time with the scroll while the list is pinned (~1.4 viewports; M26). Checked in Chromium (frame-by-frame intro, scroll exit, pointer parallax, 1600 / 1280 / 1024 and a 390×844 touch page incl. a drag, reduced motion, no overflow); typecheck clean; **no production build, Lighthouse or physical-device pass** |
 | 2026-11-17 | **Renders hand-off fix** (audit: after the sideways scroll the page felt empty): the Renders pin was measured before the Scale pin existed, so it started at y≈5,355 instead of 6,615 and left a 1,260 px blank stretch after releasing. Fixed in `ScaleIndex.tsx` (`refreshPriority: 1` on its pin + a one-off `ScrollTrigger.refresh()`); `RendersGallery.tsx` is unchanged apart from removing a temporary debug line. Verified: pin range now equals the section's real position (6,605–8,645 for a real 6,615–8,648), the next section follows straight after release, the largest empty band in the viewport during the pin is 54 px, reload mid-pin and the arrows still work, phone and reduced motion unpinned |
 | 2026-11-17 | **Renders slide sideways as you scroll down** (`components/gallery/RendersGallery.tsx` only; desktop with motion allowed): the section is pinned, the strip follows the page scroll (`HOLD` = 0.65 sets how long the page is held), cards are sized to fit the screen, arrows / drag / ←/→ still work and carry the page along; phones, tablets and reduced motion keep the free rail. Checked in Chromium: held ~2,000 px then released, progress and the 01–06 readout follow, arrows and keys step one card, drag and wheel agree, strip rests at the start above the section, no overflow, phone and reduced motion unpinned. **Not checked:** production build, physical trackpad, a touch laptop |

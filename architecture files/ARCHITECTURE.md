@@ -1,14 +1,15 @@
 # Path Logicity — Architecture
 
 > Technical architecture of the Path Logicity marketing site.
-> **Last updated: 2026-11-17** (rounds 8 and 9 are in the Round notes below) — reflects client round 5 (Manrope + Inter, hero banner motion, Lorem phases, PATH Group
+> **Last updated: 2026-12-18** (rounds 8 to 10 are in the Round notes below) — reflects client round 5 (Manrope + Inter, hero banner motion, Lorem phases, PATH Group
 > figures/About/verticals, Constra space availability) plus the Warehouse 17 photographs (hero and milestone 03) and the connected Constra URL.
 > **Round 6 (2026-10-30):** PATH Group now sits between Inside Logicity and News while PATH Legacy (the verticals, `PathLegacy`) stays after Project status (`app/page.tsx` + a `legacy` prop; the rail, spine and surface blending read the DOM), no section numbers in the kickers (names only; sub-sections and card counters use a bullet, so the "§05" labels in code comments are historical), gold is `#ffca00`. See `docs/PLAN-CLIENT-ROUND-6.md`.
 > **Round 7 (2026-11-04):** nav order is Home · Logicity Advantage · Sustainability · Site Tour · News · Blogs · **Path Group** (last, before Enquire); the homepage runs Renders → the verticals (headed "PATH Group"); the renders section is "Path Logicity, in renders"; the authorities strip is NHLML + Bengaluru MMLP Private Limited (+ the IGBC mark; a `Partner` without a `logo` shows its name in the chip); the News page has a CSR tab; the 400-acre previews autoplay on desktop until the visitor hovers; the hero lens is tracked on the window (M23). See `docs/PLAN-CLIENT-ROUND-7.md`.
 > **Round 8 (2026-11-14):** new hero (the client's photograph that dissolves into a pencil drawing: a generated pencil layer underneath, the photograph "develops" across it, a lens roams by itself and a pointer/finger takes it over, no wash over the photo, headline on the white paper side, frosted bottom bar), yellow brightened to `#ffd60a`, the 400-acre previews open one by one by themselves and keep looping, the partner logos always scroll slowly left to right, and hover-only card effects now play in turn by themselves (`ui/Flow`, M24). See `docs/PLAN-CLIENT-ROUND-8.md`.
 > **Round 9 (2026-11-17):** the hero photograph is `hero-v4.webp` (from `reference/images/hero2.png`); the 400-acre previews open **one at a time with the scroll** while the list is held on screen for ~1.4 viewports (M26); and the **hero was redone** (M25): one continuous picture, no white card, no lens, no pin. See `docs/PLAN-HERO-REDESIGN-R9.md`.
+> **Round 10 (2026-12-18):** the client asked for a less generic, more interactive site. The Scale rows are no longer links, the header item **Path Group** is now **About** (no dropdown), and four sections were redesigned so each asks for a different action: Renders **draw** (M28), the verticals **open** (M29), Amenities **pick** (M30), News **flick** (M31), all on one self-playing model (M27). The Renders pin and `ui/Rail` are gone, so the Scale list is the only pinned scene. See `docs/PLAN-CLIENT-ROUND-10.md`.
 > Design sources, newest first:
-> 0. [`docs/PLAN-HERO-REDESIGN-R9.md`](../docs/PLAN-HERO-REDESIGN-R9.md) - the hero redo (round 9, the latest); [`docs/PLAN-CLIENT-ROUND-8.md`](../docs/PLAN-CLIENT-ROUND-8.md) - round 8 (the latest); [`docs/PLAN-CLIENT-ROUND-7.md`](../docs/PLAN-CLIENT-ROUND-7.md) — the latest client feedback and what changed (round 7); [`docs/PLAN-CLIENT-ROUND-5.md`](../docs/PLAN-CLIENT-ROUND-5.md) — the latest client feedback and what changed
+> 0. [`docs/PLAN-CLIENT-ROUND-10.md`](../docs/PLAN-CLIENT-ROUND-10.md) - round 10 (the latest client feedback); [`docs/PLAN-HERO-REDESIGN-R9.md`](../docs/PLAN-HERO-REDESIGN-R9.md) - the hero redo (round 9); [`docs/PLAN-CLIENT-ROUND-8.md`](../docs/PLAN-CLIENT-ROUND-8.md) - round 8; [`docs/PLAN-CLIENT-ROUND-7.md`](../docs/PLAN-CLIENT-ROUND-7.md) - round 7; [`docs/PLAN-CLIENT-ROUND-5.md`](../docs/PLAN-CLIENT-ROUND-5.md) - round 5
 > 1. [`docs/REDESIGN-PLAN-R4.md`](../docs/REDESIGN-PLAN-R4.md) — current direction: light theme, one typeface, no opening animation
 > 2. Feature plans: [`PLAN-OFFICIAL-MAP-REUSE`](../docs/PLAN-OFFICIAL-MAP-REUSE.md) · [`PLAN-MOBILE`](../docs/PLAN-MOBILE.md) · [`PLAN-GATI-SHAKTI-MAP`](../docs/PLAN-GATI-SHAKTI-MAP.md)
 > 3. [`docs/CLIENT-CHANGES-PLAN.md`](../docs/CLIENT-CHANGES-PLAN.md) — client round 2 · [`docs/REDESIGN-PLAN.md`](../docs/REDESIGN-PLAN.md) — round 3 (largely superseded) · [`docs/UI-PLAN.md`](../docs/UI-PLAN.md) — original spec
@@ -50,7 +51,7 @@ placeholder or a designed empty state. Placeholders are hidden from visitors and
 | UI runtime | **React 19.3** | Server Components by default, with islands marked `"use client"`. Uses React's native `<ViewTransition>` for route changes |
 | Language | **TypeScript 5.9** | `strict`; the `@/*` alias maps to the project root |
 | Styling | **Tailwind CSS v4** | CSS-first `@theme` tokens in [`app/globals.css`](../app/globals.css); there is no `tailwind.config` |
-| Scroll scenes | **GSAP 3 + ScrollTrigger** | Route draws, the hero pin, odometers, map cameras, reveals |
+| Scroll scenes | **GSAP 3 + ScrollTrigger** | Route draws, the Scale pin, odometers, map cameras, reveals |
 | Smooth scroll | **Lenis** | Mouse and trackpad only; off on touch devices and under reduced motion |
 | Micro-interactions | CSS keyframes + GSAP `quickTo` + the Web Animations API | No second animation library |
 | Fonts | `next/font/google` | **Manrope** (`--font-display`, `--font-serif`) + **Inter** (`--font-sans`, `--font-mono`) |
@@ -85,20 +86,20 @@ site/
 │  ├─ master-plan/  MasterPlan (§03), OfficialPlanMap + useZoneTour (shared), officialZones (GENERATED)
 │  │                PlanSvg + planGeometry — the old schematic, UNUSED
 │  ├─ project-status/ ProjectStatus — sticky viewer + milestone timeline (Lorem ipsum phases); SpaceAvailability (§04.1: leased/available space + Constra links)
-│  ├─ path-group/   PathGroup (highway photo, metrics, About PATH, track record), PathVerticals (PATH Legacy: the group's verticals)
-│  ├─ gallery/      RendersGallery — native Rail of client renders; phone full-screen viewer
-│  ├─ advantage/    HubOpener, SpecDrawing (§06.1), Amenities (§06.2), GatiShaktiBand (§07.1),
+│  ├─ path-group/   PathGroup (highway photo, metrics, About PATH, track record), PathVerticals (PATH Legacy: upright slats that open; tap rows on phones)
+│  ├─ gallery/      RendersGallery — one stage where a pencil drawing turns into the render behind a gold line; place picker; full-screen viewer
+│  ├─ advantage/    HubOpener, SpecDrawing (§06.1), Amenities (§06.2, a hub: round picture window with the names around it), GatiShaktiBand (§07.1),
 │  │                GatiShaktiMap (the §07.1 map), MmlpNetwork — the old schematic, UNUSED
 │  ├─ connectivity-map/ ConnectivityMap (§07) + mapGeometry — client location map, traced routes (shared with §07.1)
 │  ├─ sustainability/ Sustainability (IGBC ring), BusinessValue
 │  ├─ site-tour/    SiteTourPreview — official plan under a gliding camera
-│  ├─ news/         NewsPreview — ARIA tabs, featured + rows
+│  ├─ news/         NewsPreview — ARIA tabs over a deck of stories that can be thrown, with a headline list
 │  ├─ blogs/        BlogsIndex — featured + list, or a designed empty state
 │  ├─ contact/      EnquireBlock (image panel, contact rows), EnquiryForm
 │  ├─ footer/       Footer — deep ink, grain, pinwheel stripe, partner marquee
 │  ├─ layout/       PageHero — the inner-page header (the one h1, intro, "On this page")
 │  ├─ providers/    SmoothScroll (Lenis), SurfaceMorph, MobileMotion
-│  └─ ui/           Flow (round 8: hover-only effects play in turn), Route, Rail, ImageViewer, Counter, Metric, AssetSlot, RevealMedia, ContentSlot,
+│  └─ ui/           Flow (round 8: hover-only effects play in turn), AutoplayToggle (round 10), Route, ImageViewer, Counter, Metric, AssetSlot, RevealMedia, ContentSlot,
 │                   Button/ArrowLink, Magnetic, SectionHeader, Reveal/RevealLines, Icon, PartnerLogos,
 │                   SurveyGrid (UNUSED)
 │
@@ -114,13 +115,17 @@ site/
 │     ├─ gsap.ts          GSAP + ScrollTrigger registration, MQ media-query presets
 │     ├─ hooks.ts         useMotion (lazy, shared IntersectionObserver), useSize, useIsoLayoutEffect …
 │     ├─ route.ts         scalePath() + applyRouteProgress() (cached path lengths)
+│     ├─ useAutoplay.ts   one item at a time while on screen; pauses on pointer/focus, stops on an explicit choice (M27)
 │     └─ useLinks.ts      boxIn / curve / useLinks — measured leader and branch lines
 │
-├─ scripts/generate-plan-zones.py   Traces the 7 zones from the official plan → master-plan/officialZones.ts
+├─ scripts/
+│  ├─ generate-plan-zones.py    Traces the 7 zones from the official plan → master-plan/officialZones.ts
+│  ├─ make-hero-sketch.py       Pencil layer under the hero photograph
+│  └─ make-render-sketches.py   Pencil layers under the renders → public/client/renders-sketch/
 ├─ public/
 │  ├─ client/             Client assets from pathlogicity.com (+ MANIFEST.md): logos, renders, 345.webp map,
 │  │                      image-1731136566206.webp (official plan), hero-v3.webp + hero-v3-sketch.webp (hero, round 8), hero-main.webp / warehouse-17.webp (earlier heroes, now unused), partners/,
-│  │                      amenities/ (illustrative stock + CREDITS.md)
+│  │                      amenities/ (illustrative stock + CREDITS.md), renders-sketch/ (GENERATED pencil layers)
 │  ├─ constra/            Drop folder for Constra timelapses/photos (awaited — parked)
 │  └─ construction/       Representative stock progress images (labelled as such) + CREDITS.md
 ├─ reference/             Concept note PDF, client-site/BRAND-EXTRACT.md, images/main.webp (hero source)
@@ -172,7 +177,7 @@ Components ──props──> lib/content/index.ts ──reads──> content/ho
 - **Models** ([`lib/content/types.ts`](../lib/content/types.ts)): `SiteSettings`, `MediaAsset` (`src` may
   be an image **or an MP4/WebM**, plus an optional `credit`), `MetricData`, `ScaleNode`, `Zone`,
   `Milestone`, `Destination`, `Initiative`, `Benefit`, `NewsItem`, `BlogPost`, `Amenity`, `EvolutionStep`,
-  `NavItem`, `Partner`, `GalleryItem`.
+  `NavItem` (+ `NavChild`), `Partner`, `GalleryItem` (`sketch` is the pencil layer under each render, round 10).
 - **Fact-safety by type:** every optional fact is nullable (or an empty list). The UI renders a
   `ContentSlot` or a designed empty state. `ContentSlot` and asset annotations carry `.slot-annotation`,
   hidden unless `html[data-annotations="on"]` (via `?annotations=on`).
@@ -210,7 +215,7 @@ Components ──props──> lib/content/index.ts ──reads──> content/ho
   a soft gold radial glow + `data-surface="dark"` (for SurfaceMorph).
 - `pinwheel-stripe` (3px, four colours): under the solid nav, at the top of Gati Shakti and the footer, at
   the foot of the hero and inner-page headers.
-- `img-grade` (one colour grade for every photo); `.lift` (hover lift for tiles); `.rail` (phone focus effect).
+- `img-grade` (one colour grade for every photo); `.lift` (hover lift for tiles); and the round-10 component blocks `.v-*` (vertical slats), `.hub*` (amenities hub) and `.deck-card` (news deck).
 
 ### 6.4 The signature device — `Route` ([`components/ui/Route.tsx`](../components/ui/Route.tsx))
 - Paths are written in **normalised 0–100 space**; `scalePath()` rescales them to the measured container;
@@ -237,7 +242,7 @@ coalesced `ScrollTrigger.refresh()` runs only when a late scene creates a pin.
 | M1/M2 | ~~Preloader, hero window reveal, word rise~~ — **removed**: the page is complete on first paint | — |
 | M3 | Surface morph: an entering light/dark section blends from the previous colour (only the footer is dark now) | `providers/SurfaceMorph` |
 | M4 | Image reveal: wipe up behind a gold leading edge, settle from 1.2×, ±5% parallax | `ui/RevealMedia` (inside `AssetSlot`) |
-| M5 | **Renders (round 9): sideways with the scroll on desktop.** The section holds the screen (`ScrollTrigger` pin, `data-hscroll="on"` sets full-height layout, height-fitted cards and no snapping) and the strip's `scrollLeft` follows the page scroll; `HOLD` = 0.65 page px per sideways px (about 2,000 px of hold on a 1600 px screen). Arrows, mouse drag and ←/→ still work and move the page to match (`manualUntil` stops the two fighting). Phones, tablets and reduced motion keep the free rail below. **Order matters:** ScrollTrigger refreshes in creation order and the Scale pin (M26) is created after this one, so the Scale pin carries `refreshPriority: 1` and a one-off `ScrollTrigger.refresh()`; without that this pin started 1.4 screens early and left a blank stretch after it released. Before round 9: ~~Pinned gallery~~ — replaced by a native scroll-snap **Rail** (drag, arrows, ←/→, progress); the page is never captured | `ui/Rail`, `gallery/RendersGallery` |
+| M5 | ~~Renders gallery: a sideways strip pinned to the scroll on desktop (round 9)~~ — **removed in round 10** and replaced by M28; `ui/Rail` is deleted | — |
 | M6 | Magnetic CTAs (fine pointers only) | `ui/Magnetic` |
 | M7 | Odometer reels; final value stays in the DOM. `spins` makes each digit whirl through several 0–9 turns and decelerate (used for the 400 acres) | `ui/Counter` |
 | M8 | Connectivity map: establishing shot (site → region), gold route traces, any click hands control to the user | `connectivity-map/ConnectivityMap` |
@@ -248,20 +253,26 @@ coalesced `ScrollTrigger.refresh()` runs only when a late scene creates a pin.
 | M13 | **Route spine** — the page-wide margin line | `navigation/RouteSpine` |
 | M20 | ~~Hero banner motion~~ (round 5; only the drift survives, the rest is M24): **Hero banner motion**: slow drift on the image, headline lines rise through their masks, the bottom bar fades up, the reticle pings. CSS classes `hero-drift` / `hero-rise` / `hero-fade` / `hero-ping` (no flash before hydration; drift and ping off under reduced motion) | `hero/Hero` + `globals.css` |
 | M21 | **Phone hero: look around** (kept in round 9, now without the lens; M25): (≤1023px, motion allowed): the photograph is wider than a phone, so a finger drags it sideways (`object-position`, clamped 15–85%, with momentum; vertical scroll is untouched via `touch-action: pan-y`). A first slow sweep shows it moves; a "Drag to look around" pill with a position track fades out on the first drag. The headline also drifts up and fades as you scroll off the banner | `hero/Hero` (`MQ.mobile` scene) + `hero-nudge` in `globals.css` |
-| M22 | **Phone motion for §04, §05 and PATH Legacy**, all in `providers/MobileMotion` (no component edited). Entrances: milestone dots pop and numerals wipe in, status legend chips rise, mission/vision cards wipe in from opposite sides, sector diamonds spin in, track-record figures settle, each vertical's photo frame opens upward with its number tab, title and gold rule following. Scroll-linked: site photo and vertical photos drift inside their frames, the milestone number swells as it crosses mid-screen, the About quote fills grey → ink as it is read. Uses `clip-path` and the individual `translate`/`scale`/`rotate` properties so it never fights the GSAP reveals; inline styles removed on cleanup | `providers/MobileMotion` |
+| M22 | **Phone motion for §04 and §05**, all in `providers/MobileMotion`. Entrances: milestone dots pop and numerals wipe in, status legend chips rise, mission/vision cards wipe in from opposite sides, sector diamonds spin in, track-record figures settle. Scroll-linked: the site photo drifts inside its frame, the milestone number swells as it crosses mid-screen, the About quote fills grey → ink as it is read. Uses `clip-path` and the individual `translate`/`scale`/`rotate` properties so it never fights the GSAP reveals; inline styles removed on cleanup. (Its effects for the old verticals cards went in round 10.) | `providers/MobileMotion` |
 | M23 | ~~Hero redesign (round 6)~~ superseded by M24: **Hero redesign (round 6)**, deliberately uncluttered: the headline arrives letter by letter (`HeroChars`, letters `aria-hidden`, `h1` has an `aria-label`; CSS `hero-char`); desktop pointer: the porcelain wash lifts in a soft circle under the cursor (`.hero-wash` CSS mask driven by `--mx/--my/--lens`; round 7: the pointer is tracked on `window` against the hero's box, so the fixed nav does not drop the lens and it starts under the pointer on re-entry) and photo, headline and reticle drift a few px at different depths (`data-depth`, `gsap.quickTo`); phones: the same lens follows a finger while dragging. A pinwheel opening was built and removed (too long). Off under reduced motion. Plan: `docs/PLAN-HERO-REDESIGN.md` | `hero/Hero` + `globals.css` |
-| M24 | **Round 8: hero and flow** (the hero half is superseded by M25; `ui/Flow` and the Scale / Gati Shakti parts stand). *Hero*: pencil drawing under, photograph over (`hero-develop` clip sweep + `hero-scan` gold edge, both CSS and transform-only so CLS stays 0), headline words rise through masks then a gold rule draws (`hero-word`, `hero-rule`), a **lens** (`makeLens` in `hero/Hero.tsx`: CSS mask on the photo layer plus a gold ring) roams the photograph on its own and is taken over by a mouse (desktop) or a finger (phones), gliding back when let go; this replaces the cursor wash of M23 and the reticle. *Flow* (`ui/Flow`): once a group is on screen its `[data-flow]` items get `data-lit="true"` one after another (the look a hover gives, via `group-data-[lit=true]:`), stopping when a mouse enters; used on Amenities, PATH verticals, Sustainability initiatives (ring node and row together), Space availability cards and Gati Shakti tiles; the Gati Shakti map points use `useZoneTour`. *Scale (§02)*: previews open one by one, loop, yield to the pointer and resume; phones show each photo inline as it scrolls in | `hero/Hero`, `ui/Flow`, `stats/ScaleIndex`, `advantage/GatiShaktiMap` |
+| M24 | **Round 8: hero and flow** (the hero half is superseded by M25; `ui/Flow` and the Scale / Gati Shakti parts stand). *Hero*: pencil drawing under, photograph over (`hero-develop` clip sweep + `hero-scan` gold edge, both CSS and transform-only so CLS stays 0), headline words rise through masks then a gold rule draws (`hero-word`, `hero-rule`), a **lens** (`makeLens` in `hero/Hero.tsx`: CSS mask on the photo layer plus a gold ring) roams the photograph on its own and is taken over by a mouse (desktop) or a finger (phones), gliding back when let go; this replaces the cursor wash of M23 and the reticle. *Flow* (`ui/Flow`): once a group is on screen its `[data-flow]` items get `data-lit="true"` one after another (the look a hover gives, via `group-data-[lit=true]:`), stopping when a mouse enters; used on the PATH verticals rows (phones), Sustainability initiatives (ring node and row together), Space availability cards and Gati Shakti tiles; the Gati Shakti map points use `useZoneTour`. *Scale (§02)*: previews open one by one, loop, yield to the pointer and resume; phones show each photo inline as it scrolls in | `hero/Hero`, `ui/Flow`, `stats/ScaleIndex`, `advantage/GatiShaktiMap` |
 | M25 | **Hero (round 9)**: everything CSS keyframes (no flash before hydration, CLS 0): the generated pencil drawing is on screen, the photograph *develops* across it behind a gold edge (`hero-develop` + `hero-scan`, 1.7 s), the foot gradient (`hero-scrim`, same clip) is revealed with it, the kicker and headline words rise (`hero-fade` / `hero-word`, from 1.25 s), a gold route line draws across the base of the headline with a leading node that pings on arrival (`hero-route-line` / `hero-route-node`), then copy and actions rise; afterwards only the 28 s drift (`hero-drift`) remains. JS (GSAP, `MQ.motion`): scroll exit with **no pin**, the photograph parallaxes down 10% and swells, the text lifts and fades; desktop mouse: photograph and headline shift a few px at different depths (`quickTo`); phones: drag to look around (M21). A `sticky` veil keeps the nav legible over the scrolling photograph (the section is `overflow-clip` so sticky works). Reduced motion: the finished state | `hero/Hero` + `globals.css` |
 | M26 | **Scale previews (round 9)**: on desktop the list is pinned (`ScrollTrigger`, `start: "center center"`, `end: +=1.4 viewports`) and the four previews open one at a time with the scroll (the first closes as the second opens); the pointer or focus shows the row it is on; after the fourth the page moves on. Reduced motion and phones: unchanged (hover-only / inline photos) | `stats/ScaleIndex` |
+| M27 | **Self-playing sections (round 10)**: one item at a time while the block is on screen (35% or more). A mouse over it or keyboard focus **pauses**; a click, tap, drag or arrow key **stops** it; a 44px play/pause button is always there (WCAG 2.2.2); nothing runs under reduced motion. No timers: the progress bar or ring is a CSS animation and its `onAnimationEnd` advances. Dwell: renders 7 s, news 6 s, verticals 4.8 s (desktop only), amenities 4.5 s | `lib/motion/useAutoplay`, `ui/AutoplayToggle` |
+| M28 | **Draw (Renders)**: the render sits over its pencil drawing and a gold line says how much is render (`--split`, `--p`, written straight to the DOM, no re-render). It sweeps across on the first view and on each new place; a mouse moves it (it returns on leaving), a sideways drag moves it on touch (`touch-action: pan-y`, so up/down still scrolls); the knob is a `role="slider"` | `gallery/RendersGallery` |
+| M29 | **Open (verticals)**: desktop: upright slats, every slat the open width and each one covering the previous, so opening only slides them (`translateX`, no layout, no clip-path); 90 ms hover intent, arrow keys, closed panels are `inert`. Phones: rows of names that open on tap, with a `ui/Flow` picture peek. Without JS every panel shows | `path-group/PathVerticals` + `.v-*` in `globals.css` |
+| M30 | **Pick (amenities)**: a round window with the seven names around it; the chosen picture opens as a circle from that name's side (`clip-path` iris), a progress ring runs round the window; swipe on touch | `advantage/Amenities` + `.hub*` in `globals.css` |
+| M31 | **Flick (news)**: a deck of stories: drag or throw the top card (Web Animations API), click to turn, arrows, and a headline list that carries the progress bar; the tab underline slides | `news/NewsPreview` + `.deck-card` in `globals.css` |
 | M14 | ~~Hero route (desktop)~~ — **removed in round 9** (no pin, no route across the photograph; M25 replaces it). Was: **Hero route** (desktop): the hero pins for 140% of a viewport; the headline lifts, the reticle shrinks and the blue route (gold comet) draws across the image and down into §02, where `ScaleIndex`'s incoming route carries it on | `hero/Hero` |
 | M15 | **Official-plan zones**: hover/tap washes out the rest, re-reveals the zone and redraws its outline; first-view tour through the zones (`useZoneTour`: pauses off-screen, stops on first interaction) | `master-plan/OfficialPlanMap`, `MasterPlan`, `SpecDrawing`, `SiteTourPreview` |
 | M16 | **Site-tour camera**: the plan glides and zooms onto the chosen zone (CSS variables + transition), with a slow breathing drift | `site-tour/SiteTourPreview` |
 | M17 | **Gati Shakti map**: the site pops, routes draw out one by one, each point lands with its route; hover/focus/tap emphasises one | `advantage/GatiShaktiMap` |
 | M18 | **Phone only:** blocks (milestones, initiatives, glance figures, PATH sectors, footer link groups) rise and fade in as they arrive (Web Animations API, staggered, leaves no inline styles) | `providers/MobileMotion` |
-| M19 | **Phone only:** the master plan pans sideways and glides to the lit zone; rails dim non-current cards; the hero has its own short line in the clear part of the image | `MasterPlan`, `ui/Rail` + CSS, `hero/Hero` |
+| M19 | **Phone only:** the master plan pans sideways and glides to the lit zone | `MasterPlan` |
 
-**Pinned scenes (round 9):** the **Scale list** (M26, about 1.4 viewports) and the **Renders gallery** (M5, about 2 viewports), both desktop only. The hero no longer pins. Phones and
-reduced motion have none.
+**Pinned scenes (round 10):** only the **Scale list** (M26, about 1.4 viewports, desktop only). Phones and reduced motion have none.
+Its pin keeps `refreshPriority: 1` and a one-off `ScrollTrigger.refresh()`: ScrollTrigger refreshes in creation order, so any
+pin added lower on the page must be measured after it.
 
 **Scroll state:** the nav, rail and action bar use `useScrolledPast` / `useHideOnScroll`, which re-render
 only when a threshold is crossed, never per frame.
@@ -272,23 +283,23 @@ only when a threshold is crossed, never per frame.
 
 | # | Section | Component | Content | Surface |
 |---|---|---|---|---|
-| 01 | Hero | `hero/Hero` | `hero`, `settings` | Render under a porcelain wash |
-| 02 | Scale | `stats/ScaleIndex` | `scale` | Porcelain |
+| 01 | Hero | `hero/Hero` | `hero`, `settings` | Photograph, text on a deep-ink foot gradient |
+| 02 | Scale (rows are not links, round 10) | `stats/ScaleIndex` | `scale` | Porcelain |
 | 03 | Master plan | `master-plan/MasterPlan` | `zones` | Stone (official drawing, interactive) |
 | 04 | Project status | `project-status/ProjectStatus` | `milestones`, `statusLastUpdated` | Porcelain |
 | 04.1 | Space availability | `project-status/SpaceAvailability` (inside §04) | `leasing`, `constra` | Porcelain |
-| 05.5 | Renders — "Path Logicity, in renders" (before the verticals, round 7) | `gallery/RendersGallery` | `renders` | Stone |
-| 04.9 | The verticals, headed "PATH Group" (after Renders, round 7) | `path-group/PathVerticals` (`PathLegacy`) | `pathGroup.verticals` | Stone |
+| 05.5 | Renders — "Path Logicity, in renders": drawing → render stage (before the verticals, round 7) | `gallery/RendersGallery` | `renders` | Stone |
+| 04.9 | The verticals, headed "PATH Group": slats / tap rows (after Renders, round 7) | `path-group/PathVerticals` (`PathLegacy`) | `pathGroup.verticals` | Stone |
 | 06 | Hub opener | `advantage/HubOpener` | — | Porcelain |
 | 06.1 | At a glance | `advantage/SpecDrawing` | `glance` | Stone (official plan + figures) |
-| 06.2 | Amenities | `advantage/Amenities` | `amenities` | White |
+| 06.2 | Amenities: the hub | `advantage/Amenities` | `amenities` | White |
 | 07 | Connectivity | `connectivity-map/ConnectivityMap` | `destinations` | Porcelain |
 | 07.1 | PM Gati Shakti + partners | `advantage/GatiShaktiBand` (+ `GatiShaktiMap`) | `gatiShakti`, `partners`, `destinations` | Stone |
 | 08 | Sustainability | `sustainability/Sustainability` | `sustainability` | Porcelain + green glow |
 | 08.1 | Business value | `sustainability/BusinessValue` | `benefits` | Stone |
 | 09 | Inside Logicity | `site-tour/SiteTourPreview` | `siteTour` | Porcelain (official plan) |
 | 09.5 | PATH Group (About, mission, track record) | `path-group/PathGroup` (+ `PathVerticals`) | `pathGroup` (metrics, about, verticals) | Stone (moved below Inside Logicity, above News: client round 6) |
-| 10 | News | `news/NewsPreview` | `news` | Porcelain |
+| 10 | News: tabs and story deck | `news/NewsPreview` | `news` | Porcelain |
 | 11 | Enquire | `contact/EnquireBlock` | `enquiry`, `settings` | Stone |
 | 12 | Footer | `footer/Footer` | `navigation`, `settings`, partners | **Deep ink** |
 
@@ -325,8 +336,10 @@ its traced routes (`mapGeometry.ts`) is shared by §07 and §07.1.
 - Interactive diagrams have a **real control list** as the primary interface (zone index and chips, route
   planner, glance figures); the SVG/image overlay is an enhancement with pointer hit targets.
 - ARIA tabs for News; disclosure buttons for dropdowns and the mobile menu; Esc closes menus and the image
-  viewer (which also locks scroll and returns focus). The Rail is a labelled region with a focusable list and
-  ←/→ keys.
+  viewer (which also locks scroll and returns focus).
+- Round 10 controls: the renders line is a slider with arrow, Page, Home and End keys and a spoken value; verticals and
+  amenities are real buttons (arrow keys also move between slats); the news deck has previous/next buttons and a headline
+  list; every self-playing block has a play/pause button.
 - Odometers, reveals, tours and routes degrade to final, visible content without JS or under reduced motion
   (checked: no hidden text, no pins, spine fully drawn).
 - Lighthouse accessibility is **100** on every page tested.
@@ -335,7 +348,13 @@ its traced routes (`mapGeometry.ts`) is shared by §07 and §07.1.
 
 ## 11. Performance
 
-Measured on the production build ([`docs/redesign/QA-REPORT-R4.md`](../docs/redesign/QA-REPORT-R4.md)):
+**Round 10 (2026-12-18):** the round 9 build and the round 10 build were measured side by side on one machine, three
+alternating runs each of `/`. Median performance: desktop **92 → 90** (runs 86–94), mobile **46 → 46**; CLS 0 on both,
+so the redesign made no measurable difference. Accessibility, best practices and SEO are **100** on `/`, `/news`,
+`/path-group` and `/logicity-advantage`. Scores swing a lot with the machine, so compare builds side by side, not with
+the record below.
+
+Earlier record, on the production build ([`docs/redesign/QA-REPORT-R4.md`](../docs/redesign/QA-REPORT-R4.md)):
 
 | | Score / metric |
 |---|---|

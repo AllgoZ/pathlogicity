@@ -72,7 +72,7 @@ export function ProjectStatus({
   const counts = milestones.reduce<Record<string, number>>((a, x) => ({ ...a, [x.status]: (a[x.status] ?? 0) + 1 }), {});
 
   return (
-    <section ref={section} id="status" data-stage="explore" aria-labelledby="status-title" className="relative bg-porcelain section-pad">
+    <section ref={section} id="status" data-stage="explore" aria-labelledby="status-title" className="relative overflow-x-clip bg-porcelain section-pad">
       <div className="shell grid-12 gap-y-10">
         <SectionHeader
           className="col-span-4 sm:col-span-8 lg:col-span-8"

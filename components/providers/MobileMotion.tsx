@@ -19,7 +19,7 @@ const TARGETS = [
 ];
 
 /**
- * Phone-only extras for §04 Project status, §05 PATH Group and PATH Legacy (they read as flat on a phone).
+ * Phone-only extras for §04 Project status and §05 PATH Group (they read as flat on a phone).
  * Two kinds, both driven from here so no component changes:
  *  - ENTRANCES: one-shot Web Animations on inner pieces (numerals wipe in, dots pop, cards slide in, image
  *    frames open) when they arrive. They use `clip-path` and the individual `translate` / `scale` / `rotate`
@@ -48,11 +48,6 @@ const ENTRANCES: Entrance[] = [
   // §05 — sector diamonds spin in; track-record figures rise and settle
   { sel: "#path-group [data-mobile-rise] li > span", frames: () => [{ rotate: "-135deg", scale: 0 }, { rotate: "45deg", scale: 1 }], duration: 700, easing: POP, stagger: 70 },
   { sel: "#path-group ul.grid-cols-2 > li > div", frames: () => [{ scale: 0.8, translate: "0 16px", transformOrigin: L }, { scale: 1, translate: "0 0", transformOrigin: L }], duration: 800, stagger: 80 },
-  // PATH Legacy — each vertical's photo frame opens upward, its number tab and title slide in, its gold rule draws
-  { sel: `#verticals li [class*="aspect-[4/3]"]`, frames: () => [{ clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)" }], duration: 1000 },
-  { sel: `#verticals li span[class*="bg-ink"]`, frames: () => [{ translate: "-28px 0", opacity: 0 }, { translate: "0 0", opacity: 1 }], duration: 700 },
-  { sel: "#verticals li h3", frames: () => [{ translate: "22px 0", opacity: 0 }, { translate: "0 0", opacity: 1 }], duration: 800 },
-  { sel: `#verticals li span[class*="h-[3px]"]`, frames: () => [{ scale: "0 1", transformOrigin: L }, { scale: "1 1", transformOrigin: L }], duration: 900 },
 ];
 
 const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
@@ -81,8 +76,6 @@ const SCRUBS: Scrub[] = [
       el.style.color = "transparent";
     },
   },
-  // PATH Legacy — each vertical's photo drifts inside its frame
-  { sel: "#verticals li img", apply: (el, p) => ((el.style.scale = "1.18"), (el.style.translate = `0 ${((0.5 - p) * 14).toFixed(2)}%`)) },
 ];
 const SCRUB_PROPS = ["scale", "translate", "transform-origin", "background-image", "background-clip", "-webkit-background-clip", "color"];
 

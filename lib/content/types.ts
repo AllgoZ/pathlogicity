@@ -84,7 +84,6 @@ export interface ScaleNode {
   icon: IconName;
   label: string;
   text: string;
-  href: string;
   /** hover preview image (desktop) */
   image?: string;
 }
@@ -233,12 +232,14 @@ export interface ConstraLink {
   href: string | null;
 }
 
-/** A card in the renders gallery */
+/** A place on the renders stage */
 export interface GalleryItem {
   id: string;
   title: string;
   caption: string;
   media: MediaAsset;
+  /** the pencil drawing of the same render, same aspect ratio (scripts/make-render-sketches.py) */
+  sketch: string;
   /** "contain" for drawings (e.g. the master plan) shown whole on a white card */
   fit?: "cover" | "contain";
 }

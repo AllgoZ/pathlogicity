@@ -527,6 +527,265 @@ em.accent {
   }
 }
 
+/* ---- Client round 10 (docs/PLAN-CLIENT-ROUND-10.md) --------------------------------------------------------- */
+/* the progress bar of anything that advances by itself (lib/motion/useAutoplay); rings use `draw` */
+@keyframes fill-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* PATH verticals — phones: rows that open on a tap */
+.v-slat {
+  position: relative;
+  border-top: 1px solid var(--line-light-strong);
+}
+.v-slat:last-child {
+  border-bottom: 1px solid var(--line-light-strong);
+}
+.v-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.55s var(--ease-out-expo),
+    visibility 0s 0.55s;
+}
+.v-slat[data-open="true"] .v-panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows 0.55s var(--ease-out-expo);
+}
+.v-panel-in {
+  min-height: 0;
+  overflow: hidden;
+}
+/* desktop: upright slats in a band. Every slat is as wide as the open one and the next slat covers all but a slice of it,
+   so opening only slides slats (transform): no layout shift, and no gap can open between them. --i = its place,
+   --after = it sits right of the open one. */
+@media (width >= 64rem) {
+  .v-deck {
+    container-type: inline-size;
+    position: relative;
+    height: clamp(500px, 68svh, 600px);
+    overflow: hidden;
+    border-radius: 3px;
+    background: var(--color-paper);
+    box-shadow: var(--shadow-card);
+  }
+  .v-slat,
+  .v-slat:last-child {
+    --open: 46cqw;
+    --shut: calc((100cqw - var(--open)) / (var(--n) - 1));
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: var(--open);
+    border: 0;
+    border-left: 1px solid var(--line-light-strong);
+    background: var(--color-paper);
+    transform: translateX(calc(var(--i) * var(--shut) + var(--after) * (var(--open) - var(--shut))));
+    transition:
+      transform 0.85s var(--ease-out-expo),
+      background-color 0.3s;
+  }
+  .v-slat[data-open="false"]:hover {
+    background: var(--color-indigo-50);
+  }
+  .v-slat[data-open="true"] {
+    background: var(--color-ink);
+  }
+  /* the name strip: the slat's visible slice. It stays focusable while open, but steps aside for the picture and link */
+  .v-face {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 2;
+    width: var(--shut);
+  }
+  /* a closing slat's name waits for its picture to go */
+  .v-face > * {
+    transition: opacity 0.35s 0.25s;
+  }
+  .v-slat[data-open="true"] .v-face {
+    pointer-events: none;
+  }
+  .v-slat[data-open="true"] .v-face > * {
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .v-panel,
+  .v-slat[data-open="true"] .v-panel {
+    position: absolute;
+    inset: 0;
+    display: block;
+  }
+  .v-panel {
+    opacity: 0;
+    transition:
+      opacity 0.4s ease,
+      visibility 0s 0.4s;
+  }
+  .v-slat[data-open="true"] .v-panel {
+    opacity: 1;
+    transition: opacity 0.6s ease 0.1s;
+  }
+  .v-panel-in {
+    position: absolute;
+    inset: 0;
+  }
+}
+/* without JavaScript every vertical is open, one under the other */
+@media (scripting: none) {
+  .v-deck {
+    height: auto;
+  }
+  .v-slat,
+  .v-slat:last-child {
+    position: relative;
+    width: auto;
+    transform: none;
+  }
+  .v-panel {
+    opacity: 1;
+    visibility: visible;
+    grid-template-rows: 1fr;
+  }
+}
+@media (scripting: none) and (width >= 64rem) {
+  .v-slat,
+  .v-slat:last-child {
+    height: 420px;
+  }
+  .v-face {
+    display: none;
+  }
+}
+
+/* Amenities hub: a round window, names on a ring around it. --d = window, --r = ring. Each name carries two unit vectors,
+   --mx/--my (phones: evenly spaced icons) and --dx/--dy (desktop: two columns of names). */
+.hub {
+  --d: min(54vw, 230px);
+  --r: calc(var(--d) / 2 + 34px);
+  position: relative;
+  height: calc(var(--r) * 2 + 52px);
+}
+.hub-window,
+.hub-orbit,
+.hub-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  border-radius: 9999px;
+}
+.hub-window {
+  z-index: 1;
+  width: var(--d);
+  height: var(--d);
+  overflow: hidden;
+  isolation: isolate;
+  touch-action: pan-y;
+  box-shadow: var(--shadow-card);
+}
+.hub-orbit {
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+  border: 1px dashed var(--line-light-strong);
+}
+.hub-ring {
+  width: calc(var(--d) + 20px);
+  height: calc(var(--d) + 20px);
+  rotate: -90deg;
+}
+.hub-spoke {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--r) - var(--d) / 2);
+  height: 2px;
+  margin-top: -1px;
+  transform-origin: left center;
+  transform: rotate(var(--ma)) translateX(calc(var(--d) / 2));
+}
+.hub-at {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  width: max-content;
+  transform: translate(calc(var(--mx) * var(--r)), calc(var(--my) * var(--r))) translate(-50%, -50%);
+}
+.hub-iris {
+  --ox: var(--mox);
+  --oy: var(--moy);
+  animation: hub-iris 0.9s var(--ease-out-expo) both;
+}
+@keyframes hub-iris {
+  from {
+    clip-path: circle(0% at var(--ox) var(--oy));
+  }
+  to {
+    clip-path: circle(115% at var(--ox) var(--oy));
+  }
+}
+@keyframes hub-settle {
+  from {
+    transform: scale(1.18);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@media (width >= 64rem) {
+  .hub {
+    --d: clamp(300px, min(31vw, 50svh), 440px);
+    --r: calc(var(--d) / 2 + 56px);
+    height: calc(var(--d) + 110px);
+  }
+  .hub-spoke {
+    transform: rotate(var(--da)) translateX(calc(var(--d) / 2));
+  }
+  /* the round icon (44px) sits on the ring; the name runs outward from it */
+  .hub-at[data-side="right"] {
+    transform: translate(calc(var(--dx) * var(--r)), calc(var(--dy) * var(--r))) translate(-22px, -50%);
+  }
+  .hub-at[data-side="left"] {
+    transform: translate(calc(var(--dx) * var(--r)), calc(var(--dy) * var(--r))) translate(calc(-100% + 22px), -50%);
+  }
+  .hub-iris {
+    --ox: var(--dox);
+    --oy: var(--doy);
+  }
+}
+@media (scripting: none) {
+  .hub-caption > * {
+    grid-area: auto;
+    visibility: visible;
+    margin-top: 1.5rem;
+  }
+}
+
+/* News story deck: --k is how far down the stack a print is (0 = top). Phones stack downward, desktop fans up and right. */
+.deck-card {
+  transform: translate3d(0, calc(var(--k) * 13px), 0) scale(calc(1 - var(--k) * 0.05));
+  transform-origin: bottom center;
+  transition:
+    transform 0.65s var(--ease-out-expo),
+    opacity 0.4s;
+}
+@media (width >= 64rem) {
+  .deck-card {
+    transform: translate3d(calc(var(--k) * 26px), calc(var(--k) * -19px), 0) rotate(calc(var(--k) * 1.8deg)) scale(calc(1 - var(--k) * 0.035));
+    transform-origin: center;
+  }
+}
+
 /* M9 — partner logo marquee (client round 8: always on, slow, LEFT → RIGHT). The track holds 8 copies of the set and
    slides half of them back to rest, so the loop is seamless at any width. --lap is set per row (≈ 40px/s). */
 @keyframes marquee {
@@ -670,20 +929,6 @@ html:not([data-annotations="on"]) .slot-annotation {
   }
   to {
     transform: perspective(1600px) rotateX(58deg) rotateZ(14deg);
-  }
-}
-
-/* Mobile / tablet rails (renders, amenities): the current card is full strength, its neighbours ease back.
-   Rail.tsx marks the non-current items with data-dim; desktop (>= lg) is untouched. */
-@media (width < 64rem) {
-  .rail > li {
-    transition:
-      opacity 0.55s var(--ease-out-expo),
-      transform 0.7s var(--ease-out-expo);
-  }
-  .rail > li[data-dim] {
-    opacity: 0.55;
-    transform: scale(0.965);
   }
 }
 

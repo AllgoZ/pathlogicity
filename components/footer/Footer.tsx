@@ -23,7 +23,7 @@ export function Footer({ navigation, settings }: { navigation: NavItem[]; settin
           <p className="t-micro mt-2 text-paper/60">Dobbaspet · Bengaluru</p>
         </div>
 
-        <nav aria-label="Footer" className="col-span-4 grid grid-cols-2 gap-x-8 gap-y-10 sm:col-span-8 sm:grid-cols-4 lg:col-span-6">
+        <nav aria-label="Footer" className="col-span-4 grid grid-cols-2 gap-x-8 gap-y-10 sm:col-span-8 sm:grid-cols-3 lg:col-span-6">
           <div>
             <p className="t-micro text-yellow-400">Navigate</p>
             <ul className="mt-5 space-y-3">

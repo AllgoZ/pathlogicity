@@ -71,3 +71,10 @@ locks up `logo-mark.png` + the tone-matched text image.
 | `hero-v3-sketch.webp` | Generated pencil-drawing layer for the whole scene (`scripts/make-hero-sketch.py`): the photograph side turned into pencil lines, the client's own drawing kept on the right. Sits under the photograph |
 | `hero-v4.webp` | **The current hero** (round 9): `reference/images/hero2.png` (2665×1938, a warehouse at sunset) with the 8 px border trimmed, resized to 2560 px wide, q82. Labelled "Illustrative image" on the page. `hero-v3*` are now unused |
 | `hero-v4-sketch.webp` | Generated pencil-drawing layer for `hero-v4.webp` (`python scripts/make-hero-sketch.py <src> <photo.webp> <sketch.webp> <preview.webp> full`; `full` sketches the whole frame). Sits under the photograph in the hero's develop intro |
+
+## Renders stage (client round 10)
+| File | What |
+|---|---|
+| `renders-sketch/{gate,icd,aerial,warehousing,plan}.webp` | **Generated** pencil drawings of five renders / the master plan, 1600 px wide, same aspect ratio as their sources so they line up (`scripts/make-render-sketches.py`; its `RENDERS` table says which source makes which). Do not hand-edit |
+
+`image-1729245154858.webp` and `image-1729245699855.webp` are the same picture; the renders section shows it once.

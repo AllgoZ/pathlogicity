@@ -1,16 +1,52 @@
+"use client";
+
 import Image from "next/image";
+import { useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import type { Amenity } from "@/lib/content/types";
+import { AutoplayToggle } from "@/components/ui/AutoplayToggle";
 import { Icon } from "@/components/ui/Icon";
-import { Rail } from "@/components/ui/Rail";
-import { Flow } from "@/components/ui/Flow";
 import { Reveal, RevealLines } from "@/components/ui/Reveal";
+import { progressStyle, useAutoplay } from "@/lib/motion/useAutoplay";
+
+/** ms each amenity stays open before the hub moves on */
+const DWELL = 4500;
+/** desktop: where each name sits on the ring (degrees; 0 = right, clockwise): four on the right, three on the left */
+const DESKTOP_ANGLES = [-54, -18, 18, 54, 128, 180, 232];
+
+const unit = (deg: number) => ({ x: Number(Math.cos((deg * Math.PI) / 180).toFixed(4)), y: Number(Math.sin((deg * Math.PI) / 180).toFixed(4)) });
 
 /**
- * §06.2 — Amenities. "Everything your business needs. And more." A free-scrolling rail of the
- * seven amenities (copy: concept note). A panel shows a photograph only when the client has
- * supplied one; otherwise it is a branded icon tile — never stock or a visible placeholder.
+ * §06.2 — Amenities. "Everything your business needs. And more." (copy: concept note).
+ *
+ * Client round 10 ("same for amenities: text first, open the image"): a hub. One round window in the middle, the seven names
+ * around it; pointing at (or tapping) a name draws a line to it and opens its picture from that side. It goes round by itself
+ * until the visitor takes over. Phones get the same hub with icon buttons on the ring and the name below; a swipe on the
+ * window steps through. Geometry: the `.hub-*` block in globals.css.
  */
 export function Amenities({ items }: { items: Amenity[] }) {
+  const hub = useRef<HTMLDivElement>(null);
+  const swipe = useRef<number | null>(null);
+  const auto = useAutoplay(hub, items.length);
+  const { index } = auto;
+  // the previous picture stays underneath while the new one opens over it
+  const [pair, setPair] = useState({ cur: 0, prev: 0 });
+  if (pair.cur !== index) setPair({ cur: index, prev: pair.cur });
+
+  const angles = items.map((_, i) => {
+    const phone = -90 + (i * 360) / items.length;
+    const wide = DESKTOP_ANGLES[i] ?? phone;
+    return { phone, wide, m: unit(phone), d: unit(wide) };
+  });
+  const at = angles[index];
+
+  const onUp = (e: PointerEvent) => {
+    const from = swipe.current;
+    swipe.current = null;
+    if (from === null) return;
+    const dx = e.clientX - from;
+    if (Math.abs(dx) > 40) auto.take((index + (dx < 0 ? 1 : items.length - 1)) % items.length);
+  };
+
   return (
     <section id="amenities" data-stage="understand" aria-labelledby="amenities-title" className="relative overflow-hidden bg-paper py-[clamp(88px,12vh,144px)]">
       <div className="shell grid-12 items-end gap-y-6">
@@ -22,60 +58,125 @@ export function Amenities({ items }: { items: Amenity[] }) {
         </div>
         <Reveal className="col-span-4 sm:col-span-8 lg:col-span-3 lg:col-start-10">
           <p className="t-body-l text-steel-700">Seven amenities, built into the logistics ecosystem.</p>
+          <p className="t-micro mt-2 text-steel-500">Pick one to open it.</p>
         </Reveal>
       </div>
 
-      {/* client round 8: each card takes its "hover" look in turn, by itself, while the rail is on screen */}
-      <Flow step={1700}>
-      <Rail label="Amenities at Path Logicity" count={items.length} className="mt-12 lg:mt-14" trackClassName="gap-[clamp(14px,1.6vw,28px)]">
-        {items.map((a, i) => (
-          <li key={a.id} data-flow className="group w-[78vw] shrink-0 snap-start sm:w-[42vw] lg:w-[clamp(300px,25vw,400px)]">
-            <article className="flex h-full flex-col bg-porcelain shadow-[var(--shadow-card)] transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:-translate-y-1.5 group-data-[lit=true]:-translate-y-1.5">
-              <div className="relative aspect-[4/3] overflow-hidden">
-                {a.image?.src ? (
-                  <>
+      <div className="shell mt-10 lg:mt-12">
+        <div ref={hub} {...auto.hold} className="hub">
+          <span aria-hidden className="hub-orbit" />
+
+          {/* the line from the window to the chosen name */}
+          <span aria-hidden className="hub-spoke" style={{ "--ma": `${at.phone}deg`, "--da": `${at.wide}deg` } as CSSProperties}>
+            <span key={index} className="block h-full w-full origin-left bg-yellow-400 [animation:fill-x_.45s_var(--ease-out-expo)_both]" />
+          </span>
+
+          {/* the progress ring */}
+          <svg aria-hidden viewBox="0 0 100 100" className="hub-ring">
+            <circle cx="50" cy="50" r="49" fill="none" stroke="rgb(17 18 51 / 0.08)" strokeWidth="0.9" />
+            <circle
+              key={`${index}-${auto.auto}`}
+              cx="50"
+              cy="50"
+              r="49"
+              fill="none"
+              stroke="var(--color-yellow-400)"
+              strokeWidth="1.3"
+              pathLength={1}
+              strokeDasharray="1 1"
+              onAnimationEnd={auto.next}
+              style={auto.auto ? progressStyle("draw", DWELL, auto.playing) : undefined}
+            />
+          </svg>
+
+          <div
+            className="hub-window"
+            style={{ "--mox": `${50 + at.m.x * 50}%`, "--moy": `${50 + at.m.y * 50}%`, "--dox": `${50 + at.d.x * 50}%`, "--doy": `${50 + at.d.y * 50}%` } as CSSProperties}
+            onPointerDown={(e) => e.pointerType !== "mouse" && (swipe.current = e.clientX)}
+            onPointerUp={onUp}
+            onPointerCancel={() => (swipe.current = null)}
+          >
+            {items.map((a, i) => {
+              const on = i === index;
+              if (!on && i !== pair.prev && i !== (index + 1) % items.length) return null; // the next one is fetched ahead
+              return (
+                <div key={a.id} className={`absolute inset-0 bg-indigo-50 ${on ? "hub-iris z-[2]" : i === pair.prev ? "z-[1]" : "z-0 opacity-0"}`}>
+                  {a.image?.src ? (
                     <Image
                       src={a.image.src}
-                      alt={a.image.alt}
+                      alt={on ? a.image.alt : ""}
                       fill
-                      sizes="(min-width: 1024px) 25vw, 78vw"
+                      sizes="(min-width: 1024px) 440px, 230px"
                       draggable={false}
-                      className="img-grade object-cover transition-transform duration-[1.2s] ease-[var(--ease-out-expo)] group-hover:scale-[1.05] group-data-[lit=true]:scale-[1.05]"
+                      className={`img-grade object-cover ${on ? "[animation:hub-settle_1.4s_var(--ease-out-expo)_both]" : ""}`}
                     />
-                    <span className="t-micro absolute bottom-3 left-3 max-w-[calc(100%-1.5rem)] bg-paper/90 px-2.5 py-1 text-steel-700">Illustrative{a.image.credit ? ` · ${a.image.credit}` : ""}</span>
-                  </>
-                ) : (
-                  <div className="absolute inset-0 bg-gradient-to-br from-indigo-50 via-blue-50 to-paper">
-                    {/* a route line crossing the tile: the brand device, quietly */}
-                    <svg aria-hidden viewBox="0 0 100 75" className="absolute inset-0 h-full w-full" preserveAspectRatio="none" fill="none">
-                      <path d="M -2 62 C 22 62, 30 30, 54 34 C 76 38, 82 12, 102 10" stroke="var(--color-indigo-700)" strokeOpacity="0.18" strokeWidth="0.5" vectorEffect="non-scaling-stroke" />
-                      <path d="M -2 70 C 28 70, 40 46, 64 50 C 84 53, 90 28, 102 24" stroke="var(--color-yellow-400)" strokeOpacity="0.55" strokeWidth="0.5" vectorEffect="non-scaling-stroke" />
-                    </svg>
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <span className="flex h-24 w-24 items-center justify-center bg-paper text-indigo-700 shadow-[var(--shadow-card)] transition-colors duration-300 group-hover:bg-indigo-700 group-hover:text-paper group-data-[lit=true]:bg-indigo-700 group-data-[lit=true]:text-paper">
-                        <Icon name={a.icon} size={44} strokeWidth={1.4} draw />
-                      </span>
-                    </div>
-                  </div>
-                )}
-                <span aria-hidden className="t-micro tnum absolute left-3 top-3 bg-ink px-2.5 py-1 text-paper">
-                  •
-                </span>
-              </div>
-              <div className="flex flex-1 flex-col p-6 lg:p-7">
-                <div className="flex items-center gap-3">
-                  {a.image?.src ? <Icon name={a.icon} size={22} className="shrink-0 text-indigo-700" /> : null}
-                  <h3 className="t-s text-ink">{a.title}</h3>
+                  ) : (
+                    <span className="absolute inset-0 flex items-center justify-center text-indigo-700">
+                      <Icon name={a.icon} size={72} strokeWidth={1.2} draw />
+                    </span>
+                  )}
                 </div>
-                <p className="mt-3 flex-1 text-[0.9375rem] leading-relaxed text-steel-700">{a.text}</p>
-                <span aria-hidden className="mt-6 block h-[3px] w-10 bg-yellow-400 transition-[width] duration-500 ease-[var(--ease-out-expo)] group-hover:w-20 group-data-[lit=true]:w-20" />
-              </div>
-            </article>
-          </li>
-        ))}
-        <li aria-hidden className="w-px shrink-0 sm:w-[var(--margin)]" />
-      </Rail>
-      </Flow>
+              );
+            })}
+            {items[index].image?.src ? (
+              <span className="t-micro absolute bottom-3 left-1/2 z-[3] -translate-x-1/2 rounded-full bg-paper/90 px-2.5 py-0.5 text-steel-700">Illustrative</span>
+            ) : null}
+          </div>
+
+          <ul>
+            {items.map((a, i) => {
+              const on = i === index;
+              const side = angles[i].d.x >= 0 ? "right" : "left";
+              return (
+                <li
+                  key={a.id}
+                  data-side={side}
+                  className="hub-at"
+                  style={{ "--mx": angles[i].m.x, "--my": angles[i].m.y, "--dx": angles[i].d.x, "--dy": angles[i].d.y } as CSSProperties}
+                >
+                  <button
+                    type="button"
+                    aria-pressed={on}
+                    aria-describedby={`amenity-${a.id}`}
+                    onPointerEnter={(e) => e.pointerType === "mouse" && auto.show(i)}
+                    onFocus={(e) => e.target.matches(":focus-visible") && auto.show(i)}
+                    onClick={() => auto.take(i)}
+                    className={`group flex items-center gap-3 rounded-full text-left ${side === "left" ? "lg:flex-row-reverse lg:text-right" : ""}`}
+                  >
+                    <span
+                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border shadow-sm transition-[background-color,border-color,color,transform] duration-300 ${
+                        on ? "scale-110 border-yellow-400 bg-yellow-400 text-ink" : "border-ink/15 bg-paper text-indigo-700 group-hover:border-indigo-700"
+                      }`}
+                    >
+                      <Icon name={a.icon} size={20} />
+                    </span>
+                    <span
+                      className={`t-s sr-only max-w-[13rem] xl:max-w-[18rem] transition-[color,transform] duration-300 lg:not-sr-only lg:text-[1.1875rem] ${on ? "text-indigo-700" : "text-ink/70 group-hover:text-ink"}`}
+                    >
+                      {a.title}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+
+        {/* every description is here, stacked in one cell, so the height never changes */}
+        <div className="hub-caption mx-auto mt-6 grid max-w-[34rem] text-center">
+          {items.map((a, i) => (
+            <div key={a.id} id={`amenity-${a.id}`} className={`[grid-area:1/1] ${i === index ? "[animation:fade-up_.55s_var(--ease-out-expo)_both]" : "invisible"}`}>
+              <h3 className="t-m text-ink">{a.title}</h3>
+              <p className="mt-2 text-[0.9375rem] leading-relaxed text-steel-700 lg:text-[1rem]">{a.text}</p>
+              {a.image?.credit ? <p className="t-micro mt-2 text-steel-500">{a.image.credit}</p> : null}
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-5 flex justify-center">
+          <AutoplayToggle stopped={auto.stopped} onToggle={auto.toggle} label="the amenities" />
+        </div>
+      </div>
     </section>
   );
 }

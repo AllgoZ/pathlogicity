@@ -45,9 +45,8 @@ const ENTRANCES: Entrance[] = [
     frames: (el) => [{ clipPath: el.previousElementSibling ? "inset(0 0 0 100%)" : "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)" }],
     duration: 950,
   },
-  // §05 — sector diamonds spin in; track-record figures rise and settle
+  // §05 — sector diamonds spin in
   { sel: "#path-group [data-mobile-rise] li > span", frames: () => [{ rotate: "-135deg", scale: 0 }, { rotate: "45deg", scale: 1 }], duration: 700, easing: POP, stagger: 70 },
-  { sel: "#path-group ul.grid-cols-2 > li > div", frames: () => [{ scale: 0.8, translate: "0 16px", transformOrigin: L }, { scale: 1, translate: "0 0", transformOrigin: L }], duration: 800, stagger: 80 },
 ];
 
 const clamp01 = (n: number) => Math.min(1, Math.max(0, n));

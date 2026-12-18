@@ -2,8 +2,8 @@ import type { Homepage } from "@/lib/content";
 import type { Destination, Partner } from "@/lib/content/types";
 import { ArrowLink } from "@/components/ui/Button";
 import { Flow } from "@/components/ui/Flow";
-import { Icon } from "@/components/ui/Icon";
 import { Metric } from "@/components/ui/Metric";
+import { EcosystemBuilder } from "./EcosystemBuilder";
 import { GatiShaktiMap } from "./GatiShaktiMap";
 import { PartnerLogos } from "@/components/ui/PartnerLogos";
 import { Reveal, RevealLines } from "@/components/ui/Reveal";
@@ -42,36 +42,23 @@ export function GatiShaktiBand({ data, partners, destinations }: { data: Homepag
           </div>
         </div>
 
-        {/* ROAD + RAIL + WAREHOUSING + COMMERCIAL + ICD = ONE ECOSYSTEM */}
-        <Flow step={1000}>
-        <Reveal className="mt-16 flex flex-wrap items-stretch gap-px bg-ink/10 shadow-[var(--shadow-card)] lg:mt-20 lg:flex-nowrap" stagger={0.08}>
-          {data.equation.map((t) => (
-            <div key={t.label} data-flow className="group flex grow basis-[calc(50%-1px)] flex-col gap-4 bg-paper px-5 py-7 transition-colors duration-300 hover:bg-indigo-50 group-data-[lit=true]:bg-indigo-50 sm:basis-[calc(33.333%-1px)] lg:basis-0 lg:px-7 lg:py-9">
-              <Icon name={t.icon} size={30} draw className="text-indigo-700" />
-              <p className="text-[clamp(1rem,1.2vw,1.1875rem)] font-bold text-ink">{t.label}</p>
-            </div>
-          ))}
-          <div className="flex w-full items-center gap-5 bg-yellow-400 px-6 py-7 text-ink lg:w-auto lg:flex-[1.4] lg:py-9">
-            <span aria-hidden className="text-4xl font-light leading-none">=</span>
-            <p className="text-[clamp(1.125rem,1.5vw,1.5rem)] font-bold leading-[1.1]">
-              One
-              <br />
-              <em className="accent [--accent-color:var(--color-ink)]">ecosystem</em>
-            </p>
-          </div>
-        </Reveal>
-        </Flow>
+        {/* ROAD + RAIL + WAREHOUSING + COMMERCIAL + ICD = ONE ECOSYSTEM, built by the visitor (round 11) */}
+        <EcosystemBuilder parts={data.equation} />
 
         {/* Contributing to India's growth story */}
         <p className="t-label mt-16 text-ink lg:mt-20">Contributing to India&apos;s growth story</p>
-        <Reveal as="ol" className="mt-4 grid gap-x-[var(--gutter)] sm:grid-cols-2 lg:grid-cols-3">
-          {data.points.map((p, i) => (
-            <li key={p} className="flex gap-4 border-t border-ink/10 py-5">
-              <span aria-hidden className="t-micro tnum pt-1 text-indigo-700">•</span>
-              <p className="text-[1rem] leading-relaxed text-steel-700">{p}</p>
-            </li>
-          ))}
-        </Reveal>
+        {/* each point lights in turn, and under a mouse */}
+        <Flow step={1600}>
+          <Reveal as="ol" className="mt-4 grid gap-x-[var(--gutter)] sm:grid-cols-2 lg:grid-cols-3">
+            {data.points.map((p) => (
+              <li key={p} data-flow className="group relative flex gap-4 border-t border-ink/10 py-5">
+                <span aria-hidden className="absolute -top-px left-0 h-[3px] w-full origin-left scale-x-0 bg-yellow-400 transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-x-100 group-data-[lit=true]:scale-x-100" />
+                <span aria-hidden className="t-micro tnum pt-1 text-indigo-700">•</span>
+                <p className="text-[1rem] leading-relaxed text-steel-700 transition-colors duration-300 group-hover:text-ink group-data-[lit=true]:text-ink">{p}</p>
+              </li>
+            ))}
+          </Reveal>
+        </Flow>
 
         <Reveal className="mt-10 border-l-[3px] border-yellow-400 pl-6 lg:mt-14 lg:max-w-[62ch]">
           <p className="t-label text-indigo-700">The impact</p>

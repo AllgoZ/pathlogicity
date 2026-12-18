@@ -12,6 +12,7 @@ import type {
   Amenity,
   BlogPost,
   GalleryItem,
+  HeroScene,
   Initiative,
   Leasing,
   MediaAsset,
@@ -94,10 +95,15 @@ export const hero = {
     alt: "Aerial photograph of a large warehouse with a landscaped forecourt and a roundabout at sunset",
   } satisfies MediaAsset,
   /**
-   * The pencil-drawing layer under the photograph (scripts/make-hero-sketch.py): the photograph develops across it on
-   * load, and the roaming lens shows it through the photograph. If the studio has the original line art, swap this file.
+   * The pictures the hero cycles through (round 12: a quiet crossfade, no route board). Road and rail are the client's renders;
+   * the client has no airport or port photograph, so Air and ports is one composite (main.webp), labelled as illustrative.
    */
-  sketch: "/client/hero-v4-sketch.webp",
+  scenes: [
+    { id: "hub", label: "The hub", image: "/client/hero-v4.webp", alt: "Aerial photograph of a large warehouse with a landscaped forecourt and a roundabout at sunset", tag: "Illustrative image", focus: ["50% 50%", "42% 50%"] },
+    { id: "road", label: "Road", image: "/client/image-1729245469753.webp", alt: "Render of the Path Logicity entry gate with trucks and cars driving in", tag: "Render", focus: ["50% 50%", "50% 50%"] },
+    { id: "rail", label: "Rail", image: "/client/image-1729245560924.webp", alt: "Render of the container yard with a train, rail sidings and gantry cranes", tag: "Render", focus: ["50% 50%", "36% 50%"] },
+    { id: "air", label: "Air and ports", image: "/client/main.webp", alt: "An aircraft taking off above a container ship and a truck at a port", tag: "Illustrative image", focus: ["50% 50%", "58% 50%"] },
+  ] satisfies HeroScene[],
 };
 
 export const scale = {

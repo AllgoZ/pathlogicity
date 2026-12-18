@@ -5,6 +5,7 @@ import { Icon } from "@/components/ui/Icon";
 import { Metric } from "@/components/ui/Metric";
 import { Reveal, RevealLines } from "@/components/ui/Reveal";
 import { PathVerticals } from "./PathVerticals";
+import { TrackRecord } from "./TrackRecord";
 
 /** §05 — PATH Group: legacy-led chapter. A highway photograph with the group's figures, About PATH (story, overview, mission, track record), then the verticals. */
 export function PathGroup({ data, standalone = false, legacy = true }: { data: Homepage["pathGroup"]; standalone?: boolean; legacy?: boolean }) {
@@ -95,13 +96,7 @@ export function PathGroup({ data, standalone = false, legacy = true }: { data: H
 
       <div className="shell mt-14 lg:mt-20">
         <p className="t-label text-steel-700">Track record</p>
-        <Reveal as="ul" stagger={0.06} className="mt-4 grid grid-cols-2 border-t border-ink/15 sm:grid-cols-4">
-          {data.about.record.map((m, i) => (
-            <li key={m.unit} className={`border-b border-ink/15 py-6 pr-4 ${i % 2 === 1 ? "pl-5 max-sm:border-l max-sm:border-ink/10" : ""} ${i % 4 !== 0 ? "sm:border-l sm:border-ink/10 sm:pl-6" : ""}`}>
-              <Metric data={m} size="m" valueClassName="text-indigo-700" />
-            </li>
-          ))}
-        </Reveal>
+        <TrackRecord record={data.about.record} />
       </div>
 
       {/* `legacy` = also show PATH Legacy (the verticals) here; the homepage shows it as its own section further up (`PathLegacy`) */}

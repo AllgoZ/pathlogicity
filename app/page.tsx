@@ -25,7 +25,7 @@ export default function HomePage() {
   const settings = getSettings();
   return (
     <>
-      <Hero data={home.hero} settings={settings} />
+      <Hero data={home.hero} />
       <ScaleIndex data={home.scale} />
       <MasterPlan zones={home.zones} />
       <ProjectStatus milestones={home.milestones} lastUpdated={home.statusLastUpdated} leasing={home.leasing} constra={home.constra} />

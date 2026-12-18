@@ -78,3 +78,8 @@ locks up `logo-mark.png` + the tone-matched text image.
 | `renders-sketch/{gate,icd,aerial,warehousing,plan}.webp` | **Generated** pencil drawings of five renders / the master plan, 1600 px wide, same aspect ratio as their sources so they line up (`scripts/make-render-sketches.py`; its `RENDERS` table says which source makes which). Do not hand-edit |
 
 `image-1729245154858.webp` and `image-1729245699855.webp` are the same picture; the renders section shows it once.
+
+## Hero route board (round 11)
+`hero.scenes` in `content/home.ts` reuses files listed above: `hero-v4.webp` (the hub), `image-1729245469753.webp` (Road,
+tagged "Render"), `image-1729245560924.webp` (Rail, "Render") and `main.webp` (Air and Ports, "Illustrative image"; two crops
+of one composite, because no airport or port photograph has been supplied).

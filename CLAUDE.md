@@ -3,13 +3,13 @@
 Guidance for Claude Code in this repo. Read [`AGENTS.md`](./AGENTS.md) first: **this is Next.js 16.4 with breaking changes**. Check `node_modules/next/dist/docs/` before touching any Next API (routing, `next/image` where `priority` is now `preload`, fonts, metadata, `<ViewTransition>`).
 
 Deeper docs (keep them current when work lands):
-- [`architecture files/ARCHITECTURE.md`](./architecture%20files/ARCHITECTURE.md): how the system works (stack, directories, tokens, motion catalogue M1–M31, section order).
+- [`architecture files/ARCHITECTURE.md`](./architecture%20files/ARCHITECTURE.md): how the system works (stack, directories, tokens, motion catalogue M1–M36, section order).
 - [`architecture files/HANDOVER.md`](./architecture%20files/HANDOVER.md): status, where to change things, items waiting on the client, change log (newest first).
-- `docs/PLAN-CLIENT-ROUND-N.md`: the latest client feedback and what changed (round 10 is the newest: `PLAN-CLIENT-ROUND-10.md`). `prompts/clientv*.md` hold the raw client feedback.
+- `docs/PLAN-CLIENT-ROUND-N.md`: the latest feedback and what changed (round 12 is the newest: `PLAN-CLIENT-ROUND-12.md`). `prompts/clientv*.md` hold the raw client feedback.
 
 ## What this is
 
-Marketing site for **Path Logicity**, India's largest Multimodal Logistics Park (about 400 acres, Dobbaspet, Bengaluru), built by PATH Group. A homepage-first site: one long scrolling homepage (about 16 sections plus the footer) and six inner pages that reuse the same section components (`/path-group`, `/logicity-advantage`, `/sustainability`, `/site-tour`, `/news`, `/blogs`). The only server code is `POST /api/enquiry`. The design idea is a thin gold **route line** that threads the page (the hero's own gold route line, then the Scale section, then the left-margin "spine" down to the enquiry block).
+Marketing site for **Path Logicity**, India's largest Multimodal Logistics Park (about 400 acres, Dobbaspet, Bengaluru), built by PATH Group. A homepage-first site: one long scrolling homepage (about 16 sections plus the footer) and six inner pages that reuse the same section components (`/path-group`, `/logicity-advantage`, `/sustainability`, `/site-tour`, `/news`, `/blogs`). The only server code is `POST /api/enquiry`. The design idea is a thin gold **route line** that threads the page (the hero's journey line, then the Scale section, then the left-margin "spine" down to the enquiry block).
 
 ## Commands
 
@@ -50,14 +50,14 @@ Next.js 16.4 (App Router) · React 19.3 (Server Components by default, `"use cli
 
 ## Gotchas
 
-- Keep the four round-10 interactions different from each other (draw, open, pick, flick): the client's complaint was that the sections all felt like the same row of cards.
+- Keep the interactions different from each other (round 10: draw, open, pick, flick; round 11: aim, assemble, switch on, count, and the hero's pick-a-route): the client's complaint was that the sections all felt like the same row of cards.
 - A `next build` run by a coding agent can stop once with `SecurityFatalError` (`experimental.agentUpgrade` in `next.config.ts`); run it again. Ask the user before running any upgrade.
 - The route spine (`RouteSpine`) measures real section tops, so reordering sections is safe, but it starts at `#explore` and ends at `#enquire`.
 - On the homepage the order is: Hero, Scale, Master plan, Project status (+ Space availability), Renders, PATH Group verticals (`PathLegacy`), Hub opener, At a glance, Amenities, Connectivity, Gati Shakti, Sustainability, Business value, Inside Logicity, PATH Group (About), News, Enquire, Footer. Inner pages wrap content in `<div data-inner>`.
 - The §03/§06.1/§09 maps share the official plan (`/client/image-1731136566206.webp`, 2774×1583). §07 and §07.1 share the location map (`/client/345.webp`) and its routes in `connectivity-map/mapGeometry.ts`.
-- The hero photograph (`hero-v4.webp`, a large warehouse at sunset) is labelled "Illustrative image". Do not caption it as the site or call it Warehouse 17 unless the client says so. The hero must keep `id="top"`, `data-stage="discover"` and the `[data-hero-end]` sentinel (nav threshold, spine and rail read them).
+- The hero (round 12) is deliberately minimal: four pictures (`hero.scenes`) that crossfade with a slow push-in, the headline, one line of copy, two actions and one quiet indicator. Do not add a route board, counters or hints back. Road and Rail are the client's renders, their port composite is Air and ports. Its first photograph (`hero-v4.webp`, a large warehouse at sunset) is labelled "Illustrative image". Do not caption it as the site or call it Warehouse 17 unless the client says so. The hero must keep `id="top"`, `data-stage="discover"` and the `[data-hero-end]` sentinel (nav threshold, spine and rail read them).
 - Pinned scenes insert pin-spacers, and ScrollTrigger refreshes triggers in **creation order**. The Scale pin is created a few frames after mount, so it carries `refreshPriority: 1` and re-measures once; without that, anything pinned lower on the page is measured too early (this left a blank stretch after the old Renders pin). Also, `RouteSpine` measures section tops at load and ~1.2 s later, so create pins at mount, not lazily far below the fold as `useMotion` would.
 - Screenshots taken with Playwright inject `caret-color` on inputs and trigger a harmless React hydration warning; it is the test tool, not the site.
 - Unused leftovers (safe to delete): `PlanSvg.tsx`, `planGeometry.ts`, `MmlpNetwork.tsx`, `SurveyGrid.tsx`.
 - Dev-only noise: the Next dev badge, and `reactStrictMode` double-running effects (all scenes use reverting contexts).
-- Commit or push only when asked. Rounds up to 10 are on `main`; the working tree is otherwise the source of truth.
+- Commit or push only when asked. Rounds up to 12 are on `main`.

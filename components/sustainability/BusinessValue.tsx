@@ -1,122 +1,87 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
+import { useRef, useState } from "react";
 import type { Benefit } from "@/lib/content/types";
-import { gsap, MQ, ScrollTrigger } from "@/lib/motion/gsap";
-import { useMotion } from "@/lib/motion/hooks";
+import { progressStyle, useAutoplay } from "@/lib/motion/useAutoplay";
+import { AutoplayToggle } from "@/components/ui/AutoplayToggle";
 import { ArrowLink } from "@/components/ui/Button";
 import { RevealLines } from "@/components/ui/Reveal";
+import { HubSchematic } from "./HubSchematic";
 
-/* Diagram-icons: each shows the idea, not a generic glyph. 64×64. */
-const P = (d: string, extra: Record<string, unknown> = {}) => <path d={d} pathLength={1} {...extra} />;
-const DIAGRAMS: Record<Benefit["id"], ReactNode> = {
-  // shorter cycle
-  tat: (
-    <>
-      <circle cx="32" cy="32" r="25" stroke="rgb(26 28 70 / 0.18)" strokeDasharray="3 4" />
-      {P("M32 18 A14 14 0 1 1 18.5 28.5", { stroke: "var(--color-yellow-400)" })}
-      {P("M14.5 26 18.5 28.5 21.5 24.5", { stroke: "var(--color-yellow-400)" })}
-      <circle cx="32" cy="32" r="2.5" fill="currentColor" />
-    </>
-  ),
-  // stepping down
-  cost: (
-    <>
-      <path d="M8 56 H58" stroke="rgb(26 28 70 / 0.18)" />
-      {P("M8 12 H20 V24 H32 V36 H44 V48 H56", { stroke: "var(--color-yellow-400)" })}
-      {P("M50 43 56 48 50 53")}
-    </>
-  ),
-  // converging
-  connectivity: (
-    <>
-      {P("M6 12 C 28 12, 34 32, 52 32")}
-      {P("M6 32 H52", { stroke: "var(--color-yellow-400)" })}
-      {P("M6 52 C 28 52, 34 32, 52 32")}
-      <circle cx="54" cy="32" r="4" fill="var(--color-yellow-400)" />
-    </>
-  ),
-  // many → one
-  efficiency: (
-    <g className="bv-collapse">
-      <rect x="10" y="10" width="12" height="12" style={{ ["--tx" as string]: "11px", ["--ty" as string]: "11px" }} />
-      <rect x="42" y="10" width="12" height="12" style={{ ["--tx" as string]: "-11px", ["--ty" as string]: "11px" }} />
-      <rect x="10" y="42" width="12" height="12" style={{ ["--tx" as string]: "11px", ["--ty" as string]: "-11px" }} />
-      <rect x="42" y="42" width="12" height="12" style={{ ["--tx" as string]: "-11px", ["--ty" as string]: "-11px" }} />
-      <rect x="26" y="26" width="12" height="12" fill="var(--color-yellow-400)" stroke="var(--color-yellow-400)" />
-    </g>
-  ),
-  // modules added
-  scalability: (
-    <g className="bv-grow">
-      {Array.from({ length: 9 }).map((_, i) => (
-        <rect key={i} x={10 + (i % 3) * 16} y={10 + Math.floor(i / 3) * 16} width="12" height="12" style={{ transitionDelay: `${i * 60}ms` }} data-first={i === 0} />
-      ))}
-    </g>
-  ),
-};
+const STEP = 2200; // ms between one switch and the next
+const WHOLE = 5000; // ms with everything on, before it starts again
 
-/** §08b — Infrastructure that delivers business value. Advantages, not features. */
+/**
+ * §08b — Infrastructure that delivers business value (round 11: "switch on"). Each benefit is a switch that adds its layer
+ * to one schematic of a hub, so the five read as one system. They switch on by themselves, one after another, until the
+ * visitor flips one.
+ */
 export function BusinessValue({ benefits }: { benefits: Benefit[] }) {
   const section = useRef<HTMLElement>(null);
-  const panel = useRef<HTMLDivElement>(null);
+  const n = benefits.length;
+  // steps 0…n = that many switched on; one more step holds the finished picture
+  const auto = useAutoplay(section, n + 2);
+  const [mine, setMine] = useState<boolean[] | null>(null);
+  const flags = mine ?? benefits.map((_, i) => auto.reduced || i < auto.index);
+  const on = Object.fromEntries(benefits.map((b, i) => [b.id, flags[i]])) as Record<Benefit["id"], boolean>;
+  const count = flags.filter(Boolean).length;
+  const nextUp = auto.auto && auto.index < n ? auto.index : -1;
 
-  useMotion(section, (mm) => {
-    mm.add(MQ.desktop, () => {
-      gsap.fromTo(
-        panel.current,
-        { clipPath: "inset(0% 5% 0% 5%)" },
-        { clipPath: "inset(0% 0% 0% 0%)", ease: "none", scrollTrigger: { trigger: section.current, start: "top bottom", end: "top 30%", scrub: true } },
-      );
-    });
-    mm.add(MQ.motion, () => {
-      const svgs = gsap.utils.toArray<SVGElement>("[data-bv]", section.current);
-      const st = ScrollTrigger.create({
-        trigger: section.current,
-        start: "top 55%",
-        once: true,
-        onEnter: () =>
-          svgs.forEach((s, i) =>
-            setTimeout(() => {
-              s.classList.add("is-drawing", "is-on");
-              setTimeout(() => s.classList.remove("is-drawing", "is-on"), 1600);
-            }, i * 160),
-          ),
-      });
-      return () => st.kill();
-    });
-  });
+  const flip = (i: number) => {
+    auto.stop();
+    setMine(flags.map((v, k) => (k === i ? !v : v)));
+  };
 
   return (
-    <section ref={section} id="business-value" data-stage="believe" aria-labelledby="bv-title" className="relative bg-porcelain">
-      <div ref={panel} className="relative bg-stone section-pad">
-        <div className="shell grid-12 gap-y-8">
-          <div className="col-span-4 sm:col-span-8 lg:col-span-8">
-            <p className="t-label flex items-center gap-2.5 text-ink">
-              <span aria-hidden className="text-indigo-700">•</span> Business value
-            </p>
-            <RevealLines id="bv-title" lines={["Infrastructure", "that delivers", "*business value*"]} className="t-xl mt-5 text-ink" />
-          </div>
-          <div className="col-span-4 flex items-end sm:col-span-8 lg:col-span-3 lg:col-start-10 lg:justify-end">
-            <ArrowLink href="/sustainability#business-value">Explore sustainability</ArrowLink>
-          </div>
+    <section ref={section} id="business-value" data-stage="believe" aria-labelledby="bv-title" className="relative bg-stone section-pad">
+      <div className="shell grid-12 gap-y-8">
+        <div className="col-span-4 sm:col-span-8 lg:col-span-8">
+          <p className="t-label flex items-center gap-2.5 text-ink">
+            <span aria-hidden className="text-indigo-700">•</span> Business value
+          </p>
+          <RevealLines id="bv-title" lines={["Infrastructure", "that delivers", "*business value*"]} className="t-xl mt-5 text-ink" />
         </div>
+        <div className="col-span-4 flex items-end sm:col-span-8 lg:col-span-3 lg:col-start-10 lg:justify-end">
+          <ArrowLink href="/sustainability#business-value" className="min-h-11">
+            Explore sustainability
+          </ArrowLink>
+        </div>
+      </div>
 
-        <ul className="shell no-scrollbar mt-16 flex scroll-pl-[var(--margin)] snap-x snap-mandatory gap-0 overflow-x-auto lg:mt-24 lg:grid lg:grid-cols-5 lg:overflow-visible">
+      <div {...auto.hold} className="shell mt-12 grid items-start gap-8 lg:mt-20 lg:grid-cols-12 lg:gap-12">
+        <figure className="card relative order-first p-3 sm:p-5 lg:order-last lg:col-span-7">
+          <HubSchematic on={on} animate={!auto.reduced && auto.inView} />
+          <figcaption className="mt-2 flex items-center justify-between gap-4 border-t border-ink/10 pt-3">
+            <span className="t-micro text-steel-500">Schematic, not to scale</span>
+            <span className="flex items-center gap-4">
+              <span className="t-micro tnum font-bold text-indigo-700">
+                {count} of {n} on
+              </span>
+              <span className="relative">
+                <AutoplayToggle stopped={auto.stopped} onToggle={() => (auto.stopped && setMine(null), auto.toggle())} label="the schematic" />
+                {/* the last step has no switch to carry the beat */}
+                {auto.auto && auto.index >= n ? <span key={auto.index} aria-hidden onAnimationEnd={auto.next} style={progressStyle("fill-x", WHOLE, auto.playing)} className="absolute -bottom-1.5 left-0 h-[2px] w-full origin-left bg-yellow-400" /> : null}
+              </span>
+            </span>
+          </figcaption>
+        </figure>
+
+        <ul className="border-t border-ink/15 lg:col-span-5">
           {benefits.map((b, i) => (
-            <li key={b.id} className="group w-[78vw] shrink-0 snap-start border-l border-ink/10 px-6 pb-4 first:border-l-0 first:pl-0 sm:w-[44vw] lg:w-auto lg:px-7 lg:first:pl-0">
-              <span aria-hidden className="t-micro text-steel-500">•</span>
-              <svg data-bv viewBox="0 0 64 64" width="72" height="72" fill="none" stroke="var(--color-indigo-700)" strokeWidth="1.75" className="icon-draw mt-6 text-indigo-700" aria-hidden>
-                {DIAGRAMS[b.id]}
-              </svg>
-              <h3 className="mt-7 font-display text-[clamp(1.125rem,1.35vw,1.375rem)] font-bold leading-[1.2] text-ink">{b.title}</h3>
-              <p className="mt-3 text-[0.9375rem] leading-relaxed text-steel-700">{b.text}</p>
+            <li key={b.id} className="relative border-b border-ink/15">
+              <button type="button" role="switch" aria-checked={flags[i]} onClick={() => flip(i)} className="group flex w-full cursor-pointer items-start gap-4 py-4 text-left lg:py-5">
+                <span aria-hidden className={`relative mt-0.5 block h-6 w-11 shrink-0 rounded-full transition-colors duration-300 ${flags[i] ? "bg-indigo-700" : "bg-ink/15 group-hover:bg-ink/25"}`}>
+                  <span className={`absolute left-0.5 top-0.5 block h-5 w-5 rounded-full shadow-sm transition-all duration-500 ease-[var(--ease-out-expo)] ${flags[i] ? "translate-x-5 bg-yellow-400" : "translate-x-0 bg-paper"}`} />
+                </span>
+                <span>
+                  <span className={`block font-display text-[1.125rem] font-bold leading-tight transition-colors ${flags[i] ? "text-ink" : "text-steel-700 group-hover:text-ink"}`}>{b.title}</span>
+                  <span className="mt-1.5 block text-[0.9375rem] leading-relaxed text-steel-700">{b.text}</span>
+                </span>
+              </button>
+              {i === nextUp ? <span key={auto.index} aria-hidden onAnimationEnd={auto.next} style={progressStyle("fill-x", STEP, auto.playing)} className="absolute -bottom-px left-0 h-[3px] w-full origin-left bg-yellow-400" /> : null}
             </li>
           ))}
         </ul>
-        <p className="shell t-micro mt-6 text-steel-500 lg:hidden" aria-hidden>
-          Swipe →
-        </p>
       </div>
     </section>
   );

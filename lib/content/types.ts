@@ -24,6 +24,9 @@ export type IconName =
   | "ev"
   | "efficiency"
   | "truck"
+  | "train"
+  | "plane"
+  | "ship"
   | "food"
   | "fuel"
   | "wrench"
@@ -55,6 +58,18 @@ export interface NavItem {
   label: string;
   href: string;
   children?: NavChild[];
+}
+
+/** One picture in the homepage hero's slow crossfade (round 12) */
+export interface HeroScene {
+  id: "hub" | Mode;
+  label: string;
+  image: string;
+  alt: string;
+  /** what kind of picture this is, shown on screen so it is never mistaken for a site photograph */
+  tag: "Render" | "Illustrative image";
+  /** `object-position` on wide screens and on phones */
+  focus: [string, string];
 }
 
 export interface MediaAsset {

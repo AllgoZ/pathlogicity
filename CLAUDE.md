@@ -52,7 +52,7 @@ Next.js 16.4 (App Router) · React 19.3 (Server Components by default, `"use cli
 ## Gotchas
 
 - §03 on desktop: the drawing's width follows the window height (`--plan-ratio`, `100svh - 14rem`) so the whole plan stays on screen, and the zone card sits beside it, never over it.
-- Several pictures are not the Path Logicity site and their source and rights are unknown (Yards: a shipyard with another company's name on the crane; Commercial: towers by a highway; Renders → Rail terminal: a photograph of a METRANS terminal). Keep their "Illustrative" labels; do not remove them or present the pictures as the site. See HANDOVER §4.
+- Several pictures are not the Path Logicity site and their source and rights are unknown (Yards: a shipyard with another company's name on the crane; Commercial: towers by a highway; Renders → Rail terminal: a photograph of a METRANS terminal, its name painted out of the served copy). Keep their "Illustrative" labels; do not remove them or present the pictures as the site. See HANDOVER §4.
 - Keep the interactions different from each other (round 10: draw, open, pick, flick; round 11: aim, assemble, switch on, count, and the hero's pick-a-route): the client's complaint was that the sections all felt like the same row of cards.
 - A `next build` run by a coding agent can stop once with `SecurityFatalError` (`experimental.agentUpgrade` in `next.config.ts`); run it again. Ask the user before running any upgrade.
 - The route spine (`RouteSpine`) measures real section tops, so reordering sections is safe, but it starts at `#explore` and ends at `#enquire`.

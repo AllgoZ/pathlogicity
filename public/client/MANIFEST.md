@@ -93,7 +93,7 @@ Made from the files in `prompts/new images/` (originals copied to `reference/ima
 | `ecosystem-park.webp` | `eco system.jpeg` | Scale → Ecosystem preview, labelled "Illustrative" |
 | `connectivity-ports.webp` | `connectivity.webp` | Scale → Connectivity preview, labelled "Illustrative" |
 | `rail-terminal.webp` | `rail render.jpeg` | Master plan → Rail Terminal panel. 517×414 (small: not for large use) |
-| `rail-intermodal.webp` | `Metrans-intermodal-terminal-in-Prague.jpg` | Renders → "Rail terminal", 960×540, tagged "Photo" and captioned illustrative. **Not this site**: a photograph of a METRANS terminal, name visible on the crane. Source and rights to be confirmed |
+| `rail-yard.webp` | `Metrans-intermodal-terminal-in-Prague.jpg` | Renders → "Rail terminal", 960×540, tagged "Photo" and captioned illustrative. The METRANS name is painted out of this copy (the original in `reference/images/rail-intermodal-v6.jpg` keeps it). **Still not this site**, and hiding the name gives no right to use it: source and rights to be confirmed |
 | `amenities/multi-commodity.webp` | `image-1729245608818.webp` (already here) | Crop for the Multi Commodity amenity |
 
 `image-1731136566206.webp` (the earlier plan) is now used only by `scripts/make-render-sketches.py`; `renders-sketch/plan.webp`

@@ -389,7 +389,7 @@ const render = (src: string, alt: string): MediaAsset => ({ slot: "Render", spec
 const sketch = (name: string) => `/client/renders-sketch/${name}.webp`;
 export const renders: GalleryItem[] = [
   { id: "aerial", title: "Warehousing", caption: "The park from above", media: render("/client/image-1720613648983.webp", "Aerial render of Path Logicity, with rows of warehouses beside the rail terminal"), sketch: sketch("aerial") },
-  { id: "rail", title: "Rail terminal", caption: "Illustrative photograph · containers and wagons at a rail terminal", tag: "Photo", media: render("/client/rail-intermodal.webp", "Illustrative photograph of a rail terminal with stacked containers, wagons and a gantry crane"), sketch: sketch("rail") },
+  { id: "rail", title: "Rail terminal", caption: "Illustrative photograph · containers and wagons at a rail terminal", tag: "Photo", media: render("/client/rail-yard.webp", "Illustrative photograph of a rail terminal with stacked containers, wagons and a gantry crane"), sketch: sketch("rail-yard") },
   { id: "gate", title: "The entry gate", caption: "Arrival from the approach road", media: render("/client/image-1729245469753.webp", "Render of the Path Logicity entry gate"), sketch: sketch("gate") },
   { id: "icd", title: "Container yard & ICD", caption: "Gantry cranes at the inland container depot", media: render("/client/image-1729245560924.webp", "Render of the container yard with gantry cranes"), sketch: sketch("icd") },
   { id: "warehousing", title: "Grade-A warehousing", caption: "5.2 million sq. ft. total warehousing area · solar roofs and green belts", media: render("/client/image-1729245699855.webp", "Render of Grade-A warehousing rows with rooftop solar and green belts"), sketch: sketch("warehousing") },

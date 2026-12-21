@@ -2,7 +2,7 @@
 
 > Living status document. **Update the "Status" and "Change log" sections whenever work lands**
 > (newest first). How the system works is in [`ARCHITECTURE.md`](./ARCHITECTURE.md).
-> **Last updated: 2026-12-18** — round 12 (the hero redone: clean, aperture / glide / crossfade motion) sits on top of round 11; both are committed and pushed to `main`. See §1 and the change log.
+> **Last updated: 2026-12-21** — round 13 (client feedback v5) and its same-day follow-ups are implemented, committed and pushed to `main`. See §1 and the change log.
 
 ---
 
@@ -14,10 +14,11 @@
 | Inner pages | **Built:** `/path-group`, `/logicity-advantage`, `/sustainability`, `/site-tour`, `/news`, `/blogs` (each a `PageHero` plus the homepage sections). Blogs shows a designed empty state until real posts exist |
 | Enquiry form | Wired to `POST /api/enquiry`. **Needs `ENQUIRY_WEBHOOK_URL`** (e.g. in Vercel) or production shows a call/email fallback instead of sending |
 | Parked by decision | **Constra** project-status content (the viewer is built; the footage is not on the site) |
-| Branch | `main` = `origin/main` (see `git log`; the round 10 commit is the newest). Also pushed: `client-round-2`, `mobile-polish`, `hero-line-mobile` (all fully merged — safe to delete) |
+| Branch | `main` = `origin/main` (see `git log`; round 13 and its follow-ups are the newest commit). Also pushed: `client-round-2`, `mobile-polish`, `hero-line-mobile` (all fully merged — safe to delete) |
 | Client round 5 | **Done and on `main`**: plan in `docs/PLAN-CLIENT-ROUND-5.md`, audit in `docs/AUDIT-CLIENT-ROUND-5.md`. Warehouse 17 photo and the Constra URL are in; still waiting on the Constra figures and collateral links (see §4) |
 | Client round 6 | **Implemented, on `main`** (2026-10-30): section numbers removed (main sections show their name only; sub-sections and item counters show a bullet), PATH Group **not** moved (client: "skip for now"), larger PATH Group images from pathltd.com, site yellow now the map's `#FFCA00`. Plan and what shipped: `docs/PLAN-CLIENT-ROUND-6.md` |
 | Client round 7 | **Implemented, on `main`** (2026-11-04): tab icon, Path Group tab last, darker dropdown text, verticals heading "PATH Group", Renders before it and renamed "Path Logicity, in renders", new Highway Construction and Road Engineering photos, CSR tab (empty), hero cursor fix, 400-acre previews autoplay, 5.2 Mn sq. ft. total warehousing area, authorities = NHLML + Bengaluru MMLP. Plan, questions and image audit: `docs/PLAN-CLIENT-ROUND-7.md` |
+| Round 13 | **Implemented, on `main`** (2026-12-21, client feedback v5, plus follow-ups). Four items still wait on the client. Plan, results and questions: `docs/PLAN-CLIENT-ROUND-13.md` |
 | Round 12 | **Done** (2026-12-18, client: "hero has so much clutter and the same animation"): the hero is one picture, headline, copy, two actions and a quiet picture indicator; four pictures crossfade with a slow push-in; the opening is an aperture and the text glides in from the left. Hero only. Plan: `docs/PLAN-CLIENT-ROUND-12.md` |
 | Round 11 | **Done** (2026-12-18; its hero was replaced by round 12): the hero is "pick a route"; "One hub", the Gati Shakti equation, Business value and the PATH track record each have something to do. Plan, checks and questions: `docs/PLAN-CLIENT-ROUND-11.md` |
 | Client round 10 | **Implemented, on `main`** (2026-12-18): Scale rows are no longer links; header **About** replaces Path Group (no dropdown); Renders is a drawing-to-render stage (no pin); verticals are slats that open; Amenities is a hub; News is a story deck; all four play by themselves until the visitor takes over. Plan, checks and questions: `docs/PLAN-CLIENT-ROUND-10.md` |
@@ -25,8 +26,8 @@
 | Client round 8 | **Implemented, committed with round 9** (2026-11-14): new hero from `prompts/hero.webp` with new motion, brighter yellow (`#ffd60a`), 400-acre previews auto-open one by one, partner logos scroll slowly left to right, hover-only effects play in turn (`ui/Flow`). Plan, hover audit and questions: `docs/PLAN-CLIENT-ROUND-8.md` |
 | Hero redesign (round 6, superseded by round 8) | **Implemented, on `main`** (2026-10-30, client: "hero is plain, make it interactive"): see `docs/PLAN-HERO-REDESIGN.md` and ARCHITECTURE M23. Desktop and phone; **not yet tried on a physical device** |
 | Pull request | PR #1 (round 2) was merged earlier. Round 4 went to `main` by fast-forward/merge, with no PR |
-| Uncommitted | Nothing: rounds 11 and 12 are committed and pushed |
-| Quality | Typecheck clean · build passes · accessibility / best practices / SEO **100** on `/`, `/sustainability`, `/path-group`, `/logicity-advantage` · CLS 0 · performance on `/`, round 11, two runs: desktop 75 and 96, mobile 67 and 68 (not compared side by side; round 10 recorded ~90 and ~46) · no sideways overflow at 320–1440px (Chromium) |
+| Uncommitted | Nothing |
+| Quality | Round 13 follow-ups: typecheck and build only (the user tests in the browser). Round 13: typecheck clean, build passes, no sideways overflow at 320–1440px (Chromium), **Lighthouse not re-run**. Last Lighthouse (round 11): accessibility / best practices / SEO **100** on `/`, `/sustainability`, `/path-group`, `/logicity-advantage` · CLS 0 · performance on `/`, round 11, two runs: desktop 75 and 96, mobile 67 and 68 (not compared side by side; round 10 recorded ~90 and ~46) · no sideways overflow at 320–1440px (Chromium) |
 | Browsers | Rounds 10 and 11 checked in headless Chromium (desktop, touch phone, reduced motion). Firefox and WebKit were last checked in round 4. **No physical-device pass yet** |
 
 ---
@@ -58,7 +59,7 @@ npm run typecheck
 | A headline accent word | Wrap it in `*asterisks*` in the content string (rendered by `lib/accent.tsx`, colour only) |
 | Colours, type scale, utilities | `app/globals.css` (`@theme` + `@utility`) |
 | Hero pictures (round 12) | `hero.scenes` in `content/home.ts`: picture, label, tag ("Render" / "Illustrative image") and crop (`focus`: desktop, phone). `DWELL_FIRST` / `DWELL` / `FADE` in `hero/Hero.tsx` |
-| Round 11 sections | `advantage/HubOpener.tsx` (`EVERY`) · `advantage/EcosystemBuilder.tsx` (`STEP`, `WHOLE`) · `sustainability/BusinessValue.tsx` + `HubSchematic.tsx` (`STEP`, `WHOLE`; the drawing) · `path-group/TrackRecord.tsx` (`DWELL`) |
+| Round 11 sections | `advantage/EcosystemBuilder.tsx` (`STEP`, `WHOLE`) · `sustainability/BusinessValue.tsx` + `HubSchematic.tsx` (`STEP`, `WHOLE`; the drawing) · `path-group/TrackRecord.tsx` (`DWELL`) |
 | Hero image / copy | `hero` in `content/home.ts`: `video.poster` = `/client/hero-v4.webp` (2560 px, from `reference/images/hero2.png`); set `video.src` for a film (it plays only while the hub picture shows). Headline lines are set as two rows and `*word*` is gold; timings are the `animation-delay`s in `Hero.tsx` (`INTRO`, `ROW_STEP`) and the `hero-*` block of `globals.css`. The round 8 pencil layer (`hero-v4-sketch.webp`, `scripts/make-hero-sketch.py`) is no longer used by the hero |
 | Fonts and type scale | `app/layout.tsx` (Manrope + Inter) · `@utility t-*` in `app/globals.css` · `ui/Metric.tsx` sizes |
 | PATH Group verticals, About, figures | `pathGroup` in `content/home.ts` (`verticals`, `about`, `metrics`); images and sources in `public/client/path-group/` |
@@ -72,9 +73,12 @@ npm run typecheck
 | The page-wide route line | `components/navigation/RouteSpine.tsx` |
 | Motion for a section | `useMotion(ref, mm => mm.add(MQ.motion, …))`, lazy and reduced-motion safe |
 | Official plan zones | `scripts/generate-plan-zones.py` — re-run after any new plan drawing (`pip install numpy opencv-python-headless pillow`); the legend colour → zone mapping is `ZONES`; output is `master-plan/officialZones.ts` (do not hand-edit) |
-| Figures' places on the plan (§06.1) | `ANCHORS` in `components/advantage/SpecDrawing.tsx` (image pixel space 2774×1583) |
+| Figures' places on the plan (§06.1) | `ANCHORS` in `components/advantage/SpecDrawing.tsx` (image pixel space 2724×1668) |
+| A new official plan drawing | Replace `reference/images/master-plan-v2.png`, then in `scripts/generate-plan-zones.py` re-check `CROP`, the legend colours and the hand-traced areas (`EXTRA_ROADS`, `IGNORE`, `CFS_BOX`), and re-run it. It also writes `master-plan.webp` and `master-plan-16x9.webp` |
+| The hub map ("One hub. Every route.") | `components/advantage/HubOpener.tsx`: `SPOTS` (where each connection sits, wide and tall), `TONE` (colours), `EVERY` |
+| The India map (PM Gati Shakti) | `components/advantage/GatiShaktiMap.tsx` (`PLACES`, `DWELL`); the outline is `advantage/indiaOutline.ts`, generated by `scripts/generate-india-map.py` |
 | Zone zoom levels / tour order (§09) | `ZOOM` and `TOUR` in `components/site-tour/SiteTourPreview.tsx` |
-| Map routes / pins (§07 and §07.1) | `components/connectivity-map/mapGeometry.ts` (pixel space of `public/client/345.webp`, 1320×1232); label placement in `PLACE` in `advantage/GatiShaktiMap.tsx` |
+| Map routes / pins (§07) | `components/connectivity-map/mapGeometry.ts` (pixel space of `public/client/345.webp`, 1320×1232) |
 | Amenities and their photos | `amenities` in `content/home.ts`; files and licences in `public/client/amenities/` (+ `CREDITS.md`) |
 | Blog posts | `blogs` in `content/home.ts` (empty today — never invent posts) |
 | Partner logos | `partners` in `content/home.ts` + files in `public/client/partners/` |
@@ -122,6 +126,8 @@ drop.
 | 23 | **Round 8**: confirm the hero photograph is meant as an *illustrative image* (it shows a European logistics park, not the site; the front page no longer uses the Warehouse 17 photo); if the studio has the original line art of the whole scene, send it to replace the generated pencil layer; an exact brand yellow if `#ffd60a` is not the one; the Bengaluru MMLP logo (the chip still shows a name) | `content/home.ts`, `public/client/hero-v3*.webp` |
 | 24 | **Round 10**: is there a separate render for "Solar roofs, green belts" (it was the same file as "Grade-A warehousing", so they are one stop now)? News, media-coverage, events and CSR items with date, source and link: the story deck has only three project updates | `renders`, `news` in `content/home.ts` |
 | 17 | The footer address is PATH's Indore registered office — confirm what should show | `settings.address` |
+| 26 | **Round 13**: a Google Earth capture or the exact site pin for the location picture; whether Project status is where the Warehouse 7 picture was meant to go; which Rail Terminal / Warehouse section becomes its own page, and its content; which sections need more text; the Logicity 360 link or content; whether `masterplan.png` is the "latest map"; approval of the India boundary and any real MMLP locations; the renders' "additional components" | `docs/PLAN-CLIENT-ROUND-13.md` §3 |
+| 27 | **Picture rights, before the site goes public**: the Yards picture (a shipyard, another company's name on the crane), the Commercial picture (towers by a highway) and the Renders rail-terminal picture (a photograph of a METRANS terminal) are not this site and their source and rights are unknown. Own renders or written permission are needed | `zones`, `renders` in `content/home.ts`; `public/client/MANIFEST.md` |
 | 25 | **Round 11 / 12**: is there a real aerial or drone film for the hero, and an airport or port picture for "Air and ports" (it is one composite, `main.webp`)? | `hero.scenes`, `hero.video.src` |
 
 ---
@@ -158,8 +164,9 @@ drop.
   re-check each zone (the QA overlay approach is described in `docs/PLAN-OFFICIAL-MAP-REUSE.md`).
 - **§09 camera:** on desktop the map responds to clicks and the chips, **not hover** — the camera moves, so a
   hover target would chase the cursor.
-- **Gati Shakti map and §07 share route geometry.** Routes are schematic traces of the roads on the client's
-  map, not survey-accurate; the map says "not to scale". No map of India is drawn on purpose.
+- **Three schematic maps, none survey-accurate:** the hub map and the §07 routes say "not to scale"; the India map says
+  its dotted lines are not planned routes or sites. The India boundary is the India point-of-view outline and is
+  **pending client approval**.
 - **Stock imagery** is always labelled "Illustrative" and credited (`public/client/amenities/CREDITS.md`,
   `public/construction/CREDITS.md`). The repair photo is **CC BY 2.0 and must keep its credit**.
 - **Renders:** the client's renders have strong yellow and green casts; `img-grade` and washes compensate.
@@ -175,6 +182,13 @@ drop.
 
 | Date | Change |
 |---|---|
+| 2026-12-21 | **Rail terminal picture and Business value colours**: the Renders "Rail terminal" stop is now a photograph of a rail terminal (`/client/rail-intermodal.webp`, corner tag "Photo", captioned "Illustrative photograph", new pencil drawing); the map's Rail Terminal card keeps the old picture. Business value: one indigo for every switch and title, light orange instead of yellow, and an indigo / blue / light orange schematic. Committed and pushed with round 13. Type check and build only |
+| 2026-12-21 | **Light motion in two still sections**. Project at a glance: a gold signal runs along each leader line (desktop), the figure tour now loops until the first hover or focus, and the lit figure gets a gold bar. Sustainability: the gold dot circles the ring, initiatives keep lighting in turn until a pointer takes over (with a pulse and an icon redraw), a ring node and its row light together, and dots run along the story arrows. Reduced motion stills all of it. Type check and build only |
+| 2026-12-21 | **§03 zone pictures**: Green Infrastructure (the eco-system render), Yards and Commercial now have pictures, each tagged "Illustrative". **Confirm before publishing:** the Yards picture is a waterfront yard with another company's name (SWAN) on the crane, and the Commercial one shows high-rise buildings by a highway; their source and rights are unknown. Type check and build only |
+| 2026-12-21 | **Renders: rail terminal and warehousing split**: five stops now. "Warehousing" keeps the aerial render; "Rail terminal" is new (`/client/rail-terminal.webp`, only 517×414, so it looks soft large) with its own pencil drawing `renders-sketch/rail.webp`. Type check and build only |
+| 2026-12-21 | **Smaller desktop map and the Warehouse 7 picture**: the §03 drawing's width now follows the window height so the whole plan stays on screen, with the zone card beside it instead of over it (phones unchanged). `/client/warehouse-7.webp` replaces the master plan picture in Project status, milestone 01. On first view one zone now rises in 3D by itself and settles back (replaces the flat step-through). Type check and build only: the user is testing in the browser |
+| 2026-12-21 | **§03 master plan in 3D** (on top of round 13): a chosen zone rises as a block while the plan tips back and the rest blurs (`master-plan/ZoneLift.tsx`, ARCHITECTURE M38). A chosen zone is no longer replaced by hovering another. Only this section changed (it is on `/`, `/site-tour` and `/logicity-advantage`). Checked in Chromium (all seven zones, click on the drawing, 390 and 320px, reduced motion); physical phone, Firefox and Safari not |
+| 2026-12-21 | **Round 13** (`docs/PLAN-CLIENT-ROUND-13.md`, client feedback v5): bigger logo; "Enquire" buttons read **Explore Leasing Opportunity**; **≈400** acres; **new master plan** (zones re-traced, outline removed, larger); new Legacy, Ecosystem, Connectivity and Rail Terminal pictures; plan stop removed from Renders; horizontal **Browse by name** under the upright verticals; **One hub** is now a map of the hub's connections; **PM Gati Shakti** is on a map of India; route planner recoloured and livelier; business value bolder in logo colours; verticals button **To Know More**; **seven renamed amenities**; homepage order now Scale → At a glance → Master plan → Status → **Sustainability** → Renders → verticals. Typecheck, build and Chromium checks done; Lighthouse, Firefox, WebKit and a physical phone not |
 | 2026-12-18 | **Round 12** (`docs/PLAN-CLIENT-ROUND-12.md`): **hero redone, nothing else touched.** Cleared out the journey line, distances, five-tab board, coordinates, pencil layer, gold wipe edge and swipe hint. What is left: picture, headline, copy, two actions, and one indicator (picture label, four segments, pause). New motion: an aperture opening, text gliding in from the left row by row, pictures that dissolve into each other while pushing in slowly. Air and Ports became one stop (same picture). `HeroScene` slimmed, `hero.sketch` removed, `Hero` takes only `data`. Typecheck, build and Chromium checks (desktop, phone, swipe, reduced motion) done; Lighthouse, Firefox, WebKit and a physical phone not |
 | 2026-12-18 | **Round 11** (`docs/PLAN-CLIENT-ROUND-11.md`): **hero** was "pick a route" (replaced by round 12) (hub / road / rail / air / ports tabs, picture wipe, journey line with counting distances, plays by itself; swipe replaces drag-to-look on phones; the kicker no longer lists road names). **One hub. Every route.** takes aim: click or tap sends a route in. **Gati Shakti equation** is assembled tile by tile; its growth points light in turn. **Business value** is five switches building one schematic. **PATH track record** is one square per project. New: `EcosystemBuilder`, `HubSchematic`, `TrackRecord`, train / plane / ship icons. Typecheck, build, Lighthouse and browser checks done; Firefox, WebKit and physical devices not |
 | 2026-12-18 | **Client round 10** (`docs/PLAN-CLIENT-ROUND-10.md`): Scale rows are no longer links; header **About** replaces Path Group, with no dropdown (footer column folded into "Navigate"; `/path-group` keeps its address, titled About PATH). Four sections redesigned: **Renders** is one stage where a pencil drawing turns into the render behind a gold line (five stops; two identical images merged; new `scripts/make-render-sketches.py`); **verticals** are upright slats that open (tap rows on phones); **Amenities** is a hub with a round window; **News** is a deck you can throw. All four play by themselves until the visitor takes over (`useAutoplay`, `AutoplayToggle`), still under reduced motion. The Renders pin and `ui/Rail` are removed. Also fixed: an older sideways overflow on narrow touch screens (`overflow-x-clip` on `#status`) |

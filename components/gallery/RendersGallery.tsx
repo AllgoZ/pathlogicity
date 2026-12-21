@@ -207,7 +207,7 @@ export function RendersGallery({ items }: { items: GalleryItem[] }) {
             </button>
 
             <span aria-hidden className="t-micro absolute left-3 top-3 z-[4] rounded-[2px] bg-ink/85 px-2.5 py-1 text-paper transition-opacity duration-300 [[data-render='0']_&]:opacity-0">
-              {item.fit === "contain" ? "Plan" : "Render"}
+              {item.tag ?? (item.fit === "contain" ? "Plan" : "Render")}
             </span>
             <span aria-hidden className="t-micro absolute right-3 top-3 z-[4] rounded-[2px] bg-paper/90 px-2.5 py-1 text-ink transition-opacity duration-300 [[data-drawing='0']_&]:opacity-0">
               Drawing

@@ -10,15 +10,19 @@ type On = Record<Benefit["id"], boolean>;
 
 const INK = "var(--color-ink)";
 const INDIGO = "var(--color-indigo-700)";
-const YELLOW = "var(--color-yellow-400)";
+const ORANGE = "var(--color-orange-300)";
 const move = "transition-[translate,opacity,scale,fill,stroke,stroke-dashoffset] duration-700 ease-[var(--ease-out-expo)] motion-reduce:transition-none";
+
+/**
+ * The section's palette: indigo, two blues and light orange. `ink` marks the light fills and lines that take dark lettering.
+ */
 
 /** the four capabilities: apart (scattered) until "lower cost" brings them together */
 const BLOCKS = [
-  { name: "Warehousing", x: 232, y: 150, from: [-92, -52], tone: "var(--color-indigo-700)" },
-  { name: "ICD", x: 326, y: 150, from: [96, -46], tone: "var(--color-blue-500)" },
-  { name: "Rail terminal", x: 232, y: 230, from: [-86, 62], tone: "var(--color-green-500)" },
-  { name: "Commercial", x: 326, y: 230, from: [100, 56], tone: "var(--color-orange-500)" },
+  { name: "Warehousing", x: 232, y: 150, from: [-92, -52], tone: "var(--color-indigo-700)", ink: false },
+  { name: "ICD", x: 326, y: 150, from: [96, -46], tone: "var(--color-blue-500)", ink: false },
+  { name: "Rail terminal", x: 232, y: 230, from: [-86, 62], tone: "var(--color-indigo-300)", ink: true },
+  { name: "Commercial", x: 326, y: 230, from: [100, 56], tone: ORANGE, ink: true },
 ] as const;
 const W = 82;
 const H = 64;
@@ -36,10 +40,10 @@ const haulPath = (apart: boolean) => HAULS.map(([a, b]) => `M ${centre(a, apart)
 
 /** the ways in: each draws from the edge to the park */
 const LINKS = [
-  { label: "Road", d: "M 0 222 H 176", tone: "var(--color-indigo-700)", tx: 12, ty: 212 },
-  { label: "Rail", d: "M 628 0 L 472 108", tone: "var(--color-blue-500)", tx: 582, ty: 58 },
-  { label: "Air", d: "M 12 16 L 176 108", tone: "var(--color-orange-500)", tx: 46, ty: 22 },
-  { label: "Ports", d: "M 640 330 L 472 310", tone: "var(--color-green-500)", tx: 570, ty: 308 },
+  { label: "Road", d: "M 0 222 H 176", tone: "var(--color-indigo-700)", ink: false, tx: 12, ty: 212 },
+  { label: "Rail", d: "M 628 0 L 472 108", tone: "var(--color-blue-500)", ink: false, tx: 582, ty: 58 },
+  { label: "Air", d: "M 12 16 L 176 108", tone: ORANGE, ink: true, tx: 46, ty: 22 },
+  { label: "Ports", d: "M 640 330 L 472 310", tone: "var(--color-indigo-400)", ink: true, tx: 570, ty: 308 },
 ];
 
 /** the loop the trucks drive */
@@ -58,7 +62,7 @@ export function HubSchematic({ on, animate }: { on: On; animate: boolean }) {
           <g key={l.label}>
             <path d={l.d} fill="none" stroke="rgb(17 18 51 / 0.1)" strokeWidth="3" />
             <path d={l.d} fill="none" stroke={l.tone} strokeWidth="4" pathLength={1} strokeDasharray="1 1" className={move} style={{ strokeDashoffset: on.connectivity ? 0 : 1, transitionDelay: `${i * 90}ms` }} />
-            <text data-way x={l.tx} y={l.ty} fontSize="14" fontWeight="700" fill={on.connectivity ? l.tone : "var(--color-steel-500)"} className={move}>
+            <text data-way x={l.tx} y={l.ty} fontSize="14" fontWeight="700" fill={on.connectivity ? (l.ink ? INK : l.tone) : "var(--color-steel-500)"} className={move}>
               {l.label}
             </text>
           </g>
@@ -71,7 +75,7 @@ export function HubSchematic({ on, animate }: { on: On; animate: boolean }) {
           { x: 250, y: 364, w: 140, h: 54 },
         ].map((p, i) => (
           <g key={i} className={`${move} [transform-box:fill-box] origin-center`} style={{ opacity: on.scalability ? 1 : 0, scale: on.scalability ? "1" : "0.6", transitionDelay: `${i * 110}ms` }}>
-            <rect x={p.x} y={p.y} width={p.w} height={p.h} fill="rgb(255 214 10 / 0.14)" stroke={YELLOW} strokeWidth="2" strokeDasharray="7 5" />
+            <rect x={p.x} y={p.y} width={p.w} height={p.h} fill="rgb(255 165 76 / 0.16)" stroke={ORANGE} strokeWidth="2" strokeDasharray="7 5" />
             <path d={`M ${p.x + p.w / 2 - 9} ${p.y + p.h / 2} h 18 M ${p.x + p.w / 2} ${p.y + p.h / 2 - 9} v 18`} stroke={INK} strokeWidth="2.5" />
           </g>
         ))}
@@ -79,9 +83,9 @@ export function HubSchematic({ on, animate }: { on: On; animate: boolean }) {
         {/* faster turnaround: a loop road, with vehicles going round it */}
         <path d={LOOP} fill="none" stroke="rgb(17 18 51 / 0.1)" strokeWidth="10" />
         <g className={move} style={{ opacity: on.tat ? 1 : 0 }}>
-          <path d={LOOP} fill="none" stroke={YELLOW} strokeWidth="3" />
+          <path d={LOOP} fill="none" stroke={ORANGE} strokeWidth="3" />
           {[0, 1, 2, 3].map((i) => (
-            <rect key={i} x="-10" y="-6" width="20" height="12" rx="2" fill={INK} stroke={YELLOW} strokeWidth="2" transform={animate && on.tat ? undefined : `translate(${[250, 456, 390, 192][i]} ${[122, 200, 322, 250][i]})`}>
+            <rect key={i} x="-10" y="-6" width="20" height="12" rx="2" fill={INK} stroke={ORANGE} strokeWidth="2" transform={animate && on.tat ? undefined : `translate(${[250, 456, 390, 192][i]} ${[122, 200, 322, 250][i]})`}>
               {animate && on.tat ? <animateMotion dur="6s" begin={`-${i * 1.5}s`} repeatCount="indefinite" path={LOOP} rotate="auto" /> : null}
             </rect>
           ))}
@@ -89,13 +93,13 @@ export function HubSchematic({ on, animate }: { on: On; animate: boolean }) {
 
         {/* the hauls between capabilities: long while they are apart, short once they are one */}
         <path d={haulPath(true)} fill="none" stroke="rgb(17 18 51 / 0.35)" strokeWidth="2" strokeDasharray="4 6" className={move} style={{ opacity: apart ? 1 : 0 }} />
-        <path d={haulPath(false)} fill="none" stroke={YELLOW} strokeWidth="5" className={move} style={{ opacity: apart ? 0 : 1, transitionDelay: apart ? "0ms" : "450ms" }} />
+        <path d={haulPath(false)} fill="none" stroke={ORANGE} strokeWidth="5" className={move} style={{ opacity: apart ? 0 : 1, transitionDelay: apart ? "0ms" : "450ms" }} />
 
         {/* the capabilities */}
         {BLOCKS.map((b, i) => (
           <g key={b.name} className={move} style={{ translate: apart ? `${b.from[0]}px ${b.from[1]}px` : "0px 0px", transitionDelay: `${i * 60}ms` }}>
             <rect x={b.x} y={b.y} width={W} height={H} rx="3" className={move} fill={on.efficiency ? b.tone : "var(--color-stone)"} stroke={on.efficiency ? b.tone : "rgb(32 31 133 / 0.4)"} strokeWidth="1.5" />
-            <text data-block x={b.x + W / 2} y={b.y + H / 2 + 4} textAnchor="middle" fontSize={b.name.length > 10 ? 11 : 12} fontWeight="700" className={move} fill={on.efficiency ? "var(--color-paper)" : INDIGO}>
+            <text data-block x={b.x + W / 2} y={b.y + H / 2 + 4} textAnchor="middle" fontSize={b.name.length > 10 ? 11 : 12} fontWeight="700" className={move} fill={on.efficiency ? (b.ink ? INK : "var(--color-paper)") : INDIGO}>
               {b.name}
             </text>
           </g>

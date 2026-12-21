@@ -201,12 +201,12 @@ export function Hero({ data }: { data: Homepage["hero"] }) {
               <p className="hero-glide t-body-l mt-4 max-w-[44ch] text-paper/90 lg:mt-5 [@media(max-width:1023px)_and_(max-height:759px)]:hidden" style={{ animationDelay: `${INTRO + 2 * ROW_STEP}ms` }}>
                 {data.copy}
               </p>
-              <div className="hero-glide mt-5 flex items-center gap-4 sm:gap-7 lg:mt-7" style={{ animationDelay: `${INTRO + 3 * ROW_STEP}ms` }}>
-                <ButtonLink href="#explore" className="flex-1 sm:flex-none">
+              <div className="hero-glide mt-5 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-7 lg:mt-7" style={{ animationDelay: `${INTRO + 3 * ROW_STEP}ms` }}>
+                <ButtonLink href="#explore">
                   Explore the project
                 </ButtonLink>
-                <ArrowLink href="#enquire" tone="light" className="min-h-11 whitespace-nowrap">
-                  Enquire<span className="max-sm:hidden">&nbsp;leasing now</span>
+                <ArrowLink href="#enquire" tone="light" className="min-h-11 whitespace-nowrap max-sm:justify-center">
+                  Explore Leasing Opportunity
                 </ArrowLink>
               </div>
             </div>

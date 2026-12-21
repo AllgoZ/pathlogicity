@@ -1,195 +1,184 @@
 "use client";
 
-import { useRef, useState, type CSSProperties } from "react";
-import type { Destination, Mode } from "@/lib/content/types";
+import { useRef, useState } from "react";
+import type { Destination } from "@/lib/content/types";
 import { gsap, MQ } from "@/lib/motion/gsap";
-import { useIsoLayoutEffect, useMotion } from "@/lib/motion/hooks";
-import { Icon } from "@/components/ui/Icon";
-import { MAP, ROUTES, SITE } from "@/components/connectivity-map/mapGeometry";
-import { useZoneTour } from "@/components/master-plan/OfficialPlanMap";
-
-/** The points, in the order they are drawn (nearest corridors first, far ports last). */
-const ORDER = ["nh648", "strr", "nh48", "dodbele", "kia", "mangalore", "chennai"] as const;
-const SHORT: Record<string, string> = {
-  nh648: "NH 648",
-  strr: "STRR",
-  nh48: "NH 48",
-  dodbele: "Dodbele station",
-  kia: "Kempegowda Airport",
-  mangalore: "Mangalore Port",
-  chennai: "Chennai Port",
-};
-/** where each label sits relative to its pin, chosen so it clears the map's own printed names */
-const PLACE: Record<string, "left" | "right" | "above" | "below"> = {
-  nh648: "below",
-  strr: "right",
-  nh48: "below",
-  dodbele: "below",
-  kia: "left",
-  mangalore: "right",
-  chennai: "left",
-};
-const PLACE_CLASS = {
-  left: "right-3.5 top-0 -translate-y-1/2",
-  right: "left-3.5 top-0 -translate-y-1/2",
-  above: "bottom-3.5 left-0 -translate-x-1/2",
-  below: "left-0 top-3.5 -translate-x-1/2",
-} as const;
-const MODE_COLOR: Record<Mode, string> = {
-  road: "var(--color-indigo-700)",
-  rail: "var(--color-blue-500)",
-  air: "var(--color-orange-600)",
-  port: "var(--color-green-700)",
-};
-const MODE_ICON = { road: "road", rail: "rail", air: "air", port: "port" } as const;
-
-/* Line style per mode (the same language as §07): lengths are screen px × --u (user units per px). */
-const u = (n: number) => `calc(var(--u) * ${n}px)`;
-const stroke = (mode: Mode, w: number): CSSProperties => {
-  const base: CSSProperties = { stroke: MODE_COLOR[mode], strokeWidth: u(w), fill: "none", strokeLinecap: "round", strokeLinejoin: "round" };
-  if (mode === "air") return { ...base, strokeDasharray: `${u(0.1)} ${u(w * 2.2)}`, strokeWidth: u(w * 1.5) };
-  if (mode === "port") return { ...base, strokeDasharray: `${u(w * 4)} ${u(w * 2.4)}`, strokeLinecap: "butt" };
-  if (mode === "rail") return { ...base, strokeDasharray: `${u(w * 3)} ${u(w * 1.4)}`, strokeLinecap: "butt" };
-  return base;
-};
-const casing = (w: number): CSSProperties => ({ stroke: "white", strokeWidth: u(w), fill: "none", strokeLinecap: "round", strokeLinejoin: "round", opacity: 0.92 });
-
-const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(3)}%`;
+import { useMotion } from "@/lib/motion/hooks";
+import { progressStyle, useAutoplay } from "@/lib/motion/useAutoplay";
+import { AutoplayToggle } from "@/components/ui/AutoplayToggle";
+import { INDIA, project } from "./indiaOutline";
 
 /**
- * §07.1 — PM Gati Shakti on the client's own location map (the same image and traced routes as §07).
- * Path Logicity is the hub; every road, rail, air and port link is drawn out from it to its point.
- * Distances are shown only where the client supplied them.
+ * Where the map draws a line to. `port` links are the client's (their distances come from the content). The cities are only
+ * an illustration of national reach: they are not planned routes, and no other logistics park is marked.
+ */
+const PLACES: { id: string; name: string; at: [number, number]; side: "left" | "right" | "above" | "below"; port?: boolean; bend: number }[] = [
+  { id: "chennai", name: "Chennai Port", at: [80.29, 13.09], side: "right", port: true, bend: 0.3 },
+  { id: "hyderabad", name: "Hyderabad", at: [78.49, 17.39], side: "right", bend: 0.14 },
+  { id: "kolkata", name: "Kolkata", at: [88.36, 22.57], side: "right", bend: 0.2 },
+  { id: "guwahati", name: "Guwahati", at: [91.74, 26.14], side: "above", bend: 0.24 },
+  { id: "nagpur", name: "Nagpur", at: [79.09, 21.15], side: "right", bend: 0.14 },
+  { id: "delhi", name: "Delhi NCR", at: [77.21, 28.61], side: "right", bend: 0.1 },
+  { id: "ahmedabad", name: "Ahmedabad", at: [72.57, 23.02], side: "above", bend: -0.16 },
+  { id: "mumbai", name: "Mumbai", at: [72.88, 19.08], side: "left", bend: -0.2 },
+  { id: "mangalore", name: "Mangalore Port", at: [74.82, 12.92], side: "left", port: true, bend: -0.3 },
+];
+const HUB: [number, number] = [77.24, 13.23]; // Dobbaspet
+
+const { width: W, height: H } = INDIA;
+const [HX, HY] = project(...HUB);
+const LINKS = PLACES.map((p) => {
+  const [x, y] = project(...p.at);
+  const mx = (HX + x) / 2 + (y - HY) * p.bend;
+  const my = (HY + y) / 2 - (x - HX) * p.bend;
+  return { ...p, x, y, d: `M ${HX} ${HY} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${x} ${y}` };
+});
+
+const PORT = "#7ee2a4";
+const REACH = "var(--color-yellow-400)";
+/** ms each link stays lit before the next one */
+const DWELL = 2200;
+const PLACE_CLASS = {
+  // on a narrow map there is no room west of the coast, so those names sit under their dots
+  left: "-translate-x-[calc(100%+12px)] -translate-y-1/2 text-right @max-[32rem]:-translate-x-1/2 @max-[32rem]:translate-y-2.5 @max-[32rem]:text-center",
+  right: "translate-x-3 -translate-y-1/2 text-left",
+  above: "-translate-x-1/2 -translate-y-[calc(100%+10px)] text-center",
+  below: "-translate-x-1/2 translate-y-2.5 text-center",
+} as const;
+const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(2)}%`;
+
+/**
+ * §07.1 — PM Gati Shakti on a map of India (client feedback v5: the vision of connected logistics parks across the country,
+ * in place of the Bangalore map that §07 already shows). Lines draw out from Dobbaspet on first view, then light one at a
+ * time until the visitor chooses one.
  */
 export function GatiShaktiMap({ destinations }: { destinations: Destination[] }) {
-  const root = useRef<HTMLDivElement>(null);
-  const svg = useRef<SVGSVGElement>(null);
-  const [active, setActive] = useState<string | null>(null);
-  const byId = Object.fromEntries(destinations.map((d) => [d.id, d]));
-  const ids = ORDER.filter((id) => ROUTES[id] && byId[id]);
-  // client round 8: once the routes have drawn, the points are emphasised one by one by themselves (as a hover would);
-  // the first hover / focus / tap hands control to the visitor for good.
-  const [tour, stopTour] = useZoneTour(root, ids, { start: 5200, step: 1900 });
-  const shown = active ?? tour;
-  const take = (id: string) => {
-    stopTour();
-    setActive(id);
-  };
+  const root = useRef<HTMLElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const auto = useAutoplay(stage, LINKS.length);
+  const [hover, setHover] = useState<string | null>(null);
+  const active = hover ?? (auto.reduced ? null : LINKS[auto.index]?.id ?? null);
+  const km = (id: string) => destinations.find((d) => d.id === id)?.distanceKm ?? null;
 
-  // user-units-per-pixel, so line widths and dashes stay a constant size on screen at any map width
-  useIsoLayoutEffect(() => {
-    const el = svg.current;
-    if (!el) return;
-    const set = () => el.style.setProperty("--u", String(MAP.w / (el.clientWidth || MAP.w)));
-    set();
-    const ro = new ResizeObserver(set);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-
-  // first view: the site pops, the routes draw out one by one, each point lands with its route
   useMotion(root, (mm) => {
     mm.add(MQ.motion, () => {
       const q = gsap.utils.selector(root);
       const tl = gsap.timeline({ scrollTrigger: { trigger: root.current, start: "top 72%", once: true } });
-      tl.from(q("[data-gsite]"), { scale: 0, opacity: 0, duration: 0.7, ease: "back.out(2.4)" })
-        .from(q("[data-gmask]"), { strokeDashoffset: 1, duration: 1.2, ease: "power2.inOut", stagger: 0.32 }, 0.35)
-        .from(q("[data-gpin]"), { scale: 0, opacity: 0, duration: 0.5, ease: "back.out(2.4)", stagger: 0.32 }, 1.2)
-        .from(q("[data-glabel]"), { opacity: 0, y: 6, duration: 0.5, ease: "power2.out", stagger: 0.32 }, 1.3);
+      tl.from(q("[data-gland]"), { opacity: 0, scale: 0.94, transformOrigin: "50% 50%", duration: 0.9, ease: "power3.out" })
+        .from(q("[data-gmask]"), { strokeDashoffset: 1, duration: 1.1, ease: "power2.inOut", stagger: 0.14 }, 0.4)
+        .from(q("[data-gpin]"), { scale: 0, opacity: 0, transformOrigin: "50% 50%", duration: 0.4, ease: "back.out(2.4)", stagger: 0.14 }, 1.1);
     });
   });
 
-  const dist = (d: Destination) => (d.distanceKm !== null ? `${d.distanceKm} km` : null);
-
   return (
     <figure ref={root}>
-      <div className="card relative overflow-hidden" style={{ aspectRatio: `${MAP.w} / ${MAP.h}` }} onPointerLeave={(e) => e.pointerType === "mouse" && setActive(null)}>
-        <svg ref={svg} viewBox={`0 0 ${MAP.w} ${MAP.h}`} role="img" aria-label="Location map: the routes that connect Path Logicity, Dobbaspet to NH 648, STRR, NH 48, Dodbele railway station, Kempegowda International Airport and the ports of Mangalore and Chennai" className="absolute inset-0 h-full w-full">
-          <image href={MAP.src} width={MAP.w} height={MAP.h} />
-          <defs>
-            {ids.map((id) => (
-              <mask key={id} id={`gs-mask-${id}`} maskUnits="userSpaceOnUse" x="0" y="0" width={MAP.w} height={MAP.h}>
-                <path data-gmask d={ROUTES[id].d} pathLength={1} strokeDasharray="1 1" strokeDashoffset={0} style={{ stroke: "white", strokeWidth: u(14), fill: "none", strokeLinecap: "round", strokeLinejoin: "round" }} />
-              </mask>
+      <div ref={stage} {...auto.hold} className="card @container relative mx-auto w-full max-w-[40rem] overflow-hidden bg-[radial-gradient(70%_60%_at_20%_90%,rgb(10_116_194/0.14),transparent_70%),radial-gradient(60%_55%_at_90%_10%,rgb(31_138_76/0.14),transparent_70%)] bg-paper p-2 sm:p-4">
+        <div className="relative" style={{ aspectRatio: `${W} / ${H}` }}>
+          <svg
+            viewBox={`0 0 ${W} ${H}`}
+            role="img"
+            aria-label="Map of India showing Path Logicity at Dobbaspet, its links to the ports of Mangalore and Chennai, and illustrative lines to major cities"
+            className="absolute inset-0 h-full w-full overflow-visible"
+          >
+            <defs>
+              <linearGradient id="gs-land" x1="0" y1="0" x2="0.6" y2="1">
+                <stop offset="0" stopColor="#4a3fb5" />
+                <stop offset="0.55" stopColor="#25318f" />
+                <stop offset="1" stopColor="#0f5d78" />
+              </linearGradient>
+              {LINKS.map((l) => (
+                <mask key={l.id} id={`gs-${l.id}`} maskUnits="userSpaceOnUse" x="0" y="0" width={W} height={H}>
+                  <path data-gmask d={l.d} pathLength={1} strokeDasharray="1 1" fill="none" stroke="white" strokeWidth="24" strokeLinecap="round" />
+                </mask>
+              ))}
+            </defs>
+
+            <path data-gland d={INDIA.d} fill="url(#gs-land)" stroke="#1b1d63" strokeWidth="1.5" strokeLinejoin="round" />
+
+            {LINKS.map((l) => {
+              const on = active === l.id;
+              const tone = l.port ? PORT : REACH;
+              return (
+                <g key={l.id} mask={`url(#gs-${l.id})`} className="transition-opacity duration-500" opacity={active && !on ? 0.4 : 1}>
+                  <path d={l.d} fill="none" stroke={tone} strokeWidth={on ? 8 : 4} strokeLinecap="round" strokeDasharray={l.port ? undefined : "2 13"} />
+                </g>
+              );
+            })}
+
+            {/* a parcel on its way down the lit line */}
+            {active && !auto.reduced
+              ? LINKS.filter((l) => l.id === active).map((l) => (
+                  <circle key={l.id} r="11" fill="white" stroke={l.port ? PORT : REACH} strokeWidth="6">
+                    <animateMotion dur="1.6s" repeatCount="indefinite" path={l.d} />
+                  </circle>
+                ))
+              : null}
+
+            {LINKS.map((l) => (
+              <circle key={l.id} data-gpin cx={l.x} cy={l.y} r={active === l.id ? 13 : 9} fill="white" stroke={l.port ? "#1f8a4c" : "#2b2a9c"} strokeWidth="5" />
             ))}
-          </defs>
-          {ids.map((id) => {
-            const r = ROUTES[id];
-            const dim = shown && shown !== id;
-            return (
-              <g key={id} mask={`url(#gs-mask-${id})`} className="transition-opacity duration-500" opacity={dim ? 0.22 : 1}>
-                <path d={r.d} style={casing(shown === id ? 11 : 9)} />
-                <path d={r.d} style={stroke(r.mode, shown === id ? 4.4 : 3.4)} />
-              </g>
-            );
-          })}
-        </svg>
 
-        {/* the site — Path Logicity, Dobbaspet */}
-        <span
-          data-gsite
-          aria-hidden
-          className="pointer-events-none absolute z-10 h-4 w-4 -translate-x-1/2 -translate-y-1/2"
-          style={{ left: pct(SITE.x, MAP.w), top: pct(SITE.y, MAP.h) }}
-        >
-          <span className="absolute -inset-1 rounded-full bg-yellow-400 animate-pulse-soft" />
-          <span className="relative block h-4 w-4 rounded-full border-[2.5px] border-white bg-yellow-400 shadow" />
-        </span>
+            {/* the hub */}
+            <circle cx={HX} cy={HY} r="34" fill="var(--color-yellow-400)" opacity="0.3" className="animate-pulse-soft" style={{ transformOrigin: `${HX}px ${HY}px` }} />
+            <circle cx={HX} cy={HY} r="17" fill="var(--color-yellow-400)" stroke="white" strokeWidth="6" />
+          </svg>
 
-        {/* the points */}
-        {ids.map((id) => {
-          const r = ROUTES[id];
-          const d = byId[id];
-          const on = shown === id;
-          const place = PLACE[id] ?? "right";
-          return (
-            <div key={id} className={`absolute z-20 transition-opacity duration-500 ${shown && !on ? "opacity-40" : ""}`} style={{ left: pct(r.end.x, MAP.w), top: pct(r.end.y, MAP.h) }}>
-              <button
-                data-gpin
-                type="button"
-                aria-label={`${SHORT[id]}${dist(d) ? `, ${dist(d)}` : ""} — show route`}
-                aria-pressed={on}
-                onPointerEnter={(e) => e.pointerType === "mouse" && take(id)}
-                onFocus={() => take(id)}
-                onBlur={() => setActive(null)}
-                onClick={() => take(id)}
-                className="absolute flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center"
-              >
-                <span className="block h-3 w-3 rounded-full border-2 border-white shadow transition-transform duration-300" style={{ background: on ? "var(--color-yellow-400)" : MODE_COLOR[r.mode], transform: on ? "scale(1.45)" : undefined }} />
-              </button>
-              <span aria-hidden className={`pointer-events-none absolute ${PLACE_CLASS[place]}`}>
-                <span
-                  data-glabel
-                  className={`flex items-center gap-1.5 whitespace-nowrap border bg-paper/95 px-2 py-1 text-[0.6875rem] font-semibold leading-none shadow-sm transition-[border-color] duration-300 sm:text-[0.75rem] ${
-                    on ? "border-yellow-400 text-ink" : "border-ink/15 text-steel-700 max-sm:hidden"
-                  }`}
-                >
-                  <Icon name={MODE_ICON[r.mode]} size={12} className="shrink-0" style={{ color: MODE_COLOR[r.mode] }} />
-                  {SHORT[id]}
-                  {dist(d) ? <span className="tnum font-bold text-indigo-700">· {dist(d)}</span> : null}
-                </span>
-              </span>
-            </div>
-          );
-        })}
+          <p
+            className="pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-[calc(100%+14px)] whitespace-nowrap rounded-full bg-yellow-400 px-2.5 py-1 text-[0.625rem] font-extrabold text-ink shadow-lg sm:px-3 sm:text-[0.75rem]"
+            style={{ left: pct(HX, W), top: pct(HY, H) }}
+          >
+            Path Logicity · Dobbaspet
+          </p>
 
-        <p aria-hidden className="t-micro pointer-events-none absolute bottom-2 right-2 bg-paper/90 px-2 py-1 text-steel-500">
-          Map · not to scale
-        </p>
+          <ul aria-label="Places on the map">
+            {LINKS.map((l) => {
+              const on = active === l.id;
+              const d = l.port ? km(l.id) : null;
+              return (
+                <li key={l.id} className={`absolute z-10 ${on ? "z-30" : ""}`} style={{ left: pct(l.x, W), top: pct(l.y, H) }}>
+                  {/* the hit area sits on the dot; the name sits beside it */}
+                  <button
+                    type="button"
+                    aria-label={`${l.name}${d ? `, ${d} km` : ""}: show the line`}
+                    aria-pressed={on}
+                    onPointerEnter={(e) => e.pointerType === "mouse" && setHover(l.id)}
+                    onPointerLeave={() => setHover(null)}
+                    onFocus={() => setHover(l.id)}
+                    onBlur={() => setHover(null)}
+                    onClick={() => auto.take(LINKS.indexOf(l))}
+                    className="absolute h-8 w-8 -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-full"
+                  />
+                  <span
+                    aria-hidden
+                    className={`pointer-events-none absolute block w-max rounded-[3px] px-2 py-1 text-[0.625rem] font-bold leading-tight shadow-sm transition-colors duration-300 sm:text-[0.75rem] ${PLACE_CLASS[l.side]} ${
+                      on ? "bg-yellow-400 text-ink" : `bg-paper/95 text-ink ${l.port ? "" : "max-sm:hidden"}`
+                    }`}
+                  >
+                    {l.name}
+                    {d ? <span className={`tnum block ${on ? "text-ink" : "text-indigo-700"}`}>{d} km</span> : null}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+        {/* the beat between lines (no timers: see useAutoplay) */}
+        {auto.auto ? <span key={auto.index} aria-hidden onAnimationEnd={auto.next} style={progressStyle("fill-x", DWELL, auto.playing)} className="absolute bottom-0 left-0 h-[3px] w-full origin-left bg-yellow-400" /> : null}
       </div>
 
-      <figcaption className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.8125rem] font-semibold text-steel-700">
-        <span className="flex items-center gap-2">
-          <span aria-hidden className="h-3 w-3 rounded-full border-2 border-white bg-yellow-400 shadow ring-1 ring-ink/15" /> Path Logicity · Dobbaspet
-        </span>
-        {(["road", "rail", "air", "port"] as Mode[]).map((m) => (
-          <span key={m} className="flex items-center gap-2 capitalize">
-            <svg aria-hidden width="28" height="8" viewBox="0 0 28 8">
-              <line x1="1" y1="4" x2="27" y2="4" stroke={MODE_COLOR[m]} strokeWidth={m === "air" ? 3 : 2.5} strokeLinecap={m === "road" || m === "air" ? "round" : "butt"} strokeDasharray={m === "rail" ? "6 3" : m === "port" ? "9 5" : m === "air" ? "0.1 5" : undefined} />
-            </svg>
-            {m === "port" ? "Ports" : m}
-          </span>
-        ))}
+      <figcaption className="mx-auto mt-4 flex max-w-[40rem] items-start justify-between gap-4">
+        <div className="text-[0.8125rem] leading-snug text-steel-700">
+          <ul className="flex flex-wrap gap-x-5 gap-y-1 font-semibold">
+            <li className="flex items-center gap-2">
+              <span aria-hidden className="h-1.5 w-6 rounded-full" style={{ background: "#1f8a4c" }} /> Port links
+            </li>
+            <li className="flex items-center gap-2">
+              <span aria-hidden className="w-6 border-t-[3px] border-dotted border-indigo-700" /> National reach
+            </li>
+          </ul>
+          <p className="mt-1.5">An illustration of the vision. The dotted lines are not planned routes or sites.</p>
+        </div>
+        <AutoplayToggle stopped={auto.stopped} onToggle={auto.toggle} label="the map's lines" className="bg-paper" />
       </figcaption>
     </figure>
   );

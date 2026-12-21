@@ -60,7 +60,7 @@ export const navigation: NavItem[] = [
     label: "Logicity Advantage",
     href: "/logicity-advantage",
     children: [
-      { label: "Project at a Glance", href: "/logicity-advantage#at-a-glance", note: "~400 acres, in numbers" },
+      { label: "Project at a Glance", href: "/logicity-advantage#at-a-glance", note: "≈400 acres, in numbers" },
       { label: "Amenities", href: "/logicity-advantage#amenities", note: "Everything your business needs" },
       { label: "Solutions", href: "/logicity-advantage#solutions", note: "Road · Rail · Air · Ports" },
       { label: "PM Gati Shakti", href: "/logicity-advantage#pm-gati-shakti", note: "Connecting India's logistics future" },
@@ -107,13 +107,13 @@ export const hero = {
 };
 
 export const scale = {
-  metric: { value: 400, unit: "Acres", label: "400-acre integrated development" } satisfies MetricData,
+  metric: { prefix: "≈", value: 400, unit: "Acres", label: "≈400-acre integrated development" } satisfies MetricData,
   result: ["Integrated", "Logistics", "Ecosystem"],
   nodes: [
     { id: "location", icon: "crosshair", label: "Location", text: "Strategic Dobbaspet, Bengaluru location", image: "/client/345.webp" },
-    { id: "connectivity", icon: "network", label: "Connectivity", text: "Road + Rail + Air + Ports", image: "/client/image-1729245560924.webp" },
-    { id: "ecosystem", icon: "warehouse", label: "Ecosystem", text: "Warehousing + Dry Port + Logistics + Commercial", image: "/client/image-1729245699855.webp" },
-    { id: "legacy", icon: "legacy", label: "Legacy", text: "PATH Group's infrastructure experience", image: "/client/image-1729245444632.webp" },
+    { id: "connectivity", icon: "network", label: "Connectivity", text: "Road + Rail + Air + Ports", image: "/client/connectivity-ports.webp", imageNote: "Illustrative" },
+    { id: "ecosystem", icon: "warehouse", label: "Ecosystem", text: "Warehousing + Dry Port + Logistics + Commercial", image: "/client/ecosystem-park.webp", imageNote: "Illustrative" },
+    { id: "legacy", icon: "legacy", label: "Legacy", text: "PATH Group's infrastructure experience", image: "/client/legacy-path.webp", imageFit: "contain" },
   ] satisfies ScaleNode[],
 };
 
@@ -132,7 +132,7 @@ export const zones: Zone[] = [
     name: "Rail Terminal",
     short: "A state-of-the-art rail terminal inside the hub.",
     facts: ["~40 acres dedicated to a state-of-the-art rail terminal", "6 railway sidings enabling seamless multimodal movement"],
-    media: { slot: "Rail Terminal", spec: "Site photograph · 3:2", src: "/client/image-1720613648983.webp", alt: "Aerial render of Path Logicity with the rail terminal" },
+    media: { slot: "Rail Terminal", spec: "Site photograph · 3:2", src: "/client/rail-terminal.webp", alt: "Render of a container yard with a freight train on the rail sidings" },
   },
   {
     id: "icd",
@@ -149,7 +149,7 @@ export const zones: Zone[] = [
     name: "Commercial",
     short: "Commercial infrastructure serving the hub.",
     facts: ["~1.76 Mn sq. ft. of commercial space"],
-    media: { slot: "Commercial", spec: "Render or photograph · 3:2", src: null, alt: "Commercial space at Path Logicity" },
+    media: { slot: "Commercial", spec: "Render or photograph · 3:2", src: "/client/zone-commercial.webp", alt: "Illustrative photograph of high-rise buildings beside a highway", credit: "Illustrative" },
   },
   {
     id: "yards",
@@ -158,7 +158,7 @@ export const zones: Zone[] = [
     short: "Yard infrastructure for handling and movement.",
     facts: [],
     pending: "Zone description and figures to be supplied",
-    media: { slot: "Yards", spec: "Site photograph · 3:2", alt: "Yards at Path Logicity" },
+    media: { slot: "Yards", spec: "Site photograph · 3:2", src: "/client/zone-yards.webp", alt: "Illustrative aerial photograph of a waterfront yard with cranes and vessels", credit: "Illustrative" },
   },
   {
     id: "roads",
@@ -176,7 +176,7 @@ export const zones: Zone[] = [
     short: "Green and open spaces woven through the site.",
     facts: [],
     pending: "Green infrastructure details to be supplied",
-    media: { slot: "Green Infrastructure", spec: "Site photograph · 3:2", alt: "Green spaces at Path Logicity" },
+    media: { slot: "Green Infrastructure", spec: "Site photograph · 3:2", src: "/client/ecosystem-park.webp", alt: "Illustrative aerial render of a logistics park with solar roofs and green belts", credit: "Illustrative" },
   },
 ];
 
@@ -202,7 +202,7 @@ export const milestones: Milestone[] = [
     phase: "Lorem ipsum",
     title: "Lorem ipsum dolor sit amet, consectetur adipiscing elit",
     date: null,
-    media: progressMedia("01", "/client/image-1731136566206.webp", "The Path Logicity master plan", "Official master plan"),
+    media: progressMedia("01", "/client/warehouse-7.webp", "Warehouse 7, with yellow, green and blue wall panels, ringed by an access road and trees", "Warehouse 7"),
   },
   {
     id: "m2",
@@ -372,7 +372,7 @@ export const constra: { url: string | null; links: ConstraLink[] } = {
 
 /** Project at a glance — exact client facts. `zone` links a callout to the plan. */
 export const glance: (MetricData & { id: string; zone: string })[] = [
-  { id: "acres", zone: "site", prefix: "~", value: 400, unit: "Acres", label: "of integrated logistics infrastructure" },
+  { id: "acres", zone: "site", prefix: "≈", value: 400, unit: "Acres", label: "of integrated logistics infrastructure" },
   { id: "warehousing", zone: "warehousing", value: 5.2, decimals: 1, unit: "Mn sq. ft.", label: "Total warehousing area" },
   { id: "commercial", zone: "commercial", prefix: "~", value: 1.76, decimals: 2, unit: "Mn sq. ft.", label: "of commercial space" },
   { id: "rail", zone: "rail", prefix: "~", value: 40, unit: "Acres", label: "dedicated to a state-of-the-art rail terminal" },
@@ -388,11 +388,11 @@ export const glance: (MetricData & { id: string; zone: string })[] = [
 const render = (src: string, alt: string): MediaAsset => ({ slot: "Render", spec: "Client render · 16:10", src, alt });
 const sketch = (name: string) => `/client/renders-sketch/${name}.webp`;
 export const renders: GalleryItem[] = [
-  { id: "aerial", title: "Rail terminal & warehousing", caption: "The park from above", media: render("/client/image-1720613648983.webp", "Aerial render of Path Logicity with the rail terminal"), sketch: sketch("aerial") },
+  { id: "aerial", title: "Warehousing", caption: "The park from above", media: render("/client/image-1720613648983.webp", "Aerial render of Path Logicity, with rows of warehouses beside the rail terminal"), sketch: sketch("aerial") },
+  { id: "rail", title: "Rail terminal", caption: "Illustrative photograph · containers and wagons at a rail terminal", tag: "Photo", media: render("/client/rail-intermodal.webp", "Illustrative photograph of a rail terminal with stacked containers, wagons and a gantry crane"), sketch: sketch("rail") },
   { id: "gate", title: "The entry gate", caption: "Arrival from the approach road", media: render("/client/image-1729245469753.webp", "Render of the Path Logicity entry gate"), sketch: sketch("gate") },
   { id: "icd", title: "Container yard & ICD", caption: "Gantry cranes at the inland container depot", media: render("/client/image-1729245560924.webp", "Render of the container yard with gantry cranes"), sketch: sketch("icd") },
   { id: "warehousing", title: "Grade-A warehousing", caption: "5.2 million sq. ft. total warehousing area · solar roofs and green belts", media: render("/client/image-1729245699855.webp", "Render of Grade-A warehousing rows with rooftop solar and green belts"), sketch: sketch("warehousing") },
-  { id: "plan", title: "The master plan", caption: "Official layout of the park", media: render("/client/image-1731136566206.webp", "Official Path Logicity master plan"), sketch: sketch("plan"), fit: "contain" },
 ];
 
 /**
@@ -401,24 +401,31 @@ export const renders: GalleryItem[] = [
  */
 export const amenities: Amenity[] = [
   {
+    id: "green",
+    icon: "green",
+    title: "Green & Sustainable",
+    text: "Designed to bring nature into the logistics ecosystem, fostering well-being, balance and sustainable growth.",
+    image: { slot: "Green & Sustainable", spec: "Site photograph · 4:5", src: "/client/image-1729245154858.webp", alt: "Render of warehouses with rooftop solar and green belts" },
+  },
+  {
+    id: "multi",
+    icon: "warehouse",
+    title: "Multi Commodity",
+    // wording as published on pathlogicity.com
+    text: "Standard storage facilities for various goods and commodities.",
+    image: { slot: "Multi Commodity", spec: "Site photograph · 4:3", src: "/client/amenities/multi-commodity.webp", alt: "Aerial photograph of large warehouses with trucks at the loading bays" },
+  },
+  { id: "food", icon: "food", title: "Food Facility", text: "A vibrant mix of conveniences that bring everyday essentials closer to the workforce.", image: { slot: "Food Facility", spec: "Site photograph · 4:3", src: "/client/amenities/food-retail.webp", alt: "Outdoor café terrace with shaded tables and chairs" } },
+  {
     id: "truck",
     icon: "truck",
     title: "Truck Facilities",
     text: "Thoughtfully designed spaces that prioritize driver comfort, safety and well-being.",
     image: { slot: "Truck Facilities", spec: "Site photograph · 4:5", src: "/client/image-1731136096535.webp", alt: "Illustration of a line of freight trucks at Path Logicity" },
   },
-  { id: "food", icon: "food", title: "Food & Retail", text: "A vibrant mix of conveniences that bring everyday essentials closer to the workforce.", image: { slot: "Food & Retail", spec: "Site photograph · 4:3", src: "/client/amenities/food-retail.webp", alt: "Outdoor café terrace with shaded tables and chairs" } },
   { id: "ev", icon: "ev", title: "EV Charging", text: "Infrastructure built to power the next generation of mobility.", image: { slot: "EV Charging", spec: "Site photograph · 4:3", src: "/client/amenities/ev-charging.webp", alt: "Green electric-vehicle charging bays marked on the pavement" } },
   { id: "fuel", icon: "fuel", title: "Fuel Station", text: "Reliable fuel access designed to keep business moving without pause.", image: { slot: "Fuel Station", spec: "Site photograph · 4:3", src: "/client/amenities/fuel-station.webp", alt: "Row of fuel pump nozzles at a filling station" } },
-  { id: "repair", icon: "wrench", title: "Vehicle Repair & Service", text: "Comprehensive support facilities that minimize downtime and maximize productivity.", image: { slot: "Vehicle Repair & Service", spec: "Site photograph · 4:3", src: "/client/amenities/vehicle-repair.webp", alt: "Mechanic working beneath a lifted vehicle in a repair garage", credit: "Photo: Shixart1985 · CC BY 2.0" } },
-  { id: "atm", icon: "atm", title: "ATMs & Essential Services", text: "Essential conveniences seamlessly integrated into the logistics ecosystem.", image: { slot: "ATMs & Essential Services", spec: "Site photograph · 4:3", src: "/client/amenities/atm-services.webp", alt: "Cash machines set into a wall in a bank lobby" } },
-  {
-    id: "green",
-    icon: "green",
-    title: "Green & Open Spaces",
-    text: "Designed to bring nature into the logistics ecosystem, fostering well-being, balance and sustainable growth.",
-    image: { slot: "Green & Open Spaces", spec: "Site photograph · 4:5", src: "/client/image-1729245154858.webp", alt: "Render of warehouses with rooftop solar and green belts" },
-  },
+  { id: "atm", icon: "atm", title: "ATM & Essential Services", text: "Essential conveniences seamlessly integrated into the logistics ecosystem.", image: { slot: "ATM & Essential Services", spec: "Site photograph · 4:3", src: "/client/amenities/atm-services.webp", alt: "Cash machines set into a wall in a bank lobby" } },
 ];
 
 export const destinations: Destination[] = [

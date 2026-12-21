@@ -27,16 +27,16 @@ export default function HomePage() {
     <>
       <Hero data={home.hero} />
       <ScaleIndex data={home.scale} />
+      <SpecDrawing glance={home.glance} />
       <MasterPlan zones={home.zones} />
       <ProjectStatus milestones={home.milestones} lastUpdated={home.statusLastUpdated} leasing={home.leasing} constra={home.constra} />
+      <Sustainability data={home.sustainability} />
       <RendersGallery items={home.renders} />
       <PathLegacy items={home.pathGroup.verticals} />
-      <HubOpener />
-      <SpecDrawing glance={home.glance} />
+      <HubOpener destinations={home.destinations} />
       <Amenities items={home.amenities} />
       <ConnectivityMap destinations={home.destinations} />
       <GatiShaktiBand data={home.gatiShakti} partners={getPartners()} destinations={home.destinations} />
-      <Sustainability data={home.sustainability} />
       <BusinessValue benefits={home.benefits} />
       <SiteTourPreview data={home.siteTour} />
       <PathGroup data={home.pathGroup} legacy={false} />

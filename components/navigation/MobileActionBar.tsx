@@ -46,9 +46,9 @@ export function MobileActionBar({ settings }: { settings: SiteSettings }) {
         <Link
           href="#enquire"
           tabIndex={show ? 0 : -1}
-          className="flex h-14 flex-1 items-center justify-between bg-yellow-400 px-5 text-[0.875rem] font-bold uppercase tracking-[0.05em] text-ink"
+          className="flex h-14 flex-1 items-center justify-between gap-3 bg-yellow-400 px-4 text-[0.8125rem] font-bold uppercase leading-tight tracking-[0.04em] text-ink"
         >
-          Enquire leasing now <Icon name="arrow-right" size={18} />
+          Explore Leasing Opportunity <Icon name="arrow-right" size={18} className="shrink-0" />
         </Link>
         {settings.phone ? (
           <a href={telHref(settings.phone)} aria-label="Call us" className={cell} tabIndex={show ? 0 : -1}>

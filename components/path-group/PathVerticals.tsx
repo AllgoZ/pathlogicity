@@ -19,7 +19,7 @@ import { progressStyle, useAutoplay } from "@/lib/motion/useAutoplay";
  *    open in turn by themselves until the visitor takes over. The slats only slide (transform), so nothing shifts;
  *  - phones: rows of names; a tap opens a row. Nothing opens by itself there (it would push the page about), instead each
  *    row gives a small peek of its picture in turn (ui/Flow).
- * The geometry is the `.v-*` block in globals.css.
+ * The geometry is the `.v-*` block in globals.css. Feedback v5 added a second, horizontal version below (VerticalsFlat).
  */
 const DWELL = 4800;
 
@@ -147,10 +147,10 @@ export function PathVerticals({ items }: { items: Vertical[] }) {
                             href={v.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            aria-label={`Visit pathltd.com: ${v.title} (opens in a new tab)`}
+                            aria-label={`To Know More: ${v.title} on pathltd.com (opens in a new tab)`}
                             className="t-label group/link mt-3 inline-flex min-h-11 items-center gap-2 text-indigo-700 lg:text-yellow-400"
                           >
-                            Visit pathltd.com
+                            To Know More
                             <Icon name="arrow-right" size={15} className="transition-transform duration-300 group-hover/link:translate-x-1.5" />
                           </a>
                         ) : null}
@@ -177,6 +177,93 @@ export function PathVerticals({ items }: { items: Vertical[] }) {
       <div className="mt-5 hidden items-center justify-between gap-6 lg:flex">
         <p className="t-micro text-steel-500">Hover a name to open it, or use the arrow keys</p>
         <AutoplayToggle stopped={auto.stopped} onToggle={auto.toggle} label="the verticals" />
+      </div>
+
+      <VerticalsFlat items={items} />
+    </div>
+  );
+}
+
+/**
+ * Client feedback v5, item 10: the same verticals with their headlines laid flat, shown under the upright slats (which stay
+ * for now, so the two can be compared). Desktop only: the phone rows above are already horizontal.
+ */
+function VerticalsFlat({ items }: { items: Vertical[] }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const wide = useMediaQuery("(min-width: 1024px)");
+  const auto = useAutoplay(ref, wide ? items.length : 1);
+  // the previous picture stays underneath while the new one wipes in over it
+  const [pair, setPair] = useState({ cur: 0, prev: 0 });
+  if (pair.cur !== auto.index) setPair({ cur: auto.index, prev: pair.cur });
+
+  return (
+    <div className="mt-14 hidden border-t border-ink/15 pt-10 lg:block">
+      <div className="flex items-center justify-between gap-6">
+        <p className="t-label text-indigo-700">Browse by name</p>
+        <AutoplayToggle stopped={auto.stopped} onToggle={auto.toggle} label="the list of verticals" />
+      </div>
+
+      <div ref={ref} {...auto.hold} className="mt-5 grid grid-cols-12 gap-8">
+        <ul aria-label="Verticals by name" className="col-span-5 border-t border-ink/10">
+          {items.map((v, i) => {
+            const on = i === auto.index;
+            return (
+              <li key={v.id} className="relative border-b border-ink/10">
+                <button
+                  type="button"
+                  aria-pressed={on}
+                  onPointerEnter={(e) => e.pointerType === "mouse" && auto.show(i)}
+                  onClick={() => auto.take(i)}
+                  className="group flex min-h-[72px] w-full items-center gap-4 py-2.5 text-left"
+                >
+                  <span aria-hidden className={`block h-9 w-1 shrink-0 bg-yellow-400 transition-transform duration-500 ease-[var(--ease-out-expo)] ${on ? "scale-y-100" : "scale-y-0"}`} />
+                  <span className="min-w-0 flex-1">
+                    <span className="t-micro block text-steel-500">
+                      {v.brand}
+                      {v.id === "logicity" ? " · You are here" : ""}
+                    </span>
+                    <span className={`t-m mt-0.5 block transition-colors duration-300 ${on ? "text-indigo-700" : "text-ink group-hover:text-indigo-700"}`}>{v.title}</span>
+                  </span>
+                </button>
+                {on && auto.auto ? (
+                  <span key={auto.index} aria-hidden onAnimationEnd={auto.next} style={progressStyle("fill-x", DWELL, auto.playing)} className="absolute -bottom-px left-0 h-[2px] w-full origin-left bg-yellow-400" />
+                ) : null}
+              </li>
+            );
+          })}
+        </ul>
+
+        <div className="col-span-7 flex flex-col">
+          <div className="relative min-h-[320px] flex-1 overflow-hidden rounded-[2px] bg-paper-2 shadow-[var(--shadow-card)]">
+            {items.map((v, i) =>
+              i === pair.cur || i === pair.prev ? (
+                <div key={v.id} className={`absolute inset-0 ${i === pair.cur ? "z-[1] [animation:wipe-in_.8s_var(--ease-out-expo)_both]" : ""}`}>
+                  <Image src={v.image.src as string} alt={i === pair.cur ? v.image.alt : ""} fill sizes="(min-width: 1024px) 54vw, 92vw" className="img-grade object-cover" />
+                </div>
+              ) : null,
+            )}
+          </div>
+          {/* every description sits in one cell, so the height never changes */}
+          <div className="mt-4 grid">
+            {items.map((v, i) => (
+              <div key={v.id} className={`[grid-area:1/1] ${i === auto.index ? "[animation:fade-up_.55s_var(--ease-out-expo)_both]" : "invisible"}`}>
+                <p className="max-w-[60ch] text-[0.9375rem] leading-relaxed text-steel-700">{v.text}</p>
+                {v.href ? (
+                  <a
+                    href={v.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`To Know More: ${v.title} on pathltd.com (opens in a new tab)`}
+                    className="t-label group/link mt-2 inline-flex min-h-11 items-center gap-2 text-indigo-700"
+                  >
+                    To Know More
+                    <Icon name="arrow-right" size={15} className="transition-transform duration-300 group-hover/link:translate-x-1.5" />
+                  </a>
+                ) : null}
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   );

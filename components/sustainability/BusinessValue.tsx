@@ -10,11 +10,13 @@ import { HubSchematic } from "./HubSchematic";
 
 const STEP = 2200; // ms between one switch and the next
 const WHOLE = 5000; // ms with everything on, before it starts again
-
 /**
  * §08b — Infrastructure that delivers business value (round 11: "switch on"). Each benefit is a switch that adds its layer
  * to one schematic of a hub, so the five read as one system. They switch on by themselves, one after another, until the
  * visitor flips one.
+ *
+ * Colour: every switch and title is the same indigo, with light orange as the only accent (asked for after round 13; client
+ * feedback v5 had said "orange not preferable", so check with the client if it comes up).
  */
 export function BusinessValue({ benefits }: { benefits: Benefit[] }) {
   const section = useRef<HTMLElement>(null);
@@ -42,7 +44,7 @@ export function BusinessValue({ benefits }: { benefits: Benefit[] }) {
           <RevealLines id="bv-title" lines={["Infrastructure", "that delivers", "*business value*"]} className="t-xl mt-5 text-ink" />
         </div>
         <div className="col-span-4 flex items-end sm:col-span-8 lg:col-span-3 lg:col-start-10 lg:justify-end">
-          <ArrowLink href="/sustainability#business-value" className="min-h-11">
+          <ArrowLink href="/sustainability#business-value" className="min-h-11 [&_span>span]:bg-orange-300">
             Explore sustainability
           </ArrowLink>
         </div>
@@ -60,7 +62,7 @@ export function BusinessValue({ benefits }: { benefits: Benefit[] }) {
               <span className="relative">
                 <AutoplayToggle stopped={auto.stopped} onToggle={() => (auto.stopped && setMine(null), auto.toggle())} label="the schematic" />
                 {/* the last step has no switch to carry the beat */}
-                {auto.auto && auto.index >= n ? <span key={auto.index} aria-hidden onAnimationEnd={auto.next} style={progressStyle("fill-x", WHOLE, auto.playing)} className="absolute -bottom-1.5 left-0 h-[2px] w-full origin-left bg-yellow-400" /> : null}
+                {auto.auto && auto.index >= n ? <span key={auto.index} aria-hidden onAnimationEnd={auto.next} style={progressStyle("fill-x", WHOLE, auto.playing)} className="absolute -bottom-1.5 left-0 h-[2px] w-full origin-left bg-orange-300" /> : null}
               </span>
             </span>
           </figcaption>
@@ -71,14 +73,16 @@ export function BusinessValue({ benefits }: { benefits: Benefit[] }) {
             <li key={b.id} className="relative border-b border-ink/15">
               <button type="button" role="switch" aria-checked={flags[i]} onClick={() => flip(i)} className="group flex w-full cursor-pointer items-start gap-4 py-4 text-left lg:py-5">
                 <span aria-hidden className={`relative mt-0.5 block h-6 w-11 shrink-0 rounded-full transition-colors duration-300 ${flags[i] ? "bg-indigo-700" : "bg-ink/15 group-hover:bg-ink/25"}`}>
-                  <span className={`absolute left-0.5 top-0.5 block h-5 w-5 rounded-full shadow-sm transition-all duration-500 ease-[var(--ease-out-expo)] ${flags[i] ? "translate-x-5 bg-yellow-400" : "translate-x-0 bg-paper"}`} />
+                  <span className={`absolute left-0.5 top-0.5 block h-5 w-5 rounded-full shadow-sm transition-all duration-500 ease-[var(--ease-out-expo)] ${flags[i] ? "translate-x-5 bg-orange-300" : "translate-x-0 bg-paper"}`} />
                 </span>
                 <span>
-                  <span className={`block font-display text-[1.125rem] font-bold leading-tight transition-colors ${flags[i] ? "text-ink" : "text-steel-700 group-hover:text-ink"}`}>{b.title}</span>
-                  <span className="mt-1.5 block text-[0.9375rem] leading-relaxed text-steel-700">{b.text}</span>
+                  <span className="block font-display text-[1.25rem] font-extrabold leading-tight text-indigo-700">
+                    {b.title}
+                  </span>
+                  <span className={`mt-1.5 block text-[0.9375rem] font-semibold leading-relaxed transition-colors ${flags[i] ? "text-ink" : "text-steel-700"}`}>{b.text}</span>
                 </span>
               </button>
-              {i === nextUp ? <span key={auto.index} aria-hidden onAnimationEnd={auto.next} style={progressStyle("fill-x", STEP, auto.playing)} className="absolute -bottom-px left-0 h-[3px] w-full origin-left bg-yellow-400" /> : null}
+              {i === nextUp ? <span key={auto.index} aria-hidden onAnimationEnd={auto.next} style={progressStyle("fill-x", STEP, auto.playing)} className="absolute -bottom-px left-0 h-[3px] w-full origin-left bg-orange-300" /> : null}
             </li>
           ))}
         </ul>

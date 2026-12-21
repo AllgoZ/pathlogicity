@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Destination, Mode } from "@/lib/content/types";
 import { gsap, MQ, ScrollTrigger } from "@/lib/motion/gsap";
-import { useIsoLayoutEffect, useMotion } from "@/lib/motion/hooks";
+import { useIsoLayoutEffect, useMotion, useReducedMotion } from "@/lib/motion/hooks";
 import { applyRouteProgress } from "@/lib/motion/route";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -22,11 +22,12 @@ const MODE_ICON = { road: "road", rail: "rail", air: "air", port: "port" } as co
 const SITE_LEVEL = new Set(["sidings", "dodbele"]);
 const levelFor = (id: string): Level => (SITE_LEVEL.has(id) ? "site" : "map");
 
-/* Mode = colour + line style (never colour alone). Lengths are px × --u (user units per px). */
+/* Mode = colour + line style (never colour alone). Lengths are px × --u (user units per px). Client feedback v5: brighter,
+   and no orange (air is now plum, clear of the brand's blue, green and indigo). */
 const MODE_COLOR: Record<Mode, string> = {
   road: "var(--color-indigo-700)",
   rail: "var(--color-blue-500)",
-  air: "var(--color-orange-600)",
+  air: "#a3418f",
   port: "var(--color-green-700)",
 };
 const u = (n: number) => `calc(var(--u) * ${n}px)`;
@@ -54,6 +55,16 @@ export function ConnectivityMap({ destinations }: { destinations: Destination[] 
   const [level, setLevel] = useState<Level>("map");
   const [mode, setMode] = useState<Mode | "all">("all");
   const [selected, setSelected] = useState<string | null>(null);
+  const [peek, setPeek] = useState<string | null>(null); // the route under the pointer or keyboard focus
+  const reduced = useReducedMotion();
+  const lit = peek ?? selected;
+  /** point at a list row or a pin and its route stands out, without moving the camera */
+  const preview = (id: string) => ({
+    onPointerEnter: (e: React.PointerEvent) => e.pointerType === "mouse" && setPeek(id),
+    onPointerLeave: () => setPeek(null),
+    onFocus: () => setPeek(id),
+    onBlur: () => setPeek(null),
+  });
   const dest = destinations.find((d) => d.id === selected) ?? null;
   const list = destinations.filter((d) => mode === "all" || d.mode === mode);
 
@@ -188,11 +199,13 @@ export function ConnectivityMap({ destinations }: { destinations: Destination[] 
         />
         <ul className="col-span-4 self-end sm:col-span-8 lg:col-span-4 lg:col-start-9" aria-label="Line legend">
           {(["road", "rail", "air", "port"] as Mode[]).map((m) => (
-            <li key={m} className="flex items-center gap-4 border-b border-ink/10 py-2.5 first:border-t">
+            <li key={m} className="flex items-center gap-4 border-b border-ink/10 px-3 py-2.5 first:border-t" style={{ background: `color-mix(in srgb, ${MODE_COLOR[m]} 8%, transparent)` }}>
               <svg width="56" height="10" aria-hidden className="shrink-0" style={{ ["--u" as string]: 1 }}>
                 <path d="M2 5 H54" style={modeStroke(m, 3)} />
               </svg>
-              <span className="t-micro text-ink">{m}</span>
+              <span className="t-micro font-extrabold" style={{ color: MODE_COLOR[m] }}>
+                {m}
+              </span>
               <span className="t-micro ml-auto text-right text-steel-500">
                 {m === "road" ? "NH 648 · NH 48 · STRR" : m === "rail" ? "6 sidings · Dodbele 3.5 km" : m === "air" ? "Kempegowda Int'l · 55 km" : "Mangalore · Chennai"}
               </span>
@@ -229,23 +242,36 @@ export function ConnectivityMap({ destinations }: { destinations: Destination[] 
                 </mask>
               </defs>
 
-              <image href={MAP.src} x="0" y="0" width={MAP.w} height={MAP.h} preserveAspectRatio="none" />
+              <image href={MAP.src} x="0" y="0" width={MAP.w} height={MAP.h} preserveAspectRatio="none" style={{ filter: "saturate(1.2)" }} />
 
               {/* base routes */}
               {shown.map((d) => {
                 const r = ROUTES[d.id];
-                const dim = selected !== null && selected !== d.id;
+                const dim = lit !== null && lit !== d.id;
+                const on = lit === d.id;
                 return (
                   <g key={d.id}>
-                    <g data-base-route className="transition-opacity duration-500" opacity={dim ? 0.12 : selected ? 0 : 0.55}>
-                      <path d={r.d} style={casing(5)} />
-                      <path d={r.d} style={modeStroke(r.mode, 2.2)} />
+                    <g data-base-route className="transition-opacity duration-500" opacity={dim ? 0.16 : on && selected === d.id ? 0 : 0.92}>
+                      <path d={r.d} style={casing(on ? 10 : 7)} />
+                      <path d={r.d} style={modeStroke(r.mode, on ? 4.6 : 3)} />
                     </g>
                     {/* M8 intro trace — drawn once, then fades */}
                     <path data-trace d={r.d.split(" M ")[0]} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1} opacity={0} fill="none" stroke="var(--color-yellow-400)" strokeLinecap="round" style={{ strokeWidth: u(3.5) }} />
                   </g>
                 );
               })}
+
+              {/* something on its way to the hub along every road, rail, air and port line */}
+              {reduced
+                ? null
+                : shown.map((d, i) => (
+                    <g key={`go-${d.id}`} aria-hidden className="pointer-events-none transition-opacity duration-500" opacity={lit && lit !== d.id ? 0 : 1}>
+                      <animateMotion dur={`${5 + (i % 4)}s`} begin={`${-i * 1.3}s`} repeatCount="indefinite" path={ROUTES[d.id].d.split(" M ")[0]} keyPoints="1;0" keyTimes="0;1" calcMode="linear" />
+                      <g style={{ transform: "scale(var(--u))" }}>
+                        <circle r="5" fill={MODE_COLOR[d.mode]} stroke="white" strokeWidth="2" />
+                      </g>
+                    </g>
+                  ))}
 
               {/* active route, revealed by the drawing mask */}
               {activeGeom ? (
@@ -277,9 +303,12 @@ export function ConnectivityMap({ destinations }: { destinations: Destination[] 
                     opacity={selected && !on ? 0.35 : 1}
                     style={{ transform: `translate(${r.end.x}px, ${r.end.y}px) scale(var(--u))` }}
                     onClick={() => select(d.id)}
+                    onPointerEnter={(e) => e.pointerType === "mouse" && setPeek(d.id)}
+                    onPointerLeave={() => setPeek(null)}
                   >
-                    <circle r="14" fill="transparent" />
-                    <circle r={on ? 8 : 6} fill={on ? "var(--color-yellow-400)" : MODE_COLOR[d.mode]} stroke="white" strokeWidth="2.5" />
+                    <circle r="16" fill="transparent" />
+                    <circle r="13" fill={MODE_COLOR[d.mode]} opacity={peek === d.id || on ? 0.3 : 0.16} />
+                    <circle r={on || peek === d.id ? 9 : 7} fill={on ? "var(--color-yellow-400)" : MODE_COLOR[d.mode]} stroke="white" strokeWidth="2.5" />
                   </g>
                 );
               })}
@@ -330,8 +359,10 @@ export function ConnectivityMap({ destinations }: { destinations: Destination[] 
                     type="button"
                     aria-pressed={mode === m.id}
                     onClick={() => setMode(m.id)}
-                    className={`t-micro h-9 shrink-0 border px-3 transition-colors ${mode === m.id ? "border-indigo-700 bg-indigo-700 text-paper" : "border-ink/15 bg-paper text-steel-700 hover:border-ink/40 hover:text-ink"}`}
+                    className={`t-micro flex h-9 shrink-0 items-center gap-1.5 border px-3 transition-colors ${mode === m.id ? "text-paper" : "border-ink/15 bg-paper text-steel-700 hover:border-ink/40 hover:text-ink"}`}
+                    style={mode === m.id ? { background: m.id === "all" ? "var(--color-indigo-700)" : MODE_COLOR[m.id], borderColor: "transparent" } : undefined}
                   >
+                    {m.id !== "all" && mode !== m.id ? <span aria-hidden className="h-2 w-2 rounded-full" style={{ background: MODE_COLOR[m.id] }} /> : null}
                     {m.label}
                   </button>
                 ))}
@@ -343,8 +374,11 @@ export function ConnectivityMap({ destinations }: { destinations: Destination[] 
                 const on = selected === d.id;
                 return (
                   <li key={d.id} className="border-b border-ink/10">
-                    <button type="button" aria-pressed={on} onClick={() => select(d.id)} className={`group flex w-full items-center gap-4 px-5 py-3 text-left transition-colors ${on ? "bg-yellow-400 text-ink" : "hover:bg-porcelain"}`}>
-                      <Icon name={MODE_ICON[d.mode]} size={20} className={on ? "" : "text-indigo-700"} />
+                    <button type="button" aria-pressed={on} onClick={() => select(d.id)} {...preview(d.id)} className={`group relative flex w-full items-center gap-4 px-5 py-3 text-left transition-colors ${on ? "bg-yellow-400 text-ink" : "hover:bg-porcelain"}`}>
+                      <span aria-hidden className="absolute inset-y-2 left-0 w-1 origin-center scale-y-60 rounded-full transition-transform duration-300 group-hover:scale-y-100" style={{ background: MODE_COLOR[d.mode] }} />
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-paper" style={{ background: MODE_COLOR[d.mode] }}>
+                        <Icon name={MODE_ICON[d.mode]} size={18} />
+                      </span>
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-[0.9375rem] font-bold text-ink">{d.name}</span>
                         {d.subtitle ? <span className={`block text-[0.8125rem] ${on ? "text-ink/75" : "text-steel-500"}`}>{d.subtitle}</span> : null}

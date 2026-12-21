@@ -23,6 +23,7 @@ RENDERS = {
     "gate": "image-1729245469753.webp",
     "icd": "image-1729245560924.webp",
     "aerial": "image-1720613648983.webp",
+    "rail": "rail-intermodal.webp",
     "warehousing": "image-1729245699855.webp",
     "plan": "image-1731136566206.webp",
 }

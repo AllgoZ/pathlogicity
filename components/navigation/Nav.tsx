@@ -166,14 +166,18 @@ export function Nav({ items, settings }: { items: NavItem[]; settings: SiteSetti
             </ul>
           </nav>
 
-          <div className="relative z-[60] flex items-center gap-3">
+          <div className="relative z-[60] flex items-center gap-2 sm:gap-3">
             <Magnetic strength={0.22}>
             <Link
               href="#enquire"
-              className="group inline-flex h-10 items-center gap-2 bg-yellow-400 px-4 text-[0.8125rem] font-bold uppercase tracking-[0.05em] text-ink transition-colors duration-300 hover:bg-indigo-700 hover:text-paper lg:h-11 lg:px-5"
+              className="group inline-flex h-11 items-center gap-2 bg-yellow-400 px-2.5 text-center text-[0.625rem] font-bold uppercase leading-[1.25] tracking-[0.04em] text-ink transition-colors duration-300 hover:bg-indigo-700 hover:text-paper max-[359px]:px-2 max-[359px]:text-[0.5625rem] sm:px-4 sm:text-[0.75rem] xl:px-5"
             >
-              Enquire
-              <Icon name="arrow-right" size={15} className="arrow-nudge hidden sm:block" />
+              {/* two lines where the bar is tight (phones and 1024–1279) */}
+              <span>
+                Explore Leasing
+                <br className="sm:max-lg:hidden xl:hidden" /> Opportunity
+              </span>
+              <Icon name="arrow-right" size={15} className="arrow-nudge hidden shrink-0 sm:block" />
             </Link>
             </Magnetic>
             <button
@@ -272,7 +276,7 @@ function MobileMenu({ open, items, settings, onClose }: { open: boolean; items: 
       </nav>
       <div className="relative border-t border-ink/10 px-[var(--margin)] pb-[max(20px,env(safe-area-inset-bottom))] pt-5">
         <Link href="#enquire" onClick={onClose} className="flex h-12 w-full items-center justify-center gap-3 bg-yellow-400 text-[0.8125rem] font-semibold uppercase tracking-[0.06em] text-ink">
-          Enquire leasing now <Icon name="arrow-right" size={16} />
+          Explore Leasing Opportunity <Icon name="arrow-right" size={16} />
         </Link>
         <div className="mt-4 flex items-center justify-between">
           <div className="flex gap-2">

@@ -101,6 +101,10 @@ export interface ScaleNode {
   text: string;
   /** hover preview image (desktop) */
   image?: string;
+  /** "contain" shows the whole picture on white (the group's logo poster must not be cropped) */
+  imageFit?: "contain";
+  /** small label on the preview, so a stock-like picture is never taken for the site */
+  imageNote?: string;
 }
 
 export interface Zone {
@@ -257,4 +261,6 @@ export interface GalleryItem {
   sketch: string;
   /** "contain" for drawings (e.g. the master plan) shown whole on a white card */
   fit?: "cover" | "contain";
+  /** the corner label when the picture is not a render (or, with "contain", a plan) */
+  tag?: string;
 }

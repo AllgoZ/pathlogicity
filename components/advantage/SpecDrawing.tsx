@@ -11,16 +11,16 @@ import { Reveal } from "@/components/ui/Reveal";
 import { OfficialPlanMap, useZoneTour } from "@/components/master-plan/OfficialPlanMap";
 
 /**
- * Where each figure sits on the OFFICIAL master plan, in the drawing's own pixel space (2774 × 1583).
+ * Where each figure sits on the OFFICIAL master plan, in the drawing's own pixel space (2724 × 1668).
  * Every point was checked to fall inside the zone it names (the legend → zone mapping is pending client confirmation).
  */
 const ANCHORS: Record<string, { x: number; y: number; zone: string | null; label: string }> = {
-  acres: { x: 1380, y: 760, zone: null, label: "The site" },
-  warehousing: { x: 1484, y: 573, zone: "warehousing", label: "Warehousing" },
-  commercial: { x: 637, y: 1029, zone: "commercial", label: "Commercial" },
-  rail: { x: 2175, y: 904, zone: "rail", label: "Rail terminal" },
-  sidings: { x: 2330, y: 760, zone: "rail", label: "Railway sidings" },
-  bonded: { x: 2228, y: 1141, zone: "icd", label: "Customs-bonded · CFS" },
+  acres: { x: 1318, y: 868, zone: null, label: "The site" },
+  warehousing: { x: 1050, y: 1040, zone: "warehousing", label: "Warehousing" },
+  commercial: { x: 762, y: 1290, zone: "commercial", label: "Commercial" },
+  rail: { x: 2330, y: 760, zone: "rail", label: "Rail terminal" },
+  sidings: { x: 2080, y: 1000, zone: "rail", label: "Railway sidings" },
+  bonded: { x: 2174, y: 1224, zone: "icd", label: "Customs-bonded · CFS" },
 };
 /** map zone → the figure it belongs to (two-way hover) */
 const ZONE_TO_ID: Record<string, string> = { warehousing: "warehousing", commercial: "commercial", rail: "rail", icd: "bonded" };
@@ -37,8 +37,8 @@ export function SpecDrawing({ glance }: { glance: Homepage["glance"] }) {
   const dots = useRef<Record<string, HTMLSpanElement | null>>({});
   const anchors = useRef<Record<string, HTMLElement | null>>({});
   const [hover, setHover] = useState<string | null>(null);
-  // first view: after the leader lines draw, the figures light up in turn (stops for good on the first hover / focus)
-  const [tour, stopTour] = useZoneTour(stage, TOUR, { start: 2000, step: 1500 });
+  // after the leader lines draw, the figures light up in turn, round and round, until the first hover / focus
+  const [tour, stopTour] = useZoneTour(stage, TOUR, { start: 2000, step: 1800, loop: true });
   const active = hover ?? tour;
   const setActive = (id: string | null) => {
     if (id) stopTour();
@@ -94,7 +94,8 @@ export function SpecDrawing({ glance }: { glance: Homepage["glance"] }) {
             aria-hidden
             className={`absolute top-9 hidden h-2 w-2 rounded-full transition-colors duration-300 lg:block ${side === "r" ? "left-0" : "right-0"} ${on ? "bg-yellow-400" : "bg-indigo-700/60"}`}
           />
-          <Metric data={g} size="m" valueClassName={on ? "text-indigo-700" : "text-ink"} className={`transition-opacity duration-300 ${active && !on ? "opacity-40" : ""}`} />
+          <Metric data={g} size="m" valueClassName={on ? "text-indigo-700" : "text-ink"} className={`transition-opacity duration-300 ${active && !on ? (hover ? "opacity-40" : "opacity-60") : ""}`} />
+          <span aria-hidden className={`absolute bottom-2 left-0 h-[3px] w-12 origin-left bg-yellow-400 transition-transform duration-500 ease-[var(--ease-out-expo)] ${side === "r" ? "lg:left-10" : ""} ${on ? "scale-x-100" : "scale-x-0"}`} />
         </button>
       </li>
     );
@@ -120,7 +121,7 @@ export function SpecDrawing({ glance }: { glance: Homepage["glance"] }) {
 
       <div ref={stage} className="shell relative mt-14 grid-12 gap-y-6 lg:mt-20">
         {w ? (
-          <svg aria-hidden width={w} height={h} className="pointer-events-none absolute left-0 top-0 z-10 hidden lg:block" fill="none">
+          <svg aria-hidden width={w} height={h} className="pointer-events-none absolute left-0 top-0 z-10 hidden will-change-transform lg:block" fill="none">
             {paths.map((d, i) => {
               const id = [...LEFT, ...RIGHT][i];
               return (
@@ -136,6 +137,19 @@ export function SpecDrawing({ glance }: { glance: Homepage["glance"] }) {
                 />
               );
             })}
+            {/* a short gold signal runs from each figure to its place on the plan */}
+            {paths.map((d, i) => (
+              <path
+                key={`signal-${[...LEFT, ...RIGHT][i]}`}
+                d={d}
+                pathLength={1}
+                stroke="var(--color-yellow-400)"
+                strokeWidth={3}
+                strokeLinecap="round"
+                strokeDasharray="0.1 2"
+                style={{ strokeDashoffset: 0.12, animation: `signal 2.8s linear ${2.2 + i * 0.45}s infinite both` }}
+              />
+            ))}
           </svg>
         ) : null}
 

@@ -11,15 +11,15 @@ const PAINT_ORDER = ["green", "roads", "yards", "warehousing", "rail", "commerci
 
 export type PlanMarker = {
   id: string;
-  /** position in the drawing's own pixel space (2774 × 1583) */
+  /** position in the drawing's own pixel space (OFFICIAL_PLAN.width × height) */
   x: number;
   y: number;
 };
 
 /**
  * The client's official master plan with its traced zones — the same drawing and the same zone
- * highlight §03 uses, as a reusable piece. `zone` lights one zone (everything else washes out, the
- * zone re-appears in full colour, its outline draws itself). `markers` are anchored dots in image
+ * highlight §03 uses, as a reusable piece. `zone` lights one zone (everything else fades but stays
+ * readable, the zone re-appears in full colour with a soft shadow). `markers` are anchored dots in image
  * space; `activeMarker` pulses one. Hit targets are optional (`interactive`).
  */
 export function OfficialPlanMap({
@@ -71,21 +71,12 @@ export function OfficialPlanMap({
             </clipPath>
           ) : null}
         </defs>
-        {/* wash out the plan, then re-reveal the lit zone in full colour */}
-        <rect width={W} height={H} fill="#f9fafd" className="transition-opacity duration-700" opacity={lit ? 0.72 : 0} />
-        {lit ? <image href={PLAN_SRC} width={W} height={H} clipPath={`url(#${clip})`} /> : null}
+        {/* fade the rest (it stays readable), then lift the lit zone in full colour with a soft shadow */}
+        <rect width={W} height={H} fill="#f9fafd" className="transition-opacity duration-700" opacity={lit ? 0.55 : 0} />
         {lit ? (
-          <path
-            key={lit}
-            d={officialZones[lit].d}
-            fill="none"
-            stroke="var(--color-indigo-700)"
-            strokeWidth={5}
-            strokeLinejoin="round"
-            pathLength={1}
-            strokeDasharray="1 1"
-            style={{ animation: "draw 0.9s var(--ease-out-expo) both" }}
-          />
+          <g key={lit} style={{ filter: "saturate(1.35) drop-shadow(0 8px 22px rgb(26 28 70 / 0.55))", animation: "fade-in .6s var(--ease-out-expo) both" }}>
+            <image href={PLAN_SRC} width={W} height={H} clipPath={`url(#${clip})`} />
+          </g>
         ) : null}
         {interactive
           ? PAINT_ORDER.map((id) =>
@@ -145,9 +136,10 @@ export function OfficialPlanMap({
  * A one-shot, scroll-triggered sequence: while `ref` is mostly in view it returns each id in `steps` in
  * turn (`start` ms after it comes into view, then every `step` ms), then null. It pauses when the section
  * leaves the screen and resumes when it returns, so it is never spent off-screen. `stop()` ends it for
- * good (call it on the first hover / focus / tap). Does nothing under reduced motion.
+ * good (call it on the first hover / focus / tap). With `loop` it starts again after a beat instead of
+ * ending. Does nothing under reduced motion.
  */
-export function useZoneTour(ref: RefObject<HTMLElement | null>, steps: string[], { start = 600, step = 1500 }: { start?: number; step?: number } = {}) {
+export function useZoneTour(ref: RefObject<HTMLElement | null>, steps: string[], { start = 600, step = 1500, loop = false }: { start?: number; step?: number; loop?: boolean } = {}) {
   const [id, setId] = useState<string | null>(null);
   const stopped = useRef(false);
   const stopRef = useRef<() => void>(() => {});
@@ -164,6 +156,10 @@ export function useZoneTour(ref: RefObject<HTMLElement | null>, steps: string[],
       if (i < steps.length) {
         setId(steps[i]);
         i += 1;
+        timer = setTimeout(advance, step);
+      } else if (loop) {
+        setId(null);
+        i = 0;
         timer = setTimeout(advance, step);
       } else if (i === steps.length) {
         setId(null);
@@ -189,7 +185,7 @@ export function useZoneTour(ref: RefObject<HTMLElement | null>, steps: string[],
       io.disconnect();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ref, key, start, step]);
+  }, [ref, key, start, step, loop]);
 
   const stop = () => {
     stopRef.current();

@@ -1,15 +1,16 @@
 # Path Logicity — Architecture
 
 > Technical architecture of the Path Logicity marketing site.
-> **Last updated: 2026-12-18** (rounds 8 to 11 are in the Round notes below) — reflects client round 5 (Manrope + Inter, hero banner motion, Lorem phases, PATH Group
+> **Last updated: 2026-12-21** (rounds 8 to 13 are in the Round notes below) — reflects client round 5 (Manrope + Inter, hero banner motion, Lorem phases, PATH Group
 > figures/About/verticals, Constra space availability) plus the Warehouse 17 photographs (hero and milestone 03) and the connected Constra URL.
 > **Round 6 (2026-10-30):** PATH Group now sits between Inside Logicity and News while PATH Legacy (the verticals, `PathLegacy`) stays after Project status (`app/page.tsx` + a `legacy` prop; the rail, spine and surface blending read the DOM), no section numbers in the kickers (names only; sub-sections and card counters use a bullet, so the "§05" labels in code comments are historical), gold is `#ffca00`. See `docs/PLAN-CLIENT-ROUND-6.md`.
 > **Round 7 (2026-11-04):** nav order is Home · Logicity Advantage · Sustainability · Site Tour · News · Blogs · **Path Group** (last, before Enquire); the homepage runs Renders → the verticals (headed "PATH Group"); the renders section is "Path Logicity, in renders"; the authorities strip is NHLML + Bengaluru MMLP Private Limited (+ the IGBC mark; a `Partner` without a `logo` shows its name in the chip); the News page has a CSR tab; the 400-acre previews autoplay on desktop until the visitor hovers; the hero lens is tracked on the window (M23). See `docs/PLAN-CLIENT-ROUND-7.md`.
 > **Round 8 (2026-11-14):** new hero (the client's photograph that dissolves into a pencil drawing: a generated pencil layer underneath, the photograph "develops" across it, a lens roams by itself and a pointer/finger takes it over, no wash over the photo, headline on the white paper side, frosted bottom bar), yellow brightened to `#ffd60a`, the 400-acre previews open one by one by themselves and keep looping, the partner logos always scroll slowly left to right, and hover-only card effects now play in turn by themselves (`ui/Flow`, M24). See `docs/PLAN-CLIENT-ROUND-8.md`.
 > **Round 9 (2026-11-17):** the hero photograph is `hero-v4.webp` (from `reference/images/hero2.png`); the 400-acre previews open **one at a time with the scroll** while the list is held on screen for ~1.4 viewports (M26); and the **hero was redone** (M25): one continuous picture, no white card, no lens, no pin. See `docs/PLAN-HERO-REDESIGN-R9.md`.
 > **Round 10 (2026-12-18):** the client asked for a less generic, more interactive site. The Scale rows are no longer links, the header item **Path Group** is now **About** (no dropdown), and four sections were redesigned so each asks for a different action: Renders **draw** (M28), the verticals **open** (M29), Amenities **pick** (M30), News **flick** (M31), all on one self-playing model (M27). The Renders pin and `ui/Rail` are gone, so the Scale list is the only pinned scene. See `docs/PLAN-CLIENT-ROUND-10.md`.
-> **Round 11 (2026-12-18, not yet committed):** the hero is now **pick a route** (M32: five scenes, a tab board, a journey line with counting distances; swipe replaces drag-to-look on phones), and the four sections that had nothing to do each gained an action: the hub opener **aims** (M33), the Gati Shakti equation **assembles** (M34), Business value **switches on** (M35), the PATH track record **counts** (M36). See `docs/PLAN-CLIENT-ROUND-11.md`.
+> **Round 11 (2026-12-18):** the hero is now **pick a route** (M32: five scenes, a tab board, a journey line with counting distances; swipe replaces drag-to-look on phones), and the four sections that had nothing to do each gained an action: the hub opener **aims** (M33), the Gati Shakti equation **assembles** (M34), Business value **switches on** (M35), the PATH track record **counts** (M36). See `docs/PLAN-CLIENT-ROUND-11.md`.
 > **Round 12 (2026-12-18):** the hero was redone and nothing else changed: one picture, headline, copy, two actions and a quiet picture indicator; an aperture opening, text gliding in from the left, pictures that crossfade while pushing in (M37 replaces M25 and M32). See `docs/PLAN-CLIENT-ROUND-12.md`.
+> **Round 13 (2026-12-21):** client feedback v5. Homepage order is Hero → Scale → At a glance → Master plan → Project status → Sustainability → Renders → the verticals → Hub opener → Amenities → Connectivity → PM Gati Shakti → Business value → Inside Logicity → PATH Group → News. New official plan (`/client/master-plan.webp`, 2724×1668); the hub opener is a schematic map of the hub's connections; §07.1 is a map of India. Follow-ups (same day): on desktop the §03 drawing is sized to the window height with the zone card beside it, a zone rises once on first view (M38) and all seven zones have a picture; Project status milestone 01 is the Warehouse 7 picture; Renders has five stops (Warehousing and Rail terminal are separate); §06.1 and §08 got light ambient motion (M39); §08b Business value is indigo, blues and light orange. See `docs/PLAN-CLIENT-ROUND-13.md` §5.
 > Design sources, newest first:
 > 0. [`docs/PLAN-CLIENT-ROUND-12.md`](../docs/PLAN-CLIENT-ROUND-12.md) - round 12 (the newest, the hero); [`docs/PLAN-CLIENT-ROUND-11.md`](../docs/PLAN-CLIENT-ROUND-11.md) - round 11 (the newest); [`docs/PLAN-CLIENT-ROUND-10.md`](../docs/PLAN-CLIENT-ROUND-10.md) - round 10; [`docs/PLAN-HERO-REDESIGN-R9.md`](../docs/PLAN-HERO-REDESIGN-R9.md) - the hero redo (round 9); [`docs/PLAN-CLIENT-ROUND-8.md`](../docs/PLAN-CLIENT-ROUND-8.md) - round 8; [`docs/PLAN-CLIENT-ROUND-7.md`](../docs/PLAN-CLIENT-ROUND-7.md) - round 7; [`docs/PLAN-CLIENT-ROUND-5.md`](../docs/PLAN-CLIENT-ROUND-5.md) - round 5
 > 1. [`docs/REDESIGN-PLAN-R4.md`](../docs/REDESIGN-PLAN-R4.md) — current direction: light theme, one typeface, no opening animation
@@ -123,10 +124,11 @@ site/
 ├─ scripts/
 │  ├─ generate-plan-zones.py    Traces the 7 zones from the official plan → master-plan/officialZones.ts
 │  ├─ make-hero-sketch.py       Pencil layer under the hero photograph
+│  ├─ generate-india-map.py     India's outline → advantage/indiaOutline.ts (GENERATED)
 │  └─ make-render-sketches.py   Pencil layers under the renders → public/client/renders-sketch/
 ├─ public/
 │  ├─ client/             Client assets from pathlogicity.com (+ MANIFEST.md): logos, renders, 345.webp map,
-│  │                      image-1731136566206.webp (official plan), hero-v3.webp + hero-v3-sketch.webp (hero, round 8), hero-main.webp / warehouse-17.webp (earlier heroes, now unused), partners/,
+│  │                      master-plan.webp + master-plan-16x9.webp (official plan, round 13), hero-v3.webp + hero-v3-sketch.webp (hero, round 8), hero-main.webp / warehouse-17.webp (earlier heroes, now unused), partners/,
 │  │                      amenities/ (illustrative stock + CREDITS.md), renders-sketch/ (GENERATED pencil layers)
 │  ├─ constra/            Drop folder for Constra timelapses/photos (awaited — parked)
 │  └─ construction/       Representative stock progress images (labelled as such) + CREDITS.md
@@ -201,6 +203,7 @@ Components ──props──> lib/content/index.ts ──reads──> content/ho
 | Brand indigo | `indigo-700` #201f85 (+ 500/400/300/50) | Labels, links, numerals, accent words, hover wipes |
 | **Gold** | `yellow-400` #ffd60a — brightened in round 8, was #ffca00 (+ 300/200/50) | **Action accent**: CTAs, rules, route comet and spine, markers. Never small text on white |
 | Pinwheel | `green-500` #449e35 · `blue-500` #0066b1 · `orange-500` #ff6600 | Stripe, map legends and route modes, sustainability (green), status dots |
+| Light orange | `orange-300` #ffa54c | §08b Business value only: its accent in place of gold (switch knobs, beat bars, schematic lines and blocks) |
 
 `:root` also holds `--margin`, `--gutter`, `--line-*` and `--shadow-card`.
 
@@ -249,7 +252,7 @@ coalesced `ScrollTrigger.refresh()` runs only when a late scene creates a pin.
 | M7 | Odometer reels; final value stays in the DOM. `spins` makes each digit whirl through several 0–9 turns and decelerate (used for the 400 acres) | `ui/Counter` |
 | M8 | Connectivity map: establishing shot (site → region), gold route traces, any click hands control to the user | `connectivity-map/ConnectivityMap` |
 | M9 | Partner logo marquee, **round 8: always on, slow (~40px/s), left to right**, pauses on hover/focus; 8 copies of the set so any width is filled; under reduced motion one still set (copies hidden by CSS). Footer and Gati Shakti band | `ui/PartnerLogos` |
-| M10 | Hub showpiece: routes converge, the pinwheel spins in, gold pulse (round 11 adds M33 on top) | `advantage/HubOpener` |
+| M10 | Hub showpiece: routes converge, the pinwheel spins in, gold pulse (round 11 adds M33 on top; round 13 draws it as a map of the named connections) | `advantage/HubOpener` |
 | M11 | Section intro paragraphs fade up | `ui/Reveal`, `ui/SectionHeader` |
 | M12 | Route transitions (`<ViewTransition>`) | `app/layout.tsx` + CSS |
 | M13 | **Route spine** — the page-wide margin line | `navigation/RouteSpine` |
@@ -269,14 +272,16 @@ coalesced `ScrollTrigger.refresh()` runs only when a late scene creates a pin.
 | M32 | ~~Pick a route (hero, round 11)~~ — **replaced in round 12 by M37**. Was: **Pick a route (hero, round 11)**: the hub, road, rail, air, ports. A choice wipes the new picture in behind a gold edge (`clip-path`, Web Animations API), moves the camera (`transform`), runs the mode's vehicle along the journey line and counts the distance up. Tabs: a mouse previews after 120 ms, a click stops the show, arrow / Home / End keys move. Phones: swipe (`touch-action: pan-y`). Plays on the M27 model: 8 s for the hub, 5.5 s for a route. Only the current and next pictures are fetched. The M25 opening, the scroll exit and the desktop depth drift stay | `hero/Hero` + `hero-*` in `globals.css` |
 | M33 | **Aim (hub opener)**: a mouse draws a dashed line from where it is to the hub; a click or tap sends a parcel down it; untouched, routes arrive every 2.6 s; a "Send a route" button does the same from the keyboard. Parcels are SVG nodes moved per frame, no React re-render; reduced motion shows the route only | `advantage/HubOpener` |
 | M34 | **Assemble (Gati Shakti)**: five `aria-pressed` tiles; the yellow box fills a fifth per part and the pinwheel spins in at five. A part every 1.5 s, the whole held 4.2 s | `advantage/EcosystemBuilder` |
-| M35 | **Switch on (business value)**: five `role="switch"` rows, each adding a layer to one schematic (ways in, expansion plots, truck loop, blocks moving together, colour and outline). A switch every 2.2 s, all on for 5 s | `sustainability/BusinessValue` + `HubSchematic` |
+| M35 | **Switch on (business value)**: five `role="switch"` rows, each adding a layer to one schematic (ways in, expansion plots, truck loop, blocks moving together, colour and outline). A switch every 2.2 s, all on for 5 s. Colour: every switch and title indigo, light orange accent; the schematic uses indigo, two blues and light orange | `sustainability/BusinessValue` + `HubSchematic` |
 | M36 | **Count (track record)**: one square per project on a common grid; squares build in on first view; a line lights every 2.8 s, a mouse previews, a press keeps it | `path-group/TrackRecord` |
 | M14 | ~~Hero route (desktop)~~ — **removed in round 9** (no pin, no route across the photograph; M25 replaces it). Was: **Hero route** (desktop): the hero pins for 140% of a viewport; the headline lifts, the reticle shrinks and the blue route (gold comet) draws across the image and down into §02, where `ScaleIndex`'s incoming route carries it on | `hero/Hero` |
 | M15 | **Official-plan zones**: hover/tap washes out the rest, re-reveals the zone and redraws its outline; first-view tour through the zones (`useZoneTour`: pauses off-screen, stops on first interaction) | `master-plan/OfficialPlanMap`, `MasterPlan`, `SpecDrawing`, `SiteTourPreview` |
 | M16 | **Site-tour camera**: the plan glides and zooms onto the chosen zone (CSS variables + transition), with a slow breathing drift | `site-tour/SiteTourPreview` |
-| M17 | **Gati Shakti map**: the site pops, routes draw out one by one, each point lands with its route; hover/focus/tap emphasises one | `advantage/GatiShaktiMap` |
+| M17 | **Gati Shakti map (round 13, India)**: the land settles, lines draw out from Dobbaspet, pins pop; one line stays lit at a time (M27 model, 2.2 s) with a parcel on it; hover/focus/tap chooses | `advantage/GatiShaktiMap` + `indiaOutline` |
 | M18 | **Phone only:** blocks (milestones, initiatives, glance figures, PATH sectors, footer link groups) rise and fade in as they arrive (Web Animations API, staggered, leaves no inline styles) | `providers/MobileMotion` |
 | M19 | **Phone only:** the master plan pans sideways and glides to the lit zone | `MasterPlan` |
+| M38 | **Lift (§03 master plan, round 13)**: choosing a zone tips the plan back (`rotateX`, 28° desktop, 18° phones), blurs the rest and raises the zone as a solid block: shadow, shaded sides and the drawing's own pixels on top, painted once on a canvas and then only moved (0.85 s, slight overshoot). The chosen zone holds until it is closed or another is chosen; hover still previews flat when nothing is chosen. On first view (70% of the drawing seen) Warehousing rises by itself once, holds and settles back; a click, tap or keyboard focus ends it or stops it starting. This replaced the flat step-through of all zones. Reduced motion: no demonstration; a chosen zone shows the raised state, still | `master-plan/ZoneLift` + `MasterPlan` |
+| M39 | **Ambient (round 13 follow-up)**: §06.1 gold signals along the leader lines, looping figure tour (`useZoneTour` `loop`), lit-figure bar; §08 orbiting ring dot, looping `Flow` with node pulse and icon redraw, node and row light together, dots on the story arrows. CSS keyframes `signal`, `ring-lap`, `ripple`, `flow-dot`; the global reduced-motion rule stills them | `advantage/SpecDrawing`, `sustainability/Sustainability`, `app/globals.css` |
 
 **Pinned scenes (round 10):** only the **Scale list** (M26, about 1.4 viewports, desktop only). Phones and reduced motion have none.
 Its pin keeps `refreshPriority: 1` and a one-off `ScrollTrigger.refresh()`: ScrollTrigger refreshes in creation order, so any
@@ -311,11 +316,14 @@ only when a threshold is crossed, never per frame.
 | 11 | Enquire | `contact/EnquireBlock` | `enquiry`, `settings` | Stone |
 | 12 | Footer | `footer/Footer` | `navigation`, `settings`, partners | **Deep ink** |
 
-The **official master plan** (`/client/image-1731136566206.webp`, 2774×1583) is the one map for §03, §06.1
-and §09. `scripts/generate-plan-zones.py` traces seven zones from the drawing's own colours into
+The table's numbers are the section labels used in code; the **order on the page** is the round 13 note at the top.
+
+The **official master plan** (`/client/master-plan.webp`, 2724×1668, from `reference/images/master-plan-v2.png`) is the one
+map for §03, §06.1 and §09. `scripts/generate-plan-zones.py` traces seven zones from the drawing's own colours (roads with
+some hand-traced help) into
 `officialZones.ts` (GENERATED — re-run the script, do not edit). The legend → zone mapping is our reading of
 the drawing and is **pending client confirmation**. The **location map** (`/client/345.webp`, 1320×1232) with
-its traced routes (`mapGeometry.ts`) is shared by §07 and §07.1.
+its traced routes (`mapGeometry.ts`) is used by §07; §07.1 has its own map of India.
 
 ---
 

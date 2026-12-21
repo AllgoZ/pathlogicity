@@ -79,6 +79,26 @@ locks up `logo-mark.png` + the tone-matched text image.
 
 `image-1729245154858.webp` and `image-1729245699855.webp` are the same picture; the renders section shows it once.
 
+## Client feedback v5 (round 13, 2026-12-21)
+Made from the files in `prompts/new images/` (originals copied to `reference/images/`).
+
+| File | From | What |
+|---|---|---|
+| `master-plan.webp` | `masterplan.png` | **The current official plan**, 2724×1668 (`scripts/generate-plan-zones.py`) |
+| `master-plan-16x9.webp` | `masterplan.png` | The same, padded to 16:9. Not used now (Warehouse 7 took its place); the plan script still writes it |
+| `warehouse-7.webp` | `warehouse 7.jpeg` | Project status, milestone 01. Cropped to 16:9, 2560×1440 |
+| `zone-yards.webp` | `yard.avif` | Master plan → Yards panel, "Illustrative". **Not this site**: a waterfront yard with another company's name on the crane. Source and rights to be confirmed |
+| `zone-commercial.webp` | `Infrastructure-Sector-2.jpg` | Master plan → Commercial panel, "Illustrative". High-rise buildings by a highway, 520×290. Source and rights to be confirmed |
+| `legacy-path.webp` | `legacy.jpeg` | Scale → Legacy preview, 1600×1030 |
+| `ecosystem-park.webp` | `eco system.jpeg` | Scale → Ecosystem preview, labelled "Illustrative" |
+| `connectivity-ports.webp` | `connectivity.webp` | Scale → Connectivity preview, labelled "Illustrative" |
+| `rail-terminal.webp` | `rail render.jpeg` | Master plan → Rail Terminal panel. 517×414 (small: not for large use) |
+| `rail-intermodal.webp` | `Metrans-intermodal-terminal-in-Prague.jpg` | Renders → "Rail terminal", 960×540, tagged "Photo" and captioned illustrative. **Not this site**: a photograph of a METRANS terminal, name visible on the crane. Source and rights to be confirmed |
+| `amenities/multi-commodity.webp` | `image-1729245608818.webp` (already here) | Crop for the Multi Commodity amenity |
+
+`image-1731136566206.webp` (the earlier plan) is now used only by `scripts/make-render-sketches.py`; `renders-sketch/plan.webp`
+is unused.
+
 ## Hero route board (round 11)
 `hero.scenes` in `content/home.ts` reuses files listed above: `hero-v4.webp` (the hub), `image-1729245469753.webp` (Road,
 tagged "Render"), `image-1729245560924.webp` (Rail, "Render") and `main.webp` (Air and Ports, "Illustrative image"; two crops

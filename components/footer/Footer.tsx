@@ -80,9 +80,9 @@ export function Footer({ navigation, settings }: { navigation: NavItem[]; settin
           </div>
           <Link
             href="#enquire"
-            className="group mt-7 inline-flex h-12 items-center gap-3 bg-yellow-400 px-5 text-[0.8125rem] font-bold uppercase tracking-[0.05em] text-ink transition-colors hover:bg-paper"
+            className="group mt-7 inline-flex min-h-12 items-center gap-3 bg-yellow-400 px-5 py-2 text-[0.8125rem] font-bold uppercase leading-tight tracking-[0.05em] text-ink transition-colors hover:bg-paper"
           >
-            Enquire now <Icon name="arrow-right" size={16} className="arrow-nudge" />
+            Explore Leasing Opportunity <Icon name="arrow-right" size={16} className="arrow-nudge shrink-0" />
           </Link>
           <div className="mt-6 flex gap-2">
             {settings.socials.map((s) =>

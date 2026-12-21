@@ -11,6 +11,11 @@ import { Icon } from "@/components/ui/Icon";
 import { Route } from "@/components/ui/Route";
 import { RevealLines } from "@/components/ui/Reveal";
 
+/** "Illustrative" on a preview that is not a picture of the site */
+function PreviewNote({ children }: { children: string }) {
+  return <span className="t-micro absolute bottom-2 right-2 rounded-full bg-paper/90 px-2.5 py-0.5 text-steel-700">{children}</span>;
+}
+
 /**
  * §02 — 400 ACRES ↓ INTEGRATED LOGISTICS ECOSYSTEM.
  * The PDF's "interactive icons" become nodes on a network branching from one number.
@@ -161,6 +166,7 @@ export function ScaleIndex({ data }: { data: Homepage["scale"] }) {
             Scale
           </p>
           <div ref={num} className="mt-8 flex w-fit items-start">
+            {data.metric.prefix ? <span className="t-xl mr-2 mt-[0.2em] text-indigo-700">{data.metric.prefix}</span> : null}
             <div className="t-xxl relative text-indigo-700">
               <Counter value={data.metric.value} duration={2.4} spins={2} />
             </div>
@@ -195,7 +201,18 @@ export function ScaleIndex({ data }: { data: Homepage["scale"] }) {
                     className={`pointer-events-none absolute right-[calc(100%+48px)] top-1/2 ${active === n.id ? "z-20" : "z-10"} hidden h-[180px] w-[280px] -translate-y-1/2 overflow-hidden rounded-[2px] shadow-[var(--shadow-card)] transition-[clip-path] duration-700 ease-[var(--ease-out-expo)] lg:block`}
                     style={{ clipPath: shown(n.id) ? "inset(0 0 0 0)" : "inset(0 0 0 100%)" }}
                   >
-                    <Image src={n.image} alt="" fill sizes="280px" className={`object-cover transition-transform duration-[1.2s] ease-[var(--ease-out-expo)] [filter:contrast(1.05)_saturate(0.82)] ${shown(n.id) ? "scale-100" : "scale-110"}`} />
+                    <Image
+                      src={n.image}
+                      alt=""
+                      fill
+                      sizes="280px"
+                      className={
+                        n.imageFit === "contain"
+                          ? "bg-white object-contain"
+                          : `object-cover transition-transform duration-[1.2s] ease-[var(--ease-out-expo)] [filter:contrast(1.05)_saturate(0.82)] ${shown(n.id) ? "scale-100" : "scale-110"}`
+                      }
+                    />
+                    {n.imageNote ? <PreviewNote>{n.imageNote}</PreviewNote> : null}
                   </span>
                 ) : null}
                 <span
@@ -226,7 +243,14 @@ export function ScaleIndex({ data }: { data: Homepage["scale"] }) {
                       className="relative mt-4 block aspect-[16/9] overflow-hidden rounded-[2px] shadow-[var(--shadow-card)] transition-[clip-path] duration-1000 ease-[var(--ease-out-expo)] lg:hidden"
                       style={{ clipPath: seen.includes(n.id) ? "inset(0 0 0 0)" : "inset(0 100% 0 0)" }}
                     >
-                      <Image src={n.image} alt="" fill sizes="(max-width: 640px) 80vw, 480px" className="object-cover [filter:contrast(1.05)_saturate(0.82)]" />
+                      <Image
+                        src={n.image}
+                        alt=""
+                        fill
+                        sizes="(max-width: 640px) 80vw, 480px"
+                        className={n.imageFit === "contain" ? "bg-white object-contain" : "object-cover [filter:contrast(1.05)_saturate(0.82)]"}
+                      />
+                      {n.imageNote ? <PreviewNote>{n.imageNote}</PreviewNote> : null}
                     </span>
                   ) : null}
                 </span>

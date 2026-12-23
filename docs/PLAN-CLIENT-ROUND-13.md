@@ -90,6 +90,6 @@ and `/site-tour` at 1440 and 390 px (no console errors); reduced motion.
 3. Renders: "Rail terminal" and "Warehousing" are separate stops. Rail terminal is now a photograph, tagged "Photo" and captioned as illustrative.
 4. §03 pictures for Yards, Commercial and Green Infrastructure, tagged "Illustrative".
 5. Light motion in Project at a glance and Sustainability.
-6. Business value: one palette (indigo, blues, light orange). **To raise with the client:** item 18 said "orange not preferable".
+6. Business value: one palette (indigo, blues, light orange). Item 18 said "orange not preferable": on 2026-12-23 the light orange was replaced with the logo's green.
 
 **Before the site goes public:** confirm the rights to the Yards, Commercial and rail-terminal pictures, or replace them.

@@ -6,16 +6,17 @@ Source: `https://www.pathlogicity.com/public/img1/`. See `reference/client-site/
 ## Brand / logo (in use)
 | File | What it is | Size |
 |---|---|---|
-| `logo-mark.png` | **Official pinwheel mark** (transparent, gold/blue/green) — used in Nav + Footer | 1120×1293 |
-| `logo-text.png` | **Wordmark text** "PATH Logicity BENGALURU", colour, white keyed out — for light backgrounds | 109×42 |
-| `logo-text-white.png` | Wordmark text in paper-white — for dark backgrounds (nav/footer) | 109×42 |
+| `logo-lockup.png` | **The logo** (pinwheel + wordmark), supplied 2026-12-23, trimmed; used in Nav + Footer on light surfaces | 217×66 |
+| `logo-lockup-white.png` | The same picture with white lettering (ours), for the footer and the hero | 217×66 |
+| `logo-mark-160.png` | Pinwheel mark alone, used inside the hub map and the Gati Shakti equation | 160×185 |
+| `logo-mark.png` | Full-size pinwheel mark, no longer used by the logo | 1120×1293 |
 | `logo-wordmark.png` | Source full lockup (pinwheel + text, white bg) — reference only | 167×57 |
 | `logo1.webp` | Original full lockup (webp) — reference only | 167×57 |
 | `pinwheel-flare.webp` | Pinwheel mark with lens flare — reference only | 1120×1293 |
 | `pinwheel-arrow.webp` | Pinwheel arrow element — reference only | 1204×727 |
 
 The `Logo` component ([components/navigation/Logo.tsx](../../components/navigation/Logo.tsx))
-locks up `logo-mark.png` + the tone-matched text image.
+shows one of the two lockups by tone.
 
 ## Hero / key visuals
 | File | What it is | Size |

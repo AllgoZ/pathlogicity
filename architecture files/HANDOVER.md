@@ -2,7 +2,7 @@
 
 > Living status document. **Update the "Status" and "Change log" sections whenever work lands**
 > (newest first). How the system works is in [`ARCHITECTURE.md`](./ARCHITECTURE.md).
-> **Last updated: 2026-12-21** — round 13 (client feedback v5) and its same-day follow-ups are implemented, committed and pushed to `main`. See §1 and the change log.
+> **Last updated: 2026-12-23** — round 14, the hub animation, the Business value colours and the new logo are committed and pushed to `main`. See §1 and the change log.
 
 ---
 
@@ -14,7 +14,7 @@
 | Inner pages | **Built:** `/path-group`, `/logicity-advantage`, `/sustainability`, `/site-tour`, `/news`, `/blogs` (each a `PageHero` plus the homepage sections). Blogs shows a designed empty state until real posts exist |
 | Enquiry form | Wired to `POST /api/enquiry`. **Needs `ENQUIRY_WEBHOOK_URL`** (e.g. in Vercel) or production shows a call/email fallback instead of sending |
 | Parked by decision | **Constra** project-status content (the viewer is built; the footage is not on the site) |
-| Branch | `main` = `origin/main` (see `git log`; round 13 and its follow-ups are the newest commit). Also pushed: `client-round-2`, `mobile-polish`, `hero-line-mobile` (all fully merged — safe to delete) |
+| Branch | `main` = `origin/main` (see `git log`). Also pushed: `client-round-2`, `mobile-polish`, `hero-line-mobile` (all fully merged — safe to delete) |
 | Client round 5 | **Done and on `main`**: plan in `docs/PLAN-CLIENT-ROUND-5.md`, audit in `docs/AUDIT-CLIENT-ROUND-5.md`. Warehouse 17 photo and the Constra URL are in; still waiting on the Constra figures and collateral links (see §4) |
 | Client round 6 | **Implemented, on `main`** (2026-10-30): section numbers removed (main sections show their name only; sub-sections and item counters show a bullet), PATH Group **not** moved (client: "skip for now"), larger PATH Group images from pathltd.com, site yellow now the map's `#FFCA00`. Plan and what shipped: `docs/PLAN-CLIENT-ROUND-6.md` |
 | Client round 7 | **Implemented, on `main`** (2026-11-04): tab icon, Path Group tab last, darker dropdown text, verticals heading "PATH Group", Renders before it and renamed "Path Logicity, in renders", new Highway Construction and Road Engineering photos, CSR tab (empty), hero cursor fix, 400-acre previews autoplay, 5.2 Mn sq. ft. total warehousing area, authorities = NHLML + Bengaluru MMLP. Plan, questions and image audit: `docs/PLAN-CLIENT-ROUND-7.md` |
@@ -92,7 +92,7 @@ npm run typecheck
 | QA results and how to re-run | `docs/redesign/QA-REPORT-R4.md` · screenshots in `docs/redesign/r4/` |
 
 **Unused leftovers** (safe to delete): `PlanSvg.tsx`, `planGeometry.ts`, `MmlpNetwork.tsx`, `SurveyGrid.tsx`;
-`public/client/hero-gate.webp`, `main2.webp`, `logo-lockup-indigo.webp`.
+`public/client/logo-mark.png`, `hero-gate.webp`, `main2.webp`, `logo-lockup-indigo.webp`.
 
 ---
 
@@ -117,7 +117,7 @@ drop.
 | 12 | Sustainability initiative details / metrics | `sustainability.initiatives[]` |
 | 13 | Hero **drone video** (the hero is an illustrative render) and the Logicity360 3D tour embed. A higher-resolution original of the hero render (currently 1462px wide) would look sharper on large screens | `hero.video.src`, `siteTour` |
 | 14 | A real PATH project photo — the current PATH Group aerial appears to be a non-PATH warehouse park | `pathGroup.photo` |
-| 15 | High-resolution, transparent **wordmark** (the current PNG is 109×42) | `public/client/logo-text*.png` |
+| 15 | **SVG or high-resolution logo**, ideally with an official white version (the supplied PNG is 217×66 once trimmed) | `public/client/logo-lockup*.png` |
 | 16 | **Approve the copy we wrote**: the hero location line, the inner-page intros, the enquiry confirmation text, the blog empty state | `content/home.ts`, `EnquiryForm`, `layout/PageHero` usages |
 | 18 | ~~Warehouse 17 site photograph~~ — **received 2026-10-23** (`reference/images/warehouse1.jpeg`, 1280 px wide, now `public/client/warehouse-17.webp`; the hero uses it and the reticle sits on the roof). A **higher-resolution original** would look sharper on large screens | `public/client/warehouse-17.webp` |
 | 19 | **Constra** (round 5): the project URL is connected (`https://constra.bandhoo.com/`, "Open Constra" in §04.1). Still needed: leased / available / total sq. ft. (and the unit list), and **deep links** for the four collateral cards (availability, site progress, drone, reports). Cards stay hidden until each has a URL; visitors see an enquiry card in place of figures | `leasing`, `constra.links[].href` in `content/home.ts` |
@@ -128,7 +128,7 @@ drop.
 | 24 | **Round 10**: is there a separate render for "Solar roofs, green belts" (it was the same file as "Grade-A warehousing", so they are one stop now)? News, media-coverage, events and CSR items with date, source and link: the story deck has only three project updates | `renders`, `news` in `content/home.ts` |
 | 17 | The footer address is PATH's Indore registered office — confirm what should show | `settings.address` |
 | 26 | **Round 13**: a Google Earth capture or the exact site pin for the location picture; whether Project status is where the Warehouse 7 picture was meant to go; which Rail Terminal / Warehouse section becomes its own page, and its content; which sections need more text; the Logicity 360 link or content; whether `masterplan.png` is the "latest map"; approval of the India boundary and any real MMLP locations; the renders' "additional components" | `docs/PLAN-CLIENT-ROUND-13.md` §3 |
-| 27 | **Picture rights, before the site goes public**: the Yards picture (a shipyard, another company's name on the crane), the Commercial picture (towers by a highway) and the Renders rail-terminal picture (a photograph of a METRANS terminal; the name is painted out, which gives no right to use it) are not this site and their source and rights are unknown. Own renders or written permission are needed | `zones`, `renders` in `content/home.ts`; `public/client/MANIFEST.md` |
+| 27 | **Picture rights, before the site goes public**: the Renders rail-terminal picture (`rail-yard.webp`) is a photograph of a METRANS terminal; the name is painted out, which gives no right to use it, and its source is unknown. Own render or written permission is needed. (The Yards and Commercial pictures of unknown rights were replaced in round 14) | `renders` in `content/home.ts`; `public/client/MANIFEST.md` |
 | 25 | **Round 11 / 12**: is there a real aerial or drone film for the hero, and an airport or port picture for "Air and ports" (it is one composite, `main.webp`)? | `hero.scenes`, `hero.video.src` |
 
 ---
@@ -183,6 +183,8 @@ drop.
 
 | Date | Change |
 |---|---|
+| 2026-12-23 | **New logo** (`prompts/new images/logo-logicity.png`) in the header and footer: `logo-lockup.png` plus a white-lettering copy; the old mark + text images are replaced. The supplied file is only 217×66 once trimmed |
+| 2026-12-23 | **Business value: orange removed** (client feedback: brand colours, no orange). The light orange on the switches, beat bars, link underline and schematic is now the logo's green (`green-500`); the unused `orange-300` token is gone. Type check and a browser look |
 | 2026-12-23 | **Hub animation redone** (`advantage/HubOpener`): cargo comes in by one link, is handled at the hub and leaves by another, with vehicles on every link and the three steps written out; click-to-aim removed. |
 | 2026-12-23 | **Round 14** (`docs/PLAN-CLIENT-ROUND-14.md`): **Crèche** and **Dispensary** added to amenities (nine now; their text is ours, to be approved); new Food, EV, ATM and Commercial photographs, Yards is a crop of a client render (the shipyard picture is gone); headlines in Title Case and the missing spaces between headline lines fixed; "Logicity 360", "Multi-storey Parking Facilities"; About PATH cards and rows light in turn. Lighthouse, Firefox, Safari and a physical phone not checked |
 | 2026-12-21 | **METRANS name painted out** of the Renders rail-terminal photograph and its pencil drawing (now `/client/rail-yard.webp` and `renders-sketch/rail-yard.webp`; the old files are removed). Type check and build only |

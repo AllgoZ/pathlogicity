@@ -10,11 +10,11 @@ type On = Record<Benefit["id"], boolean>;
 
 const INK = "var(--color-ink)";
 const INDIGO = "var(--color-indigo-700)";
-const ORANGE = "var(--color-orange-300)";
+const GREEN = "var(--color-green-500)";
 const move = "transition-[translate,opacity,scale,fill,stroke,stroke-dashoffset] duration-700 ease-[var(--ease-out-expo)] motion-reduce:transition-none";
 
 /**
- * The section's palette: indigo, two blues and light orange. `ink` marks the light fills and lines that take dark lettering.
+ * The section's palette: indigo, two blues and the logo's green. `ink` marks the light fills and lines that take dark lettering.
  */
 
 /** the four capabilities: apart (scattered) until "lower cost" brings them together */
@@ -22,7 +22,7 @@ const BLOCKS = [
   { name: "Warehousing", x: 232, y: 150, from: [-92, -52], tone: "var(--color-indigo-700)", ink: false },
   { name: "ICD", x: 326, y: 150, from: [96, -46], tone: "var(--color-blue-500)", ink: false },
   { name: "Rail terminal", x: 232, y: 230, from: [-86, 62], tone: "var(--color-indigo-300)", ink: true },
-  { name: "Commercial", x: 326, y: 230, from: [100, 56], tone: ORANGE, ink: true },
+  { name: "Commercial", x: 326, y: 230, from: [100, 56], tone: GREEN, ink: true },
 ] as const;
 const W = 82;
 const H = 64;
@@ -42,7 +42,7 @@ const haulPath = (apart: boolean) => HAULS.map(([a, b]) => `M ${centre(a, apart)
 const LINKS = [
   { label: "Road", d: "M 0 222 H 176", tone: "var(--color-indigo-700)", ink: false, tx: 12, ty: 212 },
   { label: "Rail", d: "M 628 0 L 472 108", tone: "var(--color-blue-500)", ink: false, tx: 582, ty: 58 },
-  { label: "Air", d: "M 12 16 L 176 108", tone: ORANGE, ink: true, tx: 46, ty: 22 },
+  { label: "Air", d: "M 12 16 L 176 108", tone: GREEN, ink: true, tx: 46, ty: 22 },
   { label: "Ports", d: "M 640 330 L 472 310", tone: "var(--color-indigo-400)", ink: true, tx: 570, ty: 308 },
 ];
 
@@ -75,7 +75,7 @@ export function HubSchematic({ on, animate }: { on: On; animate: boolean }) {
           { x: 250, y: 364, w: 140, h: 54 },
         ].map((p, i) => (
           <g key={i} className={`${move} [transform-box:fill-box] origin-center`} style={{ opacity: on.scalability ? 1 : 0, scale: on.scalability ? "1" : "0.6", transitionDelay: `${i * 110}ms` }}>
-            <rect x={p.x} y={p.y} width={p.w} height={p.h} fill="rgb(255 165 76 / 0.16)" stroke={ORANGE} strokeWidth="2" strokeDasharray="7 5" />
+            <rect x={p.x} y={p.y} width={p.w} height={p.h} fill="rgb(68 158 53 / 0.16)" stroke={GREEN} strokeWidth="2" strokeDasharray="7 5" />
             <path d={`M ${p.x + p.w / 2 - 9} ${p.y + p.h / 2} h 18 M ${p.x + p.w / 2} ${p.y + p.h / 2 - 9} v 18`} stroke={INK} strokeWidth="2.5" />
           </g>
         ))}
@@ -83,9 +83,9 @@ export function HubSchematic({ on, animate }: { on: On; animate: boolean }) {
         {/* faster turnaround: a loop road, with vehicles going round it */}
         <path d={LOOP} fill="none" stroke="rgb(17 18 51 / 0.1)" strokeWidth="10" />
         <g className={move} style={{ opacity: on.tat ? 1 : 0 }}>
-          <path d={LOOP} fill="none" stroke={ORANGE} strokeWidth="3" />
+          <path d={LOOP} fill="none" stroke={GREEN} strokeWidth="3" />
           {[0, 1, 2, 3].map((i) => (
-            <rect key={i} x="-10" y="-6" width="20" height="12" rx="2" fill={INK} stroke={ORANGE} strokeWidth="2" transform={animate && on.tat ? undefined : `translate(${[250, 456, 390, 192][i]} ${[122, 200, 322, 250][i]})`}>
+            <rect key={i} x="-10" y="-6" width="20" height="12" rx="2" fill={INK} stroke={GREEN} strokeWidth="2" transform={animate && on.tat ? undefined : `translate(${[250, 456, 390, 192][i]} ${[122, 200, 322, 250][i]})`}>
               {animate && on.tat ? <animateMotion dur="6s" begin={`-${i * 1.5}s`} repeatCount="indefinite" path={LOOP} rotate="auto" /> : null}
             </rect>
           ))}
@@ -93,7 +93,7 @@ export function HubSchematic({ on, animate }: { on: On; animate: boolean }) {
 
         {/* the hauls between capabilities: long while they are apart, short once they are one */}
         <path d={haulPath(true)} fill="none" stroke="rgb(17 18 51 / 0.35)" strokeWidth="2" strokeDasharray="4 6" className={move} style={{ opacity: apart ? 1 : 0 }} />
-        <path d={haulPath(false)} fill="none" stroke={ORANGE} strokeWidth="5" className={move} style={{ opacity: apart ? 0 : 1, transitionDelay: apart ? "0ms" : "450ms" }} />
+        <path d={haulPath(false)} fill="none" stroke={GREEN} strokeWidth="5" className={move} style={{ opacity: apart ? 0 : 1, transitionDelay: apart ? "0ms" : "450ms" }} />
 
         {/* the capabilities */}
         {BLOCKS.map((b, i) => (

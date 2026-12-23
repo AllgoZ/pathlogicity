@@ -13,7 +13,7 @@ export default function SiteTourPage() {
   const home = getHomepage();
   return (
     <div data-inner>
-      <PageHero kicker="Site Tour" lines={["Inside", "*the hub*"]} intro="Explore the hub zone by zone." />
+      <PageHero kicker="Site Tour" lines={["Inside", "*the Hub*"]} intro="Explore the hub zone by zone." />
       <SiteTourPreview data={home.siteTour} />
       <MasterPlan zones={home.zones} />
     </div>

@@ -12,7 +12,7 @@ export default function PathGroupPage() {
   const home = getHomepage();
   return (
     <div data-inner>
-      <PageHero kicker="About PATH" lines={["The group behind", "*Path Logicity*"]} intro="The experience and credibility behind India's largest multimodal logistics hub." links={home.pathGroup.onPage} />
+      <PageHero kicker="About PATH" lines={["The Group Behind", "*Path Logicity*"]} intro="The experience and credibility behind India's largest multimodal logistics hub." links={home.pathGroup.onPage} />
       <PathGroup data={home.pathGroup} standalone />
     </div>
   );

@@ -10,15 +10,15 @@ import { progressStyle, useAutoplay } from "@/lib/motion/useAutoplay";
 
 /** ms each amenity stays open before the hub moves on */
 const DWELL = 4500;
-/** desktop: where each name sits on the ring (degrees; 0 = right, clockwise): four on the right, three on the left */
-const DESKTOP_ANGLES = [-54, -18, 18, 54, 128, 180, 232];
+/** desktop: where each name sits on the ring (degrees; 0 = right, clockwise): five on the right, four on the left */
+const DESKTOP_ANGLES = [-60, -30, 0, 30, 60, 126, 162, 198, 234];
 
 const unit = (deg: number) => ({ x: Number(Math.cos((deg * Math.PI) / 180).toFixed(4)), y: Number(Math.sin((deg * Math.PI) / 180).toFixed(4)) });
 
 /**
  * §06.2 — Amenities. "Everything your business needs. And more." (copy: concept note).
  *
- * Client round 10 ("same for amenities: text first, open the image"): a hub. One round window in the middle, the seven names
+ * Client round 10 ("same for amenities: text first, open the image"): a hub. One round window in the middle, the nine names
  * around it; pointing at (or tapping) a name draws a line to it and opens its picture from that side. It goes round by itself
  * until the visitor takes over. Phones get the same hub with icon buttons on the ring and the name below; a swipe on the
  * window steps through. Geometry: the `.hub-*` block in globals.css.
@@ -54,10 +54,10 @@ export function Amenities({ items }: { items: Amenity[] }) {
           <p className="t-label flex items-center gap-2.5 text-ink">
             <span aria-hidden className="text-indigo-700">•</span> Amenities
           </p>
-          <RevealLines id="amenities-title" lines={["Everything your", "business needs.", "*And more.*"]} className="t-xl mt-5 text-ink" />
+          <RevealLines id="amenities-title" lines={["Everything Your", "Business Needs.", "*And More.*"]} className="t-xl mt-5 text-ink" />
         </div>
         <Reveal className="col-span-4 sm:col-span-8 lg:col-span-3 lg:col-start-10">
-          <p className="t-body-l text-steel-700">Seven amenities, built into the logistics ecosystem.</p>
+          <p className="t-body-l text-steel-700">Nine amenities, built into the logistics ecosystem.</p>
           <p className="t-micro mt-2 text-steel-500">Pick one to open it.</p>
         </Reveal>
       </div>

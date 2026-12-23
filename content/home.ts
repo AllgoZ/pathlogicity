@@ -61,7 +61,7 @@ export const navigation: NavItem[] = [
     href: "/logicity-advantage",
     children: [
       { label: "Project at a Glance", href: "/logicity-advantage#at-a-glance", note: "≈400 acres, in numbers" },
-      { label: "Amenities", href: "/logicity-advantage#amenities", note: "Everything your business needs" },
+      { label: "Amenities", href: "/logicity-advantage#amenities", note: "Everything your business needs, and more" },
       { label: "Solutions", href: "/logicity-advantage#solutions", note: "Road · Rail · Air · Ports" },
       { label: "PM Gati Shakti", href: "/logicity-advantage#pm-gati-shakti", note: "Connecting India's logistics future" },
     ],
@@ -149,7 +149,7 @@ export const zones: Zone[] = [
     name: "Commercial",
     short: "Commercial infrastructure serving the hub.",
     facts: ["~1.76 Mn sq. ft. of commercial space"],
-    media: { slot: "Commercial", spec: "Render or photograph · 3:2", src: "/client/zone-commercial.webp", alt: "Illustrative photograph of high-rise buildings beside a highway", credit: "Illustrative" },
+    media: { slot: "Commercial", spec: "Render or photograph · 3:2", src: "/client/zone-commercial.webp", alt: "Illustrative photograph of a modern glass office building", credit: "Illustrative" },
   },
   {
     id: "yards",
@@ -158,7 +158,7 @@ export const zones: Zone[] = [
     short: "Yard infrastructure for handling and movement.",
     facts: [],
     pending: "Zone description and figures to be supplied",
-    media: { slot: "Yards", spec: "Site photograph · 3:2", src: "/client/zone-yards.webp", alt: "Illustrative aerial photograph of a waterfront yard with cranes and vessels", credit: "Illustrative" },
+    media: { slot: "Yards", spec: "Site photograph · 3:2", src: "/client/zone-yards.webp", alt: "Illustrative aerial view of a logistics yard with rows of parked trailers", credit: "Illustrative" },
   },
   {
     id: "roads",
@@ -237,7 +237,7 @@ export const pathGroup = {
     { label: "Highlight", href: "/path-group#highlight" },
     { label: "About Path", href: "/path-group#about" },
   ] satisfies NavChild[],
-  headline: { from: "From building infrastructure", to: ["To connecting", "India's *supply chains*"] },
+  headline: { from: "From Building Infrastructure", to: ["To Connecting", "India's *Supply Chains*"] },
   /** The four figures the client gave in round 5: 31 years · 18 states · 6,500 lane km · approximately 6,000 workforce. */
   metrics: [
     { value: 31, unit: "Years", label: "of infrastructure" },
@@ -259,14 +259,14 @@ export const pathGroup = {
     vision: "To be a rapidly growing business organisation that understands both the technical and commercial sides of civil construction, and delivers full satisfaction to customers and employees.",
     /** "Track record" strip — the project counts listed on pathltd.com. Confirm with the client before launch. */
     record: [
-      { value: 45, unit: "Toll plazas", label: "" },
-      { value: 30, unit: "Wayside amenities", label: "" },
-      { value: 26, unit: "EPC projects", label: "" },
-      { value: 11, unit: "BOT projects", label: "" },
-      { value: 7, unit: "OMT projects", label: "" },
-      { value: 6, unit: "HAM projects", label: "" },
-      { value: 7, unit: "Rail over bridges", label: "" },
-      { value: 3, unit: "Multi-storey parkings", label: "" },
+      { value: 45, unit: "Toll Plazas", label: "" },
+      { value: 30, unit: "Wayside Amenities", label: "" },
+      { value: 26, unit: "EPC Projects", label: "" },
+      { value: 11, unit: "BOT Projects", label: "" },
+      { value: 7, unit: "OMT Projects", label: "" },
+      { value: 6, unit: "HAM Projects", label: "" },
+      { value: 7, unit: "Rail Over Bridges", label: "" },
+      { value: 3, unit: "Multi-storey Parking Facilities", label: "" },
     ] satisfies MetricData[],
     source: { label: "Read the full overview on pathltd.com", href: "https://www.pathltd.com/about-us/overview/" },
   },
@@ -415,7 +415,7 @@ export const amenities: Amenity[] = [
     text: "Standard storage facilities for various goods and commodities.",
     image: { slot: "Multi Commodity", spec: "Site photograph · 4:3", src: "/client/amenities/multi-commodity.webp", alt: "Aerial photograph of large warehouses with trucks at the loading bays" },
   },
-  { id: "food", icon: "food", title: "Food Facility", text: "A vibrant mix of conveniences that bring everyday essentials closer to the workforce.", image: { slot: "Food Facility", spec: "Site photograph · 4:3", src: "/client/amenities/food-retail.webp", alt: "Outdoor café terrace with shaded tables and chairs" } },
+  { id: "food", icon: "food", title: "Food Facility", text: "A vibrant mix of conveniences that bring everyday essentials closer to the workforce.", image: { slot: "Food Facility", spec: "Site photograph · 4:3", src: "/client/amenities/food-retail.webp", alt: "A bright staff dining area with a kitchen counter, tables and chairs" } },
   {
     id: "truck",
     icon: "truck",
@@ -423,9 +423,12 @@ export const amenities: Amenity[] = [
     text: "Thoughtfully designed spaces that prioritize driver comfort, safety and well-being.",
     image: { slot: "Truck Facilities", spec: "Site photograph · 4:5", src: "/client/image-1731136096535.webp", alt: "Illustration of a line of freight trucks at Path Logicity" },
   },
-  { id: "ev", icon: "ev", title: "EV Charging", text: "Infrastructure built to power the next generation of mobility.", image: { slot: "EV Charging", spec: "Site photograph · 4:3", src: "/client/amenities/ev-charging.webp", alt: "Green electric-vehicle charging bays marked on the pavement" } },
+  // Crèche and Dispensary: added at the client's request. Only the names were supplied; the two lines of text are ours, to be approved.
+  { id: "creche", icon: "creche", title: "Crèche", text: "Childcare support for the people who work at the hub.", image: { slot: "Crèche", spec: "Site photograph · 4:3", src: "/client/amenities/creche.webp", alt: "A bright children's room with small tables, chairs and bookshelves" } },
+  { id: "dispensary", icon: "dispensary", title: "Dispensary", text: "Everyday medical care and medicines, close to the workplace.", image: { slot: "Dispensary", spec: "Site photograph · 4:3", src: "/client/amenities/dispensary.webp", alt: "A pharmacist arranging medicines on dispensary shelves" } },
+  { id: "ev", icon: "ev", title: "EV Charging", text: "Infrastructure built to power the next generation of mobility.", image: { slot: "EV Charging", spec: "Site photograph · 4:3", src: "/client/amenities/ev-charging.webp", alt: "A row of electric cars plugged into charging points" } },
   { id: "fuel", icon: "fuel", title: "Fuel Station", text: "Reliable fuel access designed to keep business moving without pause.", image: { slot: "Fuel Station", spec: "Site photograph · 4:3", src: "/client/amenities/fuel-station.webp", alt: "Row of fuel pump nozzles at a filling station" } },
-  { id: "atm", icon: "atm", title: "ATM & Essential Services", text: "Essential conveniences seamlessly integrated into the logistics ecosystem.", image: { slot: "ATM & Essential Services", spec: "Site photograph · 4:3", src: "/client/amenities/atm-services.webp", alt: "Cash machines set into a wall in a bank lobby" } },
+  { id: "atm", icon: "atm", title: "ATM & Essential Services", text: "Essential conveniences seamlessly integrated into the logistics ecosystem.", image: { slot: "ATM & Essential Services", spec: "Site photograph · 4:3", src: "/client/amenities/atm-services.webp", alt: "The keypad of a cash machine" } },
 ];
 
 export const destinations: Destination[] = [
@@ -440,7 +443,7 @@ export const destinations: Destination[] = [
 ];
 
 export const gatiShakti = {
-  headline: ["Connecting India's", "*logistics future*"],
+  headline: ["Connecting India's", "*Logistics Future*"],
   tagline: "Driving India's vision for integrated and efficient logistics.",
   equation: [
     { label: "Road", icon: "road" },
@@ -468,7 +471,7 @@ export const gatiShakti = {
 };
 
 export const sustainability = {
-  headline: ["Moving business forward.", "*Responsibly.*"],
+  headline: ["Moving Business Forward,", "*Responsibly.*"],
   certification: { body: "IGBC", level: "Platinum", type: "Pre-Certification" },
   initiatives: [
     { id: "solar", icon: "solar", name: "Solar Energy", text: null, metric: null },
@@ -490,7 +493,7 @@ export const benefits: Benefit[] = [
 ];
 
 export const siteTour = {
-  title: "Logicity360",
+  title: "Logicity 360",
   kicker: "Inside Logicity",
   chips: ["Explore", "Warehousing", "Rail", "ICD", "Commercial", "Roads", "Green Areas"],
   media: { slot: "3D Site Tour", spec: "Interactive 3D model embed · full-screen viewport", alt: "Interactive 3D model of Path Logicity" } satisfies MediaAsset,
@@ -534,7 +537,7 @@ export const news: NewsItem[] = [
 export const blogs: BlogPost[] = [];
 
 export const enquiry = {
-  headline: ["Let's build", "your", "*logistics*", "advantage"],
+  headline: ["Let's Build", "Your", "*Logistics*", "Advantage"],
   copy: ["Tell us about your business requirements.", "Let's explore the right solution at Path Logicity."],
   industries: ["FMCG", "E-commerce", "Retail", "Automotive", "Pharma", "Logistics", "Others"],
 };

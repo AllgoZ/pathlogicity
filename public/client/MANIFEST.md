@@ -87,8 +87,8 @@ Made from the files in `prompts/new images/` (originals copied to `reference/ima
 | `master-plan.webp` | `masterplan.png` | **The current official plan**, 2724×1668 (`scripts/generate-plan-zones.py`) |
 | `master-plan-16x9.webp` | `masterplan.png` | The same, padded to 16:9. Not used now (Warehouse 7 took its place); the plan script still writes it |
 | `warehouse-7.webp` | `warehouse 7.jpeg` | Project status, milestone 01. Cropped to 16:9, 2560×1440 |
-| `zone-yards.webp` | `yard.avif` | Master plan → Yards panel, "Illustrative". **Not this site**: a waterfront yard with another company's name on the crane. Source and rights to be confirmed |
-| `zone-commercial.webp` | `Infrastructure-Sector-2.jpg` | Master plan → Commercial panel, "Illustrative". High-rise buildings by a highway, 520×290. Source and rights to be confirmed |
+| `zone-yards.webp` | `image-1729245444632.webp` (already here) | Master plan → Yards panel, "Illustrative". Crop of a client render: the trailer yard (2026-12-23; replaced a shipyard photograph of unknown rights) |
+| `zone-commercial.webp` | rawpixel, CC0 — https://www.rawpixel.com/image/5907594/photo-image-public-domain-glass-business | Master plan → Commercial panel, "Illustrative". A glass office building, 1024×683 (2026-12-23) |
 | `legacy-path.webp` | `legacy.jpeg` | Scale → Legacy preview, 1600×1030 |
 | `ecosystem-park.webp` | `eco system.jpeg` | Scale → Ecosystem preview, labelled "Illustrative" |
 | `connectivity-ports.webp` | `connectivity.webp` | Scale → Connectivity preview, labelled "Illustrative" |

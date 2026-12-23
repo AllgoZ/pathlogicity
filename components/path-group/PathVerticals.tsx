@@ -60,7 +60,7 @@ export function PathVerticals({ items }: { items: Vertical[] }) {
       <div className="grid-12 items-end gap-y-6">
         <div className="col-span-4 sm:col-span-8 lg:col-span-7">
           <p className="t-label text-indigo-700">PATH Group</p>
-          <RevealLines id="verticals-title" lines={["One group,", "*many verticals*"]} className="t-xl mt-4 text-ink" />
+          <RevealLines id="verticals-title" lines={["One Group,", "*Many Verticals*"]} className="t-xl mt-4 text-ink" />
         </div>
         <p className="t-body-l col-span-4 max-w-[44ch] text-steel-700 sm:col-span-8 lg:col-span-4 lg:col-start-9">
           From highways and toll corridors to wayside amenities, drones, sport and logistics parks, three decades of building have grown into a group of businesses.

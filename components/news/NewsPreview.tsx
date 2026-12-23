@@ -67,7 +67,7 @@ export function NewsPreview({ items, standalone = false }: { items: NewsItem[]; 
         <div className="grid-12 gap-y-6">
           <div className="col-span-4 sm:col-span-8 lg:col-span-8">
             <p className="t-label text-ink">Newsroom</p>
-            <RevealLines id="news-title" lines={["Path Logicity", "in the *news*"]} className="t-xl mt-5 text-ink" />
+            <RevealLines id="news-title" lines={["Path Logicity", "in the *News*"]} className="t-xl mt-5 text-ink" />
           </div>
           <div className="col-span-4 flex items-end sm:col-span-8 lg:col-span-3 lg:col-start-10 lg:justify-end">
             {standalone ? null : <ArrowLink href="/news" className="min-h-11">View all</ArrowLink>}

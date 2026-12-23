@@ -144,7 +144,7 @@ export function RendersGallery({ items }: { items: GalleryItem[] }) {
           <p className="t-label flex items-center gap-2.5 text-ink">
             <span aria-hidden className="text-indigo-700">•</span> Renders
           </p>
-          <RevealLines id="renders-title" lines={["Path Logicity,", "*in renders.*"]} className="t-xl mt-5 text-ink" />
+          <RevealLines id="renders-title" lines={["Path Logicity,", "*in Renders.*"]} className="t-xl mt-5 text-ink" />
         </div>
         <Reveal className="col-span-4 flex flex-col gap-2 sm:col-span-2 lg:col-span-4 lg:col-start-9">
           <p className="t-body-l text-steel-700">From the entry gate to the rail terminal — the park as it is planned.</p>

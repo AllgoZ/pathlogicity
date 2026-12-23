@@ -31,6 +31,8 @@ export type IconName =
   | "fuel"
   | "wrench"
   | "atm"
+  | "creche"
+  | "dispensary"
   | "phone"
   | "mail"
   | "whatsapp"

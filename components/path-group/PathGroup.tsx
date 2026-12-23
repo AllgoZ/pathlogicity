@@ -1,6 +1,7 @@
 import type { Homepage } from "@/lib/content";
 import { AssetSlot } from "@/components/ui/AssetSlot";
 import { ArrowLink } from "@/components/ui/Button";
+import { Flow } from "@/components/ui/Flow";
 import { Icon } from "@/components/ui/Icon";
 import { Metric } from "@/components/ui/Metric";
 import { Reveal, RevealLines } from "@/components/ui/Reveal";
@@ -50,14 +51,16 @@ export function PathGroup({ data, standalone = false, legacy = true }: { data: H
         </Reveal>
         <Reveal className="col-span-4 self-end sm:col-span-8 lg:col-span-3 lg:col-start-10">
           <p className="t-label text-steel-700">Experience across</p>
-          <ul data-mobile-rise className="mt-4 border-t border-ink/15">
+          {/* client round 14: the rows light in turn, and under a mouse */}
+          <Flow as="ul" step={1400} passes={3} data-mobile-rise className="mt-4 border-t border-ink/15">
             {data.sectors.map((s) => (
-              <li key={s} className="flex items-center justify-between border-b border-ink/15 py-4 text-[1.0625rem] font-semibold text-ink">
-                {s}
-                <span aria-hidden className="h-1.5 w-1.5 rotate-45 bg-yellow-400" />
+              <li key={s} data-flow className="group relative flex items-center justify-between border-b border-ink/15 py-4 text-[1.0625rem] font-semibold text-ink">
+                <span className="transition-colors duration-300 group-hover:text-indigo-700 group-data-[lit=true]:text-indigo-700">{s}</span>
+                <span aria-hidden className="h-1.5 w-1.5 rotate-45 bg-yellow-400 transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:scale-[2] group-data-[lit=true]:scale-[2]" />
+                <span aria-hidden className="absolute -bottom-px left-0 h-[2px] w-full origin-left scale-x-0 bg-yellow-400 transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-x-100 group-data-[lit=true]:scale-x-100" />
               </li>
             ))}
-          </ul>
+          </Flow>
         </Reveal>
       </div>
 
@@ -82,16 +85,20 @@ export function PathGroup({ data, standalone = false, legacy = true }: { data: H
             <Icon name="arrow-right" size={18} className="arrow-nudge" />
           </a>
         </Reveal>
-        <Reveal className="col-span-4 grid gap-4 sm:col-span-8 lg:col-span-5 lg:col-start-8" stagger={0.12}>
-          <div className="border-l-[3px] border-yellow-400 bg-paper p-6 shadow-[var(--shadow-card)] lg:p-7">
-            <p className="t-label text-indigo-700">Our mission</p>
-            <p className="mt-3 text-[1rem] leading-relaxed text-ink">{data.about.mission}</p>
-          </div>
-          <div className="border-l-[3px] border-indigo-700 bg-paper p-6 shadow-[var(--shadow-card)] lg:p-7">
-            <p className="t-label text-indigo-700">Our vision</p>
-            <p className="mt-3 text-[1rem] leading-relaxed text-ink">{data.about.vision}</p>
-          </div>
-        </Reveal>
+        <Flow step={2600} passes={3} className="col-span-4 sm:col-span-8 lg:col-span-5 lg:col-start-8">
+          <Reveal className="grid gap-4" stagger={0.12}>
+            {[
+              { label: "Our mission", text: data.about.mission, edge: "border-yellow-400", bar: "bg-yellow-400" },
+              { label: "Our vision", text: data.about.vision, edge: "border-indigo-700", bar: "bg-indigo-700" },
+            ].map((c) => (
+              <div key={c.label} data-flow className={`group relative border-l-[3px] ${c.edge} bg-paper p-6 shadow-[var(--shadow-card)] lg:p-7`}>
+                <p className="t-label text-indigo-700">{c.label}</p>
+                <p className="mt-3 text-[1rem] leading-relaxed text-ink">{c.text}</p>
+                <span aria-hidden className={`absolute bottom-0 left-0 h-[3px] w-full origin-left scale-x-0 ${c.bar} transition-transform duration-1000 ease-[var(--ease-out-expo)] group-hover:scale-x-100 group-data-[lit=true]:scale-x-100`} />
+              </div>
+            ))}
+          </Reveal>
+        </Flow>
       </div>
 
       <div className="shell mt-14 lg:mt-20">

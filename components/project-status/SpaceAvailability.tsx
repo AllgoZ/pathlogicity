@@ -33,9 +33,9 @@ export function SpaceAvailability({ leasing, constra }: { leasing: Leasing; cons
         <div className="col-span-4 sm:col-span-8 lg:col-span-7">
           <p className="t-label text-indigo-700">Space availability</p>
           <h3 id="availability-title" className="t-l mt-4 text-ink">
-            Leased and available space,
+            Leased and Available Space,{" "}
             <br />
-            tracked with <em>Constra</em>
+            Tracked with <em>Constra</em>
           </h3>
         </div>
         <div className="col-span-4 flex flex-col items-start gap-3 sm:col-span-8 lg:col-span-4 lg:col-start-9 lg:items-end">

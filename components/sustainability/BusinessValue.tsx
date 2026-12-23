@@ -41,7 +41,7 @@ export function BusinessValue({ benefits }: { benefits: Benefit[] }) {
           <p className="t-label flex items-center gap-2.5 text-ink">
             <span aria-hidden className="text-indigo-700">•</span> Business value
           </p>
-          <RevealLines id="bv-title" lines={["Infrastructure", "that delivers", "*business value*"]} className="t-xl mt-5 text-ink" />
+          <RevealLines id="bv-title" lines={["Infrastructure", "That Delivers", "*Business Value*"]} className="t-xl mt-5 text-ink" />
         </div>
         <div className="col-span-4 flex items-end sm:col-span-8 lg:col-span-3 lg:col-start-10 lg:justify-end">
           <ArrowLink href="/sustainability#business-value" className="min-h-11 [&_span>span]:bg-orange-300">

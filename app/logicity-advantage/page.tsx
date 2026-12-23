@@ -17,7 +17,7 @@ export default function LogicityAdvantagePage() {
   const links = getNavigation().find((n) => n.href === "/logicity-advantage")?.children;
   return (
     <div data-inner>
-      <PageHero kicker="Logicity Advantage" lines={["One hub.", "*Every route.*"]} intro="The project in numbers, the amenities around it, and the routes into it." links={links} />
+      <PageHero kicker="Logicity Advantage" lines={["One Hub.", "*Every Route.*"]} intro="The project in numbers, the amenities around it, and the routes into it." links={links} />
       <SpecDrawing glance={home.glance} />
       <MasterPlan zones={home.zones} />
       <Amenities items={home.amenities} />

@@ -93,7 +93,7 @@ export function MasterPlan({ zones }: { zones: Zone[] }) {
           className="col-span-4 sm:col-span-8 lg:col-span-7"
           chapter="Explore Path Logicity"
           id="explore-title"
-          lines={["Explore the", "*ecosystem*"]}
+          lines={["Explore the", "*Ecosystem*"]}
           body="Warehousing, rail, dry port, commercial, yards, roads and green infrastructure — one connected plan. Select a zone to explore it."
         />
         <div className="col-span-4 self-end sm:col-span-8 lg:col-span-4 lg:col-start-9">

@@ -111,7 +111,7 @@ export function SiteTourPreview({ data }: { data: Homepage["siteTour"] }) {
               ))}
             </div>
             <div className="mt-8 flex flex-col gap-4 border-t border-ink/15 pt-8 sm:flex-row sm:items-center sm:justify-between">
-              <p className="t-micro text-steel-700">Full-screen interactive 3D model · coming to Logicity360</p>
+              <p className="t-micro text-steel-700">Full-screen interactive 3D model · coming to Logicity 360</p>
               <ButtonLink href="/site-tour">Enter the 3D site tour</ButtonLink>
             </div>
           </div>

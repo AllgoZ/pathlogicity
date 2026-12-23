@@ -14,7 +14,7 @@ export default function SustainabilityPage() {
   const links = getNavigation().find((n) => n.href === "/sustainability")?.children;
   return (
     <div data-inner>
-      <PageHero kicker="Sustainability" lines={["Sustainability", "*& business value*"]} intro="How infrastructure, efficiency and sustainability work together." links={links} />
+      <PageHero kicker="Sustainability" lines={["Sustainability", "*& Business Value*"]} intro="How infrastructure, efficiency and sustainability work together." links={links} />
       <div id="esg">
         <Sustainability data={home.sustainability} />
       </div>

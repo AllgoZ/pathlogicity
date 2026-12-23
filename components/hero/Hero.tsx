@@ -195,7 +195,9 @@ export function Hero({ data }: { data: Homepage["hero"] }) {
               </p>
               <h1 id="hero-title" aria-label={lines.map((l) => l.text).join(" ")} className="hero-title mt-3 text-paper [text-shadow:0_2px_30px_rgb(17_18_51/0.45)] lg:mt-4">
                 {rows.map((row, ri) => (
-                  <HeroRow key={ri} words={row} i={ri} />
+                  <Fragment key={ri}>
+                    <HeroRow words={row} i={ri} />{" "}
+                  </Fragment>
                 ))}
               </h1>
               <p className="hero-glide t-body-l mt-4 max-w-[44ch] text-paper/90 lg:mt-5 [@media(max-width:1023px)_and_(max-height:759px)]:hidden" style={{ animationDelay: `${INTRO + 2 * ROW_STEP}ms` }}>

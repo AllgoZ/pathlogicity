@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import type { NavChild } from "@/lib/content/types";
 import { accent } from "@/lib/accent";
 import { Reveal } from "@/components/ui/Reveal";
@@ -22,9 +22,9 @@ export function PageHero({ kicker, lines, intro, links }: { kicker: string; line
           </p>
           <h1 id="page-title" className="t-xl mt-6 text-ink">
             {lines.map((l) => (
-              <span key={l} className="block">
-                {accent(l)}
-              </span>
+              <Fragment key={l}>
+                <span className="block">{accent(l)}</span>{" "}
+              </Fragment>
             ))}
           </h1>
           <Reveal className="mt-6 max-w-[48ch]">

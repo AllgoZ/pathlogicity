@@ -12,7 +12,7 @@ export default function NewsPage() {
   const home = getHomepage();
   return (
     <div data-inner>
-      <PageHero kicker="News" lines={["News &", "*media*"]} intro="News, media coverage, project updates and events." />
+      <PageHero kicker="News" lines={["News &", "*Media*"]} intro="News, media coverage, project updates and events." />
       <NewsPreview items={home.news} standalone />
     </div>
   );

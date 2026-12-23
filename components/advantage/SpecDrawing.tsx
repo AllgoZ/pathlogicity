@@ -109,9 +109,9 @@ export function SpecDrawing({ glance }: { glance: Homepage["glance"] }) {
             <span aria-hidden className="text-indigo-700">•</span> Project at a glance
           </p>
           <h2 className="t-l mt-5 text-ink">
-            Scale,
+            Scale,{" "}
             <br />
-            <em>specified.</em>
+            <em>Specified.</em>
           </h2>
         </div>
         <p className="t-body-l col-span-4 self-end text-steel-700 sm:col-span-8 lg:col-span-4 lg:col-start-9">

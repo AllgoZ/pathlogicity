@@ -5,7 +5,7 @@ Guidance for Claude Code in this repo. Read [`AGENTS.md`](./AGENTS.md) first: **
 Deeper docs (keep them current when work lands):
 - [`architecture files/ARCHITECTURE.md`](./architecture%20files/ARCHITECTURE.md): how the system works (stack, directories, tokens, motion catalogue M1–M36, section order).
 - [`architecture files/HANDOVER.md`](./architecture%20files/HANDOVER.md): status, where to change things, items waiting on the client, change log (newest first).
-- `docs/PLAN-CLIENT-ROUND-N.md`: the latest feedback and what changed (round 13 is the newest: `PLAN-CLIENT-ROUND-13.md`, with the follow-ups after it in its §5). `prompts/clientv*.md` hold the raw client feedback.
+- `docs/PLAN-CLIENT-ROUND-N.md`: the latest feedback and what changed (round 14 is the newest: `PLAN-CLIENT-ROUND-14.md`; round 13 and its follow-ups are in `PLAN-CLIENT-ROUND-13.md`). `prompts/clientv*.md` hold the raw client feedback.
 
 ## What this is
 

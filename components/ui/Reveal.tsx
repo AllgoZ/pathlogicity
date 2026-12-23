@@ -1,6 +1,6 @@
 "use client";
 
-import { createElement, useRef, type ElementType, type ReactNode } from "react";
+import { createElement, Fragment, useRef, type ElementType, type ReactNode } from "react";
 import { accent } from "@/lib/accent";
 import { gsap, MQ } from "@/lib/motion/gsap";
 import { useMotion } from "@/lib/motion/hooks";
@@ -37,12 +37,15 @@ export function RevealLines({
   return createElement(
     as,
     { ref, className, id },
+    // the space keeps the words apart where the text is read or copied ("Road. Rail. Air."); it takes no room between blocks
     lines.map((line, i) => (
-      <span key={i} className="block overflow-hidden pb-[0.14em] -mb-[0.14em]">
-        <span data-line className={`block ${lineClassNames[i] ?? ""}`}>
-          {accent(line)}
-        </span>
-      </span>
+      <Fragment key={i}>
+        <span className="block overflow-hidden pb-[0.14em] -mb-[0.14em]">
+          <span data-line className={`block ${lineClassNames[i] ?? ""}`}>
+            {accent(line)}
+          </span>
+        </span>{" "}
+      </Fragment>
     )),
   );
 }

@@ -78,7 +78,7 @@ export function ProjectStatus({
           className="col-span-4 sm:col-span-8 lg:col-span-8"
           chapter="Project Status · Site progress"
           id="status-title"
-          lines={["Watch the project", "*take shape*"]}
+          lines={["Watch the Project", "*Take Shape*"]}
           body="Milestones from approval to operations, with on-site progress captured through Constra construction monitoring."
         />
         <div className="col-span-4 flex flex-col justify-end gap-6 sm:col-span-8 lg:col-span-4">

@@ -17,7 +17,7 @@ export function BlogsIndex({ posts }: { posts: BlogPost[] }) {
         <div className="shell grid-12 items-center gap-y-10">
           <div className="col-span-4 sm:col-span-8 lg:col-span-7">
             <h2 id="blogs-title" className="t-l text-ink">
-              Our first stories are on their way.
+              Our First Stories Are on Their Way.
             </h2>
             <p className="t-body-l mt-5 max-w-[46ch] text-steel-700">Articles, insights and updates will be published here. In the meantime, follow the project as it takes shape.</p>
             <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:gap-8">

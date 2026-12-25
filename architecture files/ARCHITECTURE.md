@@ -53,7 +53,7 @@ placeholder or a designed empty state. Placeholders are hidden from visitors and
 
 | Layer | Choice | Notes |
 |---|---|---|
-| Framework | **Next.js 16.4** (App Router, Turbopack) | ⚠️ Breaking changes vs. older Next. Read `node_modules/next/dist/docs/` before coding (see [`AGENTS.md`](../AGENTS.md)) |
+| Framework | **Next.js 16.5** (App Router, Turbopack) | ⚠️ Breaking changes vs. older Next. Read `node_modules/next/dist/docs/` before coding (see [`AGENTS.md`](../AGENTS.md)) |
 | UI runtime | **React 19.3** | Server Components by default, with islands marked `"use client"`. Uses React's native `<ViewTransition>` for route changes |
 | Language | **TypeScript 5.9** | `strict`; the `@/*` alias maps to the project root |
 | Styling | **Tailwind CSS v4** | CSS-first `@theme` tokens in [`app/globals.css`](../app/globals.css); there is no `tailwind.config` |
@@ -410,6 +410,6 @@ npx lighthouse http://localhost:3100/ --preset=desktop     # with the prod serve
 
 Environment: `ENQUIRY_WEBHOOK_URL` (see [`.env.example`](../.env.example)) — required in production.
 
-> ⚠️ Per [`AGENTS.md`](../AGENTS.md), this is Next.js 16.4 with breaking changes vs. older versions. Read
+> ⚠️ Per [`AGENTS.md`](../AGENTS.md), this is Next.js 16.5 with breaking changes vs. older versions. Read
 > the relevant guide in `node_modules/next/dist/docs/` before writing code that touches Next APIs (routing,
 > `next/image` — e.g. `priority` is now `preload` — fonts, metadata, view transitions).

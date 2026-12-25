@@ -1,8 +1,9 @@
 # CLAUDE.md
 
-Guidance for Claude Code in this repo. Read [`AGENTS.md`](./AGENTS.md) first: **this is Next.js 16.4 with breaking changes**. Check `node_modules/next/dist/docs/` before touching any Next API (routing, `next/image` where `priority` is now `preload`, fonts, metadata, `<ViewTransition>`).
+Guidance for Claude Code in this repo. Read [`AGENTS.md`](./AGENTS.md) first: **this is Next.js 16.5 with breaking changes**. Check `node_modules/next/dist/docs/` before touching any Next API (routing, `next/image` where `priority` is now `preload`, fonts, metadata, `<ViewTransition>`).
 
 Deeper docs (keep them current when work lands):
+- [`HANDOVER.md`](./HANDOVER.md): **start here in a new chat**: where the work stopped and what is waiting.
 - [`architecture files/ARCHITECTURE.md`](./architecture%20files/ARCHITECTURE.md): how the system works (stack, directories, tokens, motion catalogue M1–M36, section order).
 - [`architecture files/HANDOVER.md`](./architecture%20files/HANDOVER.md): status, where to change things, items waiting on the client, change log (newest first).
 - `docs/PLAN-CLIENT-ROUND-N.md`: the latest feedback and what changed (round 15 is the newest: `PLAN-CLIENT-ROUND-15.md`, open items in `NEEDS-INPUT-ROUND-15.md`; round 14 is in `PLAN-CLIENT-ROUND-14.md`; round 13 and its follow-ups are in `PLAN-CLIENT-ROUND-13.md`). `prompts/clientv*.md` hold the raw client feedback.
@@ -26,7 +27,7 @@ npm run typecheck    # tsc --noEmit  (no test runner, no linter)
 
 ## Stack
 
-Next.js 16.4 (App Router) · React 19.3 (Server Components by default, `"use client"` islands) · TypeScript strict (`@/*` maps to the repo root) · Tailwind v4 (CSS-first `@theme` tokens in `app/globals.css`, no `tailwind.config`) · GSAP + ScrollTrigger · Lenis (mouse and trackpad only) · Manrope (headlines) + Inter (body) via `next/font/google`. Runtime deps are only `gsap`, `lenis`, `next`, `react`, `react-dom`. Do not add an animation library.
+Next.js 16.5 (App Router) · React 19.3 (Server Components by default, `"use client"` islands) · TypeScript strict (`@/*` maps to the repo root) · Tailwind v4 (CSS-first `@theme` tokens in `app/globals.css`, no `tailwind.config`) · GSAP + ScrollTrigger · Lenis (mouse and trackpad only) · Manrope (headlines) + Inter (body) via `next/font/google`. Runtime deps are only `gsap`, `lenis`, `next`, `react`, `react-dom`. Do not add an animation library.
 
 ## Layout (essentials)
 

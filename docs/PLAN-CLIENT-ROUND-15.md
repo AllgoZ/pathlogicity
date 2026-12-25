@@ -46,6 +46,15 @@ overflow) and screenshots at 1440 and 390 with reduced motion. Lighthouse (deskt
 100 on `/`, `/path-group`, `/logicity-advantage` and `/sustainability`. **Not checked:** performance, Firefox, Safari, a
 physical phone.
 
+## Follow-up (2026-12-25): the map's line tracking
+
+Feedback: "right now that lines tracking is not working" (PM Gati Shakti map). Adding the 35 locations had removed the
+lines from Dobbaspet that lit one at a time. Restored, now pointing at the real locations: a line draws from the hub to
+the named location and a dot travels along it (by itself, on hover or focus, and on a pick). Seven far locations keep a
+dotted line. The caption says the yellow lines illustrate reach and are not planned routes. Each location is held 2.2 s
+(was 1.6 s). Reduced motion: a still line for a picked location only. Checked in Chromium at 1900, 390 and 1440 (reduced
+motion), with a type check; no new production build or Lighthouse run.
+
 ## 4. Also changed while doing it
 
 - The METRANS photograph (`rail-yard.webp`, unknown rights) and its drawing are removed: nothing uses them now.

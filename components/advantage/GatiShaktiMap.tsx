@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Destination } from "@/lib/content/types";
 import { gsap, MQ } from "@/lib/motion/gsap";
 import { useMotion } from "@/lib/motion/hooks";
@@ -17,16 +17,25 @@ const HUB: [number, number] = [77.24, 13.23]; // Dobbaspet
 
 const { width: W, height: H } = INDIA;
 const [HX, HY] = project(...HUB);
+/** A bowed line from the hub to a point on the drawing. */
+const curve = (x: number, y: number, bend: number) => {
+  const mx = (HX + x) / 2 + (y - HY) * bend;
+  const my = (HY + y) / 2 - (x - HX) * bend;
+  return `M ${HX} ${HY} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${x} ${y}`;
+};
 const LINKS = PORTS.map((p) => {
   const [x, y] = project(...p.at);
-  const mx = (HX + x) / 2 + (y - HY) * p.bend;
-  const my = (HY + y) / 2 - (x - HX) * p.bend;
-  return { ...p, x, y, d: `M ${HX} ${HY} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${x} ${y}` };
+  return { ...p, x, y, d: curve(x, y, p.bend) };
 });
+/** Far locations that keep a dotted line, so the reach reads before anything is lit. An illustration, not planned routes. */
+const REACH_LINES = ["Delhi-NCR", "Kolkata", "Guwahati", "Nagpur", "Hyderabad", "Mumbai", "Rajkot"];
+/** Lines bow away from the middle of the country; Chennai follows its port link. */
+const bendFor = (name: string, x: number) => (name === "Chennai" ? 0.3 : x < HX - 10 ? -0.16 : 0.14);
 
 const PORT = "#7ee2a4";
-/** ms each location stays named before the next one */
-const DWELL = 1600;
+const REACH = "var(--color-yellow-400)";
+/** ms each location stays lit before the next one */
+const DWELL = 2200;
 const SIDE_CLASS = {
   // on a narrow map there is no room west of the coast, so that name sits under its dot
   left: "-translate-x-[calc(100%+12px)] -translate-y-1/2 text-right @max-[32rem]:-translate-x-1/2 @max-[32rem]:translate-y-2.5 @max-[32rem]:text-center",
@@ -34,10 +43,21 @@ const SIDE_CLASS = {
 } as const;
 const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(2)}%`;
 
+/** A parcel travelling the lit line. It is started on mount so that each new line begins at the hub. */
+function Parcel({ d }: { d: string }) {
+  const motion = useRef<SVGAnimateMotionElement>(null);
+  useEffect(() => motion.current?.beginElement(), []);
+  return (
+    <circle r="11" fill="white" stroke={REACH} strokeWidth="6">
+      <animateMotion ref={motion} begin="indefinite" dur="1.6s" repeatCount="indefinite" path={d} />
+    </circle>
+  );
+}
+
 /**
  * §07.1 — PM Gati Shakti on a map of India. Client round 15: all 35 Multimodal Logistics Park locations, with this park as
- * the hub and its two port links. One location is named at a time until the visitor chooses one; the list under the map is
- * the keyboard and screen-reader control.
+ * the hub and its two port links. One location at a time is named, with a line drawn to it from the hub and a parcel on its
+ * way, until the visitor chooses one; the list under the map is the keyboard and screen-reader control.
  */
 export function GatiShaktiMap({ destinations, mmlps }: { destinations: Destination[]; mmlps: [name: string, lon: number, lat: number][] }) {
   const root = useRef<HTMLElement>(null);
@@ -51,6 +71,8 @@ export function GatiShaktiMap({ destinations, mmlps }: { destinations: Destinati
   const [chosen, setChosen] = useState<string | null>(null);
   const active = hover ?? (auto.auto ? (parks[auto.index]?.name ?? null) : chosen);
   const lit = parks.find((p) => p.name === active);
+  const litPath = lit ? curve(lit.x, lit.y, bendFor(lit.name, lit.x)) : null;
+  const reach = parks.filter((p) => REACH_LINES.includes(p.name)).map((p) => ({ id: p.name, d: curve(p.x, p.y, bendFor(p.name, p.x)) }));
   const km = (id: string) => destinations.find((d) => d.id === id)?.distanceKm ?? null;
   const choose = (name: string) => {
     setChosen(name);
@@ -83,7 +105,7 @@ export function GatiShaktiMap({ destinations, mmlps }: { destinations: Destinati
                 <stop offset="0.55" stopColor="#25318f" />
                 <stop offset="1" stopColor="#0f5d78" />
               </linearGradient>
-              {LINKS.map((l) => (
+              {[...reach, ...LINKS].map((l) => (
                 <mask key={l.id} id={`gs-${l.id}`} maskUnits="userSpaceOnUse" x="0" y="0" width={W} height={H}>
                   <path data-gmask d={l.d} pathLength={1} strokeDasharray="1 1" fill="none" stroke="white" strokeWidth="24" strokeLinecap="round" />
                 </mask>
@@ -92,11 +114,25 @@ export function GatiShaktiMap({ destinations, mmlps }: { destinations: Destinati
 
             <path data-gland d={INDIA.d} fill="url(#gs-land)" stroke="#1b1d63" strokeWidth="1.5" strokeLinejoin="round" />
 
+            {reach.map((l) => (
+              <g key={l.id} mask={`url(#gs-${l.id})`} className="transition-opacity duration-500" opacity={litPath ? 0.35 : 0.7}>
+                <path d={l.d} fill="none" stroke={REACH} strokeWidth="4" strokeLinecap="round" strokeDasharray="2 13" />
+              </g>
+            ))}
+
             {LINKS.map((l) => (
               <g key={l.id} mask={`url(#gs-${l.id})`}>
                 <path d={l.d} fill="none" stroke={PORT} strokeWidth="5" strokeLinecap="round" />
               </g>
             ))}
+
+            {/* the line to the named location draws out from the hub, then a parcel runs along it */}
+            {lit && litPath ? (
+              <g key={lit.name} className="pointer-events-none">
+                <path d={litPath} pathLength={1} strokeDasharray="1 1" fill="none" stroke={REACH} strokeWidth="7" strokeLinecap="round" className="[animation:draw_600ms_ease-out_both]" />
+                {auto.reduced ? null : <Parcel d={litPath} />}
+              </g>
+            ) : null}
 
             {parks.map((p) => (
               <circle
@@ -148,7 +184,7 @@ export function GatiShaktiMap({ destinations, mmlps }: { destinations: Destinati
         <div className="flex items-start justify-between gap-4">
           <p className="text-[0.8125rem] leading-snug text-steel-700">
             <span className="block font-semibold">{mmlps.length} Multimodal Logistics Park locations</span>
-            Bengaluru is Path Logicity. Positions are approximate and by city or region.
+            Bengaluru is Path Logicity. Positions are approximate and by city or region. The yellow lines illustrate national reach; they are not planned routes.
           </p>
           <AutoplayToggle stopped={auto.stopped} onToggle={auto.toggle} label="the map's locations" className="bg-paper" />
         </div>

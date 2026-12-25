@@ -113,10 +113,9 @@ export interface Zone {
   id: string;
   index: string;
   name: string;
+  /** the drawer's sub-line and description (client round 15) */
   short: string;
-  facts: string[];
-  /** Copy still to be supplied by the client */
-  pending?: string;
+  text: string;
   media: MediaAsset;
 }
 
@@ -124,8 +123,8 @@ export type MilestoneStatus = "completed" | "in-progress" | "upcoming";
 export interface Milestone {
   id: string;
   status: MilestoneStatus;
-  phase: string | null;
   title: string | null;
+  text: string | null;
   date: string | null;
   media: MediaAsset;
 }
@@ -177,8 +176,9 @@ export interface SiteSettings {
   brochureUrl: string | null;
   /** Only rendered when verified — never fabricated */
   coordinates: { lat: number; lng: number } | null;
-  /** Registered office lines, as published by the client */
-  address: string[] | null;
+  /** Registered head office and project site, as given by the client */
+  headOffice: string[] | null;
+  siteAddress: string[] | null;
   socials: { label: string; icon: IconName; href: string | null }[];
 }
 
@@ -210,6 +210,8 @@ export interface Amenity {
   id: string;
   icon: IconName;
   title: string;
+  /** the card's headline, above the description */
+  headline: string;
   text: string;
   image: MediaAsset | null;
 }
@@ -239,6 +241,8 @@ export interface SpaceUnit {
  * Constra feed is connected); the UI then shows a designed enquiry fallback instead of numbers.
  */
 export interface Leasing {
+  /** the leasing models offered, by name */
+  models: string[];
   totalSqFt: number | null;
   leasedSqFt: number | null;
   availableSqFt: number | null;

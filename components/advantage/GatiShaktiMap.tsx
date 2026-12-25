@@ -8,26 +8,16 @@ import { progressStyle, useAutoplay } from "@/lib/motion/useAutoplay";
 import { AutoplayToggle } from "@/components/ui/AutoplayToggle";
 import { INDIA, project } from "./indiaOutline";
 
-/**
- * Where the map draws a line to. `port` links are the client's (their distances come from the content). The cities are only
- * an illustration of national reach: they are not planned routes, and no other logistics park is marked.
- */
-const PLACES: { id: string; name: string; at: [number, number]; side: "left" | "right" | "above" | "below"; port?: boolean; bend: number }[] = [
-  { id: "chennai", name: "Chennai Port", at: [80.29, 13.09], side: "right", port: true, bend: 0.3 },
-  { id: "hyderabad", name: "Hyderabad", at: [78.49, 17.39], side: "right", bend: 0.14 },
-  { id: "kolkata", name: "Kolkata", at: [88.36, 22.57], side: "right", bend: 0.2 },
-  { id: "guwahati", name: "Guwahati", at: [91.74, 26.14], side: "above", bend: 0.24 },
-  { id: "nagpur", name: "Nagpur", at: [79.09, 21.15], side: "right", bend: 0.14 },
-  { id: "delhi", name: "Delhi NCR", at: [77.21, 28.61], side: "right", bend: 0.1 },
-  { id: "ahmedabad", name: "Ahmedabad", at: [72.57, 23.02], side: "above", bend: -0.16 },
-  { id: "mumbai", name: "Mumbai", at: [72.88, 19.08], side: "left", bend: -0.2 },
-  { id: "mangalore", name: "Mangalore Port", at: [74.82, 12.92], side: "left", port: true, bend: -0.3 },
+/** The two port links are the client's facts (their distances come from the content). */
+const PORTS: { id: string; name: string; at: [number, number]; side: "left" | "right"; bend: number }[] = [
+  { id: "chennai", name: "Chennai Port", at: [80.29, 13.09], side: "right", bend: 0.3 },
+  { id: "mangalore", name: "Mangalore Port", at: [74.82, 12.92], side: "left", bend: -0.3 },
 ];
 const HUB: [number, number] = [77.24, 13.23]; // Dobbaspet
 
 const { width: W, height: H } = INDIA;
 const [HX, HY] = project(...HUB);
-const LINKS = PLACES.map((p) => {
+const LINKS = PORTS.map((p) => {
   const [x, y] = project(...p.at);
   const mx = (HX + x) / 2 + (y - HY) * p.bend;
   const my = (HY + y) / 2 - (x - HX) * p.bend;
@@ -35,30 +25,37 @@ const LINKS = PLACES.map((p) => {
 });
 
 const PORT = "#7ee2a4";
-const REACH = "var(--color-yellow-400)";
-/** ms each link stays lit before the next one */
-const DWELL = 2200;
-const PLACE_CLASS = {
-  // on a narrow map there is no room west of the coast, so those names sit under their dots
+/** ms each location stays named before the next one */
+const DWELL = 1600;
+const SIDE_CLASS = {
+  // on a narrow map there is no room west of the coast, so that name sits under its dot
   left: "-translate-x-[calc(100%+12px)] -translate-y-1/2 text-right @max-[32rem]:-translate-x-1/2 @max-[32rem]:translate-y-2.5 @max-[32rem]:text-center",
   right: "translate-x-3 -translate-y-1/2 text-left",
-  above: "-translate-x-1/2 -translate-y-[calc(100%+10px)] text-center",
-  below: "-translate-x-1/2 translate-y-2.5 text-center",
 } as const;
 const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(2)}%`;
 
 /**
- * §07.1 — PM Gati Shakti on a map of India (client feedback v5: the vision of connected logistics parks across the country,
- * in place of the Bangalore map that §07 already shows). Lines draw out from Dobbaspet on first view, then light one at a
- * time until the visitor chooses one.
+ * §07.1 — PM Gati Shakti on a map of India. Client round 15: all 35 Multimodal Logistics Park locations, with this park as
+ * the hub and its two port links. One location is named at a time until the visitor chooses one; the list under the map is
+ * the keyboard and screen-reader control.
  */
-export function GatiShaktiMap({ destinations }: { destinations: Destination[] }) {
+export function GatiShaktiMap({ destinations, mmlps }: { destinations: Destination[]; mmlps: [name: string, lon: number, lat: number][] }) {
   const root = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
-  const auto = useAutoplay(stage, LINKS.length);
+  const parks = mmlps.filter(([name]) => name !== "Bengaluru").map(([name, lon, lat]) => {
+    const [x, y] = project(lon, lat);
+    return { name, x, y };
+  });
+  const auto = useAutoplay(stage, parks.length);
   const [hover, setHover] = useState<string | null>(null);
-  const active = hover ?? (auto.reduced ? null : LINKS[auto.index]?.id ?? null);
+  const [chosen, setChosen] = useState<string | null>(null);
+  const active = hover ?? (auto.auto ? (parks[auto.index]?.name ?? null) : chosen);
+  const lit = parks.find((p) => p.name === active);
   const km = (id: string) => destinations.find((d) => d.id === id)?.distanceKm ?? null;
+  const choose = (name: string) => {
+    setChosen(name);
+    auto.take(parks.findIndex((p) => p.name === name));
+  };
 
   useMotion(root, (mm) => {
     mm.add(MQ.motion, () => {
@@ -66,7 +63,7 @@ export function GatiShaktiMap({ destinations }: { destinations: Destination[] })
       const tl = gsap.timeline({ scrollTrigger: { trigger: root.current, start: "top 72%", once: true } });
       tl.from(q("[data-gland]"), { opacity: 0, scale: 0.94, transformOrigin: "50% 50%", duration: 0.9, ease: "power3.out" })
         .from(q("[data-gmask]"), { strokeDashoffset: 1, duration: 1.1, ease: "power2.inOut", stagger: 0.14 }, 0.4)
-        .from(q("[data-gpin]"), { scale: 0, opacity: 0, transformOrigin: "50% 50%", duration: 0.4, ease: "back.out(2.4)", stagger: 0.14 }, 1.1);
+        .from(q("[data-gpin]"), { scale: 0, opacity: 0, transformOrigin: "50% 50%", duration: 0.4, ease: "back.out(2.4)", stagger: 0.03 }, 0.8);
     });
   });
 
@@ -77,7 +74,7 @@ export function GatiShaktiMap({ destinations }: { destinations: Destination[] })
           <svg
             viewBox={`0 0 ${W} ${H}`}
             role="img"
-            aria-label="Map of India showing Path Logicity at Dobbaspet, its links to the ports of Mangalore and Chennai, and illustrative lines to major cities"
+            aria-label={`Map of India with the ${mmlps.length} Multimodal Logistics Park locations, Path Logicity at Dobbaspet and its links to the ports of Mangalore and Chennai`}
             className="absolute inset-0 h-full w-full overflow-visible"
           >
             <defs>
@@ -95,27 +92,27 @@ export function GatiShaktiMap({ destinations }: { destinations: Destination[] })
 
             <path data-gland d={INDIA.d} fill="url(#gs-land)" stroke="#1b1d63" strokeWidth="1.5" strokeLinejoin="round" />
 
-            {LINKS.map((l) => {
-              const on = active === l.id;
-              const tone = l.port ? PORT : REACH;
-              return (
-                <g key={l.id} mask={`url(#gs-${l.id})`} className="transition-opacity duration-500" opacity={active && !on ? 0.4 : 1}>
-                  <path d={l.d} fill="none" stroke={tone} strokeWidth={on ? 8 : 4} strokeLinecap="round" strokeDasharray={l.port ? undefined : "2 13"} />
-                </g>
-              );
-            })}
-
-            {/* a parcel on its way down the lit line */}
-            {active && !auto.reduced
-              ? LINKS.filter((l) => l.id === active).map((l) => (
-                  <circle key={l.id} r="11" fill="white" stroke={l.port ? PORT : REACH} strokeWidth="6">
-                    <animateMotion dur="1.6s" repeatCount="indefinite" path={l.d} />
-                  </circle>
-                ))
-              : null}
-
             {LINKS.map((l) => (
-              <circle key={l.id} data-gpin cx={l.x} cy={l.y} r={active === l.id ? 13 : 9} fill="white" stroke={l.port ? "#1f8a4c" : "#2b2a9c"} strokeWidth="5" />
+              <g key={l.id} mask={`url(#gs-${l.id})`}>
+                <path d={l.d} fill="none" stroke={PORT} strokeWidth="5" strokeLinecap="round" />
+              </g>
+            ))}
+
+            {parks.map((p) => (
+              <circle
+                key={p.name}
+                data-gpin
+                cx={p.x}
+                cy={p.y}
+                r={active === p.name ? 15 : 8.5}
+                fill={active === p.name ? "var(--color-yellow-400)" : "white"}
+                stroke={active === p.name ? "white" : "#1b1d63"}
+                strokeWidth="3"
+                className="cursor-pointer"
+                onPointerEnter={(e) => e.pointerType === "mouse" && setHover(p.name)}
+                onPointerLeave={() => setHover(null)}
+                onClick={() => choose(p.name)}
+              />
             ))}
 
             {/* the hub */}
@@ -130,55 +127,57 @@ export function GatiShaktiMap({ destinations }: { destinations: Destination[] })
             Path Logicity · Dobbaspet
           </p>
 
-          <ul aria-label="Places on the map">
-            {LINKS.map((l) => {
-              const on = active === l.id;
-              const d = l.port ? km(l.id) : null;
-              return (
-                <li key={l.id} className={`absolute z-10 ${on ? "z-30" : ""}`} style={{ left: pct(l.x, W), top: pct(l.y, H) }}>
-                  {/* the hit area sits on the dot; the name sits beside it */}
-                  <button
-                    type="button"
-                    aria-label={`${l.name}${d ? `, ${d} km` : ""}: show the line`}
-                    aria-pressed={on}
-                    onPointerEnter={(e) => e.pointerType === "mouse" && setHover(l.id)}
-                    onPointerLeave={() => setHover(null)}
-                    onFocus={() => setHover(l.id)}
-                    onBlur={() => setHover(null)}
-                    onClick={() => auto.take(LINKS.indexOf(l))}
-                    className="absolute h-8 w-8 -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-full"
-                  />
-                  <span
-                    aria-hidden
-                    className={`pointer-events-none absolute block w-max rounded-[3px] px-2 py-1 text-[0.625rem] font-bold leading-tight shadow-sm transition-colors duration-300 sm:text-[0.75rem] ${PLACE_CLASS[l.side]} ${
-                      on ? "bg-yellow-400 text-ink" : `bg-paper/95 text-ink ${l.port ? "" : "max-sm:hidden"}`
-                    }`}
-                  >
-                    {l.name}
-                    {d ? <span className={`tnum block ${on ? "text-ink" : "text-indigo-700"}`}>{d} km</span> : null}
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
+          {LINKS.map((l) => (
+            <span key={l.id} aria-hidden className={`pointer-events-none absolute z-10 block w-max rounded-[3px] bg-paper/95 px-2 py-1 text-[0.625rem] font-bold leading-tight text-ink shadow-sm sm:text-[0.75rem] ${SIDE_CLASS[l.side]}`} style={{ left: pct(l.x, W), top: pct(l.y, H) }}>
+              {l.name}
+              {km(l.id) ? <span className="tnum block text-indigo-700">{km(l.id)} km</span> : null}
+            </span>
+          ))}
+
+          {lit ? (
+            <span aria-hidden className="pointer-events-none absolute z-30 block w-max -translate-x-1/2 -translate-y-[calc(100%+12px)] rounded-[3px] bg-ink px-2.5 py-1 text-[0.6875rem] font-bold text-paper shadow-lg sm:text-[0.8125rem]" style={{ left: pct(lit.x, W), top: pct(lit.y, H) }}>
+              {lit.name}
+            </span>
+          ) : null}
         </div>
-        {/* the beat between lines (no timers: see useAutoplay) */}
+        {/* the beat between names (no timers: see useAutoplay) */}
         {auto.auto ? <span key={auto.index} aria-hidden onAnimationEnd={auto.next} style={progressStyle("fill-x", DWELL, auto.playing)} className="absolute bottom-0 left-0 h-[3px] w-full origin-left bg-yellow-400" /> : null}
       </div>
 
-      <figcaption className="mx-auto mt-4 flex max-w-[40rem] items-start justify-between gap-4">
-        <div className="text-[0.8125rem] leading-snug text-steel-700">
-          <ul className="flex flex-wrap gap-x-5 gap-y-1 font-semibold">
-            <li className="flex items-center gap-2">
-              <span aria-hidden className="h-1.5 w-6 rounded-full" style={{ background: "#1f8a4c" }} /> Port links
-            </li>
-            <li className="flex items-center gap-2">
-              <span aria-hidden className="w-6 border-t-[3px] border-dotted border-indigo-700" /> National reach
-            </li>
-          </ul>
-          <p className="mt-1.5">An illustration of the vision. The dotted lines are not planned routes or sites.</p>
+      <figcaption className="mx-auto mt-4 max-w-[40rem]">
+        <div className="flex items-start justify-between gap-4">
+          <p className="text-[0.8125rem] leading-snug text-steel-700">
+            <span className="block font-semibold">{mmlps.length} Multimodal Logistics Park locations</span>
+            Bengaluru is Path Logicity. Positions are approximate and by city or region.
+          </p>
+          <AutoplayToggle stopped={auto.stopped} onToggle={auto.toggle} label="the map's locations" className="bg-paper" />
         </div>
-        <AutoplayToggle stopped={auto.stopped} onToggle={auto.toggle} label="the map's lines" className="bg-paper" />
+        <ul aria-label="Logistics park locations" className="mt-3 flex flex-wrap gap-1.5">
+          {mmlps.map(([name]) => {
+            const hub = name === "Bengaluru";
+            const on = active === name;
+            return (
+              <li key={name}>
+                {hub ? (
+                  <span className="flex min-h-7 items-center rounded-full bg-yellow-400 px-2.5 text-[0.75rem] font-extrabold text-ink">{name}</span>
+                ) : (
+                  <button
+                    type="button"
+                    aria-pressed={auto.stopped && chosen === name}
+                    onPointerEnter={(e) => e.pointerType === "mouse" && setHover(name)}
+                    onPointerLeave={() => setHover(null)}
+                    onFocus={() => setHover(name)}
+                    onBlur={() => setHover(null)}
+                    onClick={() => choose(name)}
+                    className={`min-h-7 cursor-pointer rounded-full border px-2.5 text-[0.75rem] font-semibold transition-colors ${on ? "border-indigo-700 bg-indigo-700 text-paper" : "border-ink/15 bg-paper text-ink hover:border-indigo-700"}`}
+                  >
+                    {name}
+                  </button>
+                )}
+              </li>
+            );
+          })}
+        </ul>
       </figcaption>
     </figure>
   );

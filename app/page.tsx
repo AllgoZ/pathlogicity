@@ -29,8 +29,8 @@ export default function HomePage() {
       <ScaleIndex data={home.scale} />
       <SpecDrawing glance={home.glance} />
       <MasterPlan zones={home.zones} />
-      <ProjectStatus milestones={home.milestones} lastUpdated={home.statusLastUpdated} leasing={home.leasing} constra={home.constra} />
       <Sustainability data={home.sustainability} />
+      <ProjectStatus milestones={home.milestones} lastUpdated={home.statusLastUpdated} leasing={home.leasing} constra={home.constra} />
       <RendersGallery items={home.renders} />
       <PathLegacy items={home.pathGroup.verticals} />
       <HubOpener destinations={home.destinations} />

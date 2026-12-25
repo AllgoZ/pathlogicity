@@ -29,7 +29,7 @@ export function SpaceAvailability({ leasing, constra }: { leasing: Leasing; cons
 
   return (
     <div id="availability" aria-labelledby="availability-title" className="shell mt-24 lg:mt-32">
-      <div className="grid-12 items-end gap-y-6 border-t border-ink/15 pt-12">
+      <div className="grid-12 items-end gap-y-6">
         <div className="col-span-4 sm:col-span-8 lg:col-span-7">
           <p className="t-label text-indigo-700">Space availability</p>
           <h3 id="availability-title" className="t-l mt-4 text-ink">
@@ -106,9 +106,9 @@ export function SpaceAvailability({ leasing, constra }: { leasing: Leasing; cons
         <Reveal className="mt-10 lg:mt-12">
           <div className="grid-12 items-center gap-y-6 border-l-[3px] border-yellow-400 bg-paper p-6 shadow-[var(--shadow-card)] lg:p-9">
             <div className="col-span-4 sm:col-span-8 lg:col-span-8">
-              <p className="t-m text-ink">Current leased and available space is shared on request.</p>
+              <p className="t-m text-ink">Real-time leased and available inventory across Built-to-Suit (BTS), Multi-User, and Customs-Bonded zones.</p>
               <p className="mt-3 max-w-[56ch] text-[1rem] leading-relaxed text-steel-700">
-                Tell us the size and timing you are planning for and the leasing team will share what is available at Path Logicity.
+                Share your space requirement and timeline—our leasing desk will send a tailored availability map and layout proposal.
               </p>
               <p className="mt-3">
                 <ContentSlot>Leased / available / total sq. ft. and the unit list, from Constra</ContentSlot>
@@ -120,6 +120,16 @@ export function SpaceAvailability({ leasing, constra }: { leasing: Leasing; cons
           </div>
         </Reveal>
       )}
+
+      {/* client round 15: the three leasing models */}
+      <ul aria-label="Leasing models" className="mt-4 grid gap-4 sm:grid-cols-3">
+        {leasing.models.map((m) => (
+          <li key={m} className="flex items-center gap-4 border-t-[3px] border-indigo-700 bg-paper p-5 shadow-[var(--shadow-card)]">
+            <Icon name="warehouse" size={24} className="shrink-0 text-indigo-700" />
+            <span className="t-s text-ink">{m}</span>
+          </li>
+        ))}
+      </ul>
 
       {links.length ? (
         <Flow step={1300}>

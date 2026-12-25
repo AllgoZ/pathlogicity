@@ -1,4 +1,5 @@
 import type { Homepage } from "@/lib/content";
+import Image from "next/image";
 import { AssetSlot } from "@/components/ui/AssetSlot";
 import { ArrowLink } from "@/components/ui/Button";
 import { Flow } from "@/components/ui/Flow";
@@ -13,9 +14,7 @@ export function PathGroup({ data, standalone = false, legacy = true }: { data: H
   return (
     <section id="path-group" data-stage="believe" aria-labelledby="pg-title" className="relative bg-stone section-pad">
       <div className="shell">
-        <p className="t-label flex items-center gap-3 text-ink">
-          PATH Group
-        </p>
+        <Image src={data.logo.src} alt={data.logo.alt} width={data.logo.width} height={data.logo.height} sizes="(min-width: 640px) 440px, 90vw" className="h-auto w-full max-w-[440px]" />
         <h2 id="pg-title" className="mt-5">
           <RevealLines as="span" lines={[data.headline.from]} className="t-l block font-normal text-steel-500 [&_[data-line]]:font-normal" />
           <RevealLines as="span" lines={data.headline.to} className="t-xl mt-1 block text-ink" />
@@ -25,7 +24,8 @@ export function PathGroup({ data, standalone = false, legacy = true }: { data: H
       {/* Infrastructure photography with the group's numbers on a glass strip */}
       <div id="highlight" className="shell mt-12 lg:mt-16">
         <div className="relative overflow-hidden rounded-[2px] shadow-[var(--shadow-card)]">
-          <AssetSlot slot={data.photo.slot} spec={data.photo.spec} ratio="21/9" id="05" variant={3} className="min-h-[260px] w-full lg:min-h-[500px]" label={data.photo.alt} src={data.photo.src} focus="center" sizes="(min-width: 1600px) 1600px, 100vw" />
+          <AssetSlot slot={data.photo.slot} spec={data.photo.spec} ratio="21/9" id="05" variant={3} className="min-h-[260px] w-full lg:min-h-[500px]" label={data.photo.alt} src={data.photo.src} focus="center 68%" sizes="(min-width: 1600px) 1600px, 100vw" />
+          {data.photo.credit ? <p className="t-micro absolute right-3 top-3 z-10 bg-midnight/70 px-2.5 py-1 text-paper backdrop-blur-md">{data.photo.credit}</p> : null}
           <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-2/3 bg-gradient-to-t from-ink/55 via-ink/10 to-transparent lg:block" />
           <Reveal
             className="grid grid-cols-2 bg-paper text-ink lg:absolute lg:inset-x-6 lg:bottom-6 lg:grid-cols-4 lg:rounded-[2px] lg:bg-paper/92 lg:shadow-[var(--shadow-card)] lg:backdrop-blur-xl"

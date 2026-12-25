@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Homepage } from "@/lib/content";
 import type { Destination, Partner } from "@/lib/content/types";
 import { ArrowLink } from "@/components/ui/Button";
@@ -21,7 +22,10 @@ export function GatiShaktiBand({ data, partners, destinations }: { data: Homepag
             </p>
             <RevealLines id="gs-title" lines={data.headline} className="t-xl mt-5 text-ink" />
           </div>
-          <p className="t-body-l col-span-4 self-end text-steel-700 sm:col-span-8 lg:col-span-4 lg:col-start-9">{data.tagline}</p>
+          <div className="col-span-4 self-end sm:col-span-8 lg:col-span-4 lg:col-start-9">
+            <Image src={data.logo.src} alt={data.logo.alt} width={data.logo.width} height={data.logo.height} sizes="220px" className="h-auto w-[220px] mix-blend-multiply" />
+            <p className="t-body-l mt-5 text-steel-700">{data.tagline}</p>
+          </div>
         </div>
 
         {/* National programme in numbers (pathlogicity.com) beside the network it describes */}
@@ -38,7 +42,7 @@ export function GatiShaktiBand({ data, partners, destinations }: { data: Homepag
             </div>
           </Reveal>
           <div className="lg:col-span-7">
-            <GatiShaktiMap destinations={destinations} />
+            <GatiShaktiMap destinations={destinations} mmlps={data.mmlps} />
           </div>
         </div>
 
@@ -60,7 +64,7 @@ export function GatiShaktiBand({ data, partners, destinations }: { data: Homepag
           </Reveal>
         </Flow>
 
-        <Reveal className="mt-10 border-l-[3px] border-yellow-400 pl-6 lg:mt-14 lg:max-w-[62ch]">
+        <Reveal className="mt-10 border-l-[3px] border-yellow-400 pl-6 lg:mt-14">
           <p className="t-label text-indigo-700">The impact</p>
           <p className="mt-2 text-[clamp(1.25rem,1.9vw,1.75rem)] font-semibold leading-snug tracking-[-0.01em] text-ink">{data.impact}</p>
         </Reveal>

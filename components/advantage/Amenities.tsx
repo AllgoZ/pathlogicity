@@ -5,7 +5,7 @@ import { useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import type { Amenity } from "@/lib/content/types";
 import { AutoplayToggle } from "@/components/ui/AutoplayToggle";
 import { Icon } from "@/components/ui/Icon";
-import { Reveal, RevealLines } from "@/components/ui/Reveal";
+import { RevealLines } from "@/components/ui/Reveal";
 import { progressStyle, useAutoplay } from "@/lib/motion/useAutoplay";
 
 /** ms each amenity stays open before the hub moves on */
@@ -56,10 +56,6 @@ export function Amenities({ items }: { items: Amenity[] }) {
           </p>
           <RevealLines id="amenities-title" lines={["Everything Your", "Business Needs.", "*And More.*"]} className="t-xl mt-5 text-ink" />
         </div>
-        <Reveal className="col-span-4 sm:col-span-8 lg:col-span-3 lg:col-start-10">
-          <p className="t-body-l text-steel-700">Nine amenities, built into the logistics ecosystem.</p>
-          <p className="t-micro mt-2 text-steel-500">Pick one to open it.</p>
-        </Reveal>
       </div>
 
       <div className="shell mt-10 lg:mt-12">
@@ -163,10 +159,11 @@ export function Amenities({ items }: { items: Amenity[] }) {
         </div>
 
         {/* every description is here, stacked in one cell, so the height never changes */}
-        <div className="hub-caption mx-auto mt-6 grid max-w-[34rem] text-center">
+        <div className="hub-caption card mx-auto mt-6 grid max-w-[38rem] border-t-[3px] border-yellow-400 p-6 text-center">
           {items.map((a, i) => (
             <div key={a.id} id={`amenity-${a.id}`} className={`[grid-area:1/1] ${i === index ? "[animation:fade-up_.55s_var(--ease-out-expo)_both]" : "invisible"}`}>
-              <h3 className="t-m text-ink">{a.title}</h3>
+              <p className="t-label text-indigo-700">{a.title}</p>
+              <h3 className="t-m mt-2 text-ink">{a.headline}</h3>
               <p className="mt-2 text-[0.9375rem] leading-relaxed text-steel-700 lg:text-[1rem]">{a.text}</p>
               {a.image?.credit ? <p className="t-micro mt-2 text-steel-500">{a.image.credit}</p> : null}
             </div>

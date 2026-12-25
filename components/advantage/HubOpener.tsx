@@ -9,7 +9,7 @@ import { AutoplayToggle } from "@/components/ui/AutoplayToggle";
 import { Icon } from "@/components/ui/Icon";
 
 /** this map's own colours (client feedback v5: the maps should not all look alike). Brand blue, green and indigo; no orange. */
-const TONE: Record<Mode, string> = { road: "#2b2a9c", rail: "#0a74c2", air: "#a3418f", port: "#1f8a4c" };
+const TONE: Record<Mode, string> = { road: "#2b2a9c", rail: "#0a74c2", air: "#a3418f", port: "#1b7a43" };
 const MODE_LABEL: Record<Mode, string> = { road: "Road", rail: "Rail", air: "Air", port: "Ports" };
 
 type Side = "left" | "right" | "below";
@@ -47,6 +47,10 @@ const JOURNEYS: [from: string, to: string][] = [
   ["dodbele", "strr"],
   ["nh48", "chennai"],
 ];
+/** client round 15: this map is framed around cargo workflows. The client named one; the others are read from their two ends. */
+const WORKFLOWS: Record<string, { name: string; handled: string }> = {
+  "chennai>nh48": { name: "Import via Chennai Port → Bonded ICD → NH-48 distribution", handled: "Bonded ICD" },
+};
 /** what marks each kind of connection. Ships and planes stay at their ports: the links to the hub are driven. */
 const GLYPH: Record<Mode, IconName> = { road: "truck", rail: "train", air: "plane", port: "ship" };
 
@@ -97,8 +101,8 @@ function Truck({ box, cab }: { box: string; cab: string }) {
   );
 }
 
-/** what to say under a connection's name: the client's distance where there is one, otherwise the client's own note */
-const detail = (d: Destination) => (d.distanceKm ? `${d.distanceKm} km` : d.subtitle);
+/** what to say under a connection's name. Distances belong to the Road · Rail · Air · Ports map further down (round 15). */
+const detail = (d: Destination) => d.subtitle;
 
 /**
  * §06a — ONE HUB. EVERY ROUTE. A map of the Path Logicity hub and what surrounds it (client feedback v5). Round 14 (client:
@@ -130,6 +134,7 @@ export function HubOpener({ destinations }: { destinations: Destination[] }) {
   const [from, to] = journeys[auto.index] ?? journeys[0];
   const origin = byId(from)!;
   const target = byId(to)!;
+  const flow = WORKFLOWS[`${from}>${to}`];
   const moving = !auto.reduced && auto.inView && !frozen;
 
   useEffect(() => {
@@ -213,7 +218,7 @@ export function HubOpener({ destinations }: { destinations: Destination[] }) {
 
   const steps = [
     { label: "Comes in", name: origin.name, note: MODE_LABEL[origin.mode], tone: TONE[origin.mode], icon: GLYPH[origin.mode] },
-    { label: "Handled at", name: "Path Logicity Hub", note: "Warehousing · ICD · Yards", tone: "#d9a800", icon: "warehouse" as IconName },
+    { label: "Handled at", name: "Path Logicity Hub", note: flow?.handled ?? "Warehousing · ICD · Yards", tone: "#d9a800", icon: "warehouse" as IconName },
     { label: "Goes out", name: target.name, note: MODE_LABEL[target.mode], tone: TONE[target.mode], icon: GLYPH[target.mode] },
   ];
   const { w, h, cx, cy, hub } = board;
@@ -238,7 +243,10 @@ export function HubOpener({ destinations }: { destinations: Destination[] }) {
               <em>Every Route.</em>
             </span>
           </h2>
-          <p className="t-label mt-6 text-steel-700">Choose a connection and follow its cargo through the hub.</p>
+          <p className="t-label mt-6 text-steel-700">Cargo workflows: choose a connection and follow its cargo through the hub.</p>
+          <p className="mt-3 max-w-[22rem] text-[0.9375rem] font-bold leading-snug text-indigo-700 lg:min-h-[3.9em]">
+            {flow?.name ?? `${origin.name} → Path Logicity → ${target.name}`}
+          </p>
 
           <ol aria-label="One journey through the hub" className="mt-5 max-w-[22rem] max-sm:grid max-sm:max-w-none max-sm:grid-cols-3 max-sm:gap-2">
             {steps.map((s, i) => {

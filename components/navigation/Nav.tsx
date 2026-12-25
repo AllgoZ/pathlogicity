@@ -135,7 +135,6 @@ export function Nav({ items, settings }: { items: NavItem[]; settings: SiteSetti
                                   <span aria-hidden className="block h-1.5 w-1.5 shrink-0 rounded-full bg-yellow-400/80 transition-all duration-300 group-hover:scale-125 group-hover:bg-yellow-400 group-focus-visible:bg-yellow-400" />
                                   <span className="min-w-0 flex-1 transition-transform duration-300 ease-[var(--ease-out-expo)] group-hover:translate-x-0.5">
                                     <span className="block text-[0.9375rem] font-bold leading-tight text-paper">{c.label}</span>
-                                    {c.note ? <span className="mt-1 block text-[0.8125rem] leading-snug text-paper/60 transition-colors duration-300 group-hover:text-paper/80">{c.note}</span> : null}
                                   </span>
                                   <Icon
                                     name="arrow-right"

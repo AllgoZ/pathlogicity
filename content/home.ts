@@ -36,7 +36,9 @@ export const settings: SiteSettings = {
   email: "mmlp.blr@pathltd.com",
   brochureUrl: null,
   coordinates: null,
-  address: ["76, Mall Road, Mhow", "Indore (M.P.) – 453441, India"],
+  headOffice: ["76, Mall Road, Mhow, Dr. Ambedkar Nagar", "Indore (M.P.) – 453441, India"],
+  // client round 15
+  siteAddress: ["Path Logicity — Bengaluru MMLP", "Obalapura / Dobbaspet, adjacent to STRR (NH-648)", "Nelamangala Taluk, Bengaluru Rural, Karnataka – 562111"],
   socials: [
     { label: "LinkedIn", icon: "linkedin", href: "https://www.linkedin.com/company/path-logicity/" },
     { label: "Instagram", icon: "instagram", href: "https://www.instagram.com/pathlogicity/" },
@@ -60,10 +62,11 @@ export const navigation: NavItem[] = [
     label: "Logicity Advantage",
     href: "/logicity-advantage",
     children: [
-      { label: "Project at a Glance", href: "/logicity-advantage#at-a-glance", note: "≈400 acres, in numbers" },
+      { label: "Project at a Glance", href: "/logicity-advantage#at-a-glance", note: "~400 acres, in numbers" },
       { label: "Amenities", href: "/logicity-advantage#amenities", note: "Everything your business needs, and more" },
       { label: "Solutions", href: "/logicity-advantage#solutions", note: "Road · Rail · Air · Ports" },
       { label: "PM Gati Shakti", href: "/logicity-advantage#pm-gati-shakti", note: "Connecting India's logistics future" },
+      { label: "Business Value", href: "/logicity-advantage#business-value", note: "Infrastructure that delivers value" },
     ],
   },
   {
@@ -75,15 +78,15 @@ export const navigation: NavItem[] = [
     ],
   },
   { label: "Site Tour", href: "/site-tour" },
-  { label: "News", href: "/news" },
   { label: "Blogs", href: "/blogs" },
-  // client round 7: this tab sits last, just before the Enquire button. Round 10: "Path Group" is now "About", with no dropdown.
-  { label: "About", href: "/path-group" },
+  // client round 15: "PATH Group" again (it was "About"), with News after it
+  { label: "PATH Group", href: "/path-group" },
+  { label: "News", href: "/news" },
 ];
 
 export const hero = {
   headline: ["India's", "Largest", "*Multimodal*", "Logistics Hub"],
-  copy: "A connected logistics ecosystem at Dobbaspet, Bengaluru, built to move businesses faster.",
+  copy: "India’s largest integrated Multimodal Logistics Park Ecosystem on NH-648 (STRR) at Dobbaspet, Bengaluru to move enterprise supply chains faster.",
   location: { primary: "Dobbaspet", secondary: "Bengaluru", roads: ["NH 648", "NH 48", "STRR"] },
   video: {
     slot: "Project Video",
@@ -100,20 +103,20 @@ export const hero = {
    */
   scenes: [
     { id: "hub", label: "The hub", image: "/client/hero-v4.webp", alt: "Aerial photograph of a large warehouse with a landscaped forecourt and a roundabout at sunset", tag: "Illustrative image", focus: ["50% 50%", "42% 50%"] },
-    { id: "road", label: "Road", image: "/client/image-1729245469753.webp", alt: "Render of the Path Logicity entry gate with trucks and cars driving in", tag: "Render", focus: ["50% 50%", "50% 50%"] },
+    { id: "road", label: "Road", image: "/client/road-gate.webp", alt: "Render of the Path Logicity entry gate with trucks and cars driving in", tag: "Render", focus: ["50% 50%", "50% 50%"] },
     { id: "rail", label: "Rail", image: "/client/image-1729245560924.webp", alt: "Render of the container yard with a train, rail sidings and gantry cranes", tag: "Render", focus: ["50% 50%", "36% 50%"] },
     { id: "air", label: "Air and ports", image: "/client/main.webp", alt: "An aircraft taking off above a container ship and a truck at a port", tag: "Illustrative image", focus: ["50% 50%", "58% 50%"] },
   ] satisfies HeroScene[],
 };
 
 export const scale = {
-  metric: { prefix: "≈", value: 400, unit: "Acres", label: "≈400-acre integrated development" } satisfies MetricData,
+  metric: { prefix: "~", value: 400, unit: "Acres", label: "" } satisfies MetricData,
   result: ["Integrated", "Logistics", "Ecosystem"],
   nodes: [
-    { id: "location", icon: "crosshair", label: "Location", text: "Strategic Dobbaspet, Bengaluru location", image: "/client/345.webp" },
-    { id: "connectivity", icon: "network", label: "Connectivity", text: "Road + Rail + Air + Ports", image: "/client/connectivity-ports.webp", imageNote: "Illustrative" },
-    { id: "ecosystem", icon: "warehouse", label: "Ecosystem", text: "Warehousing + Dry Port + Logistics + Commercial", image: "/client/ecosystem-park.webp", imageNote: "Illustrative" },
-    { id: "legacy", icon: "legacy", label: "Legacy", text: "PATH Group's infrastructure experience", image: "/client/legacy-path.webp", imageFit: "contain" },
+    { id: "location", icon: "crosshair", label: "Strategic Location", text: "Dobbaspet, Bengaluru · Direct NH-648 (STRR) frontage", image: "/client/345.webp" },
+    { id: "connectivity", icon: "network", label: "Multimodal Connectivity", text: "Road · 6 Rail Sidings · Airport · Twin Ports", image: "/client/connectivity-ports.webp", imageNote: "Illustrative" },
+    { id: "ecosystem", icon: "warehouse", label: "Integrated Ecosystem", text: "Grade-A Warehousing · ICD · Cold Chain · Commercial", image: "/client/ecosystem-park.webp", imageNote: "Illustrative" },
+    { id: "legacy", icon: "legacy", label: "Legacy", text: "Three decades of PATH Group infrastructure execution", image: "/client/legacy-path.webp", imageFit: "contain" },
   ] satisfies ScaleNode[],
 };
 
@@ -122,42 +125,40 @@ export const zones: Zone[] = [
     id: "warehousing",
     index: "01",
     name: "Warehousing",
-    short: "Grade-A warehousing at the core of the ecosystem.",
-    facts: ["5.2 Mn sq. ft. total warehousing area"],
-    media: { slot: "Warehousing", spec: "Site photograph · 3:2", src: "/client/image-1729245699855.webp", alt: "Render of Grade-A warehousing rows" },
+    short: "Grade-A space engineered for scale.",
+    text: "~5.2 Mn sq. ft. of high-bay warehousing across Built-to-Suit (BTS), multi-user, and temperature-controlled cold storage models—built for FMCG, automotive, pharma, and e-commerce fulfillment.",
+    media: { slot: "Warehousing", spec: "Site photograph · 3:2", src: "/client/warehouse-7-wide.webp", alt: "Warehouse 7, with yellow, green and blue wall panels, ringed by an access road and trees", credit: "Warehouse 7" },
   },
   {
     id: "rail",
     index: "02",
     name: "Rail Terminal",
-    short: "A state-of-the-art rail terminal inside the hub.",
-    facts: ["~40 acres dedicated to a state-of-the-art rail terminal", "6 railway sidings enabling seamless multimodal movement"],
-    media: { slot: "Rail Terminal", spec: "Site photograph · 3:2", src: "/client/rail-terminal.webp", alt: "Render of a container yard with a freight train on the rail sidings" },
+    short: "Direct tracks into the heart of the park.",
+    text: "A ~40-acre internal rail terminal featuring 6 dedicated sidings linked to the Bengaluru–Hubballi–Mumbai trunk line (3.5 km from Dodbele Station), enabling seamless road-to-rail freight shift.",
+    media: { slot: "Rail Terminal", spec: "Site photograph · 3:2", src: "/client/rail-icd.webp", alt: "Illustrative picture of a rail terminal: a freight train beside stacked containers and warehouses", credit: "Illustrative" },
   },
   {
     id: "icd",
     index: "03",
     name: "Dry Port / ICD",
-    short: "An Inland Container Depot within a single ecosystem.",
-    facts: ["Inland Container Depot (ICD)"],
-    pending: "Confirm whether ~0.78 Mn sq. ft. customs-bonded infrastructure belongs to this zone",
+    short: "Port-level customs clearance, inland.",
+    text: "~0.78 Mn sq. ft. of customs-bonded warehousing and an on-site Inland Container Depot (ICD) with EXIM clearance desks—eliminating port-gate delays and container demurrage.",
     media: { slot: "Dry Port / ICD", spec: "Site photograph · 3:2", src: "/client/image-1729245560924.webp", alt: "Inland Container Depot at Path Logicity" },
   },
   {
     id: "commercial",
     index: "04",
     name: "Commercial",
-    short: "Commercial infrastructure serving the hub.",
-    facts: ["~1.76 Mn sq. ft. of commercial space"],
+    short: "Where business meets operations.",
+    text: "~1.76 Mn sq. ft. of Grade-A office spaces, retail outlets, and administrative hubs so tenants can house corporate teams, customs brokers, and logistics planners on the same campus.",
     media: { slot: "Commercial", spec: "Render or photograph · 3:2", src: "/client/zone-commercial.webp", alt: "Illustrative photograph of a modern glass office building", credit: "Illustrative" },
   },
   {
     id: "yards",
     index: "05",
     name: "Yards",
-    short: "Yard infrastructure for handling and movement.",
-    facts: [],
-    pending: "Zone description and figures to be supplied",
+    short: "Heavy-duty open storage, organized.",
+    text: "Dedicated, paved open yards engineered for containers, automobiles, steel, iron, cement, and oversized industrial cargo with streamlined loading access.",
     media: { slot: "Yards", spec: "Site photograph · 3:2", src: "/client/zone-yards.webp", alt: "Illustrative aerial view of a logistics yard with rows of parked trailers", credit: "Illustrative" },
   },
   {
@@ -165,17 +166,15 @@ export const zones: Zone[] = [
     index: "06",
     name: "Roads",
     short: "The internal network that keeps the hub moving.",
-    facts: [],
-    pending: "Internal road specification to be supplied",
-    media: { slot: "Roads", spec: "Drone photograph · 3:2", src: "/client/image-1729245469753.webp", alt: "Render of the Path Logicity entry gate and approach road" },
+    text: "Wide, heavy-duty internal road corridors with direct frontage on NH-648 (STRR) and seamless access to NH-48—engineered for zero-bottleneck, 24/7 commercial fleet movement.",
+    media: { slot: "Roads", spec: "Drone photograph · 3:2", src: "/client/road-gate.webp", alt: "Render of the Path Logicity entry gate and approach road" },
   },
   {
     id: "green",
     index: "07",
     name: "Green Infrastructure",
-    short: "Green and open spaces woven through the site.",
-    facts: [],
-    pending: "Green infrastructure details to be supplied",
+    short: "Sustainability built into the blueprint.",
+    text: "GRIHA-compliant green buffers, rooftop solar-ready structures, rainwater harvesting systems, and integrated waste management designed to support tenant ESG and Scope 3 targets.",
     media: { slot: "Green Infrastructure", spec: "Site photograph · 3:2", src: "/client/ecosystem-park.webp", alt: "Illustrative aerial render of a logistics park with solar roofs and green belts", credit: "Illustrative" },
   },
 ];
@@ -199,32 +198,32 @@ export const milestones: Milestone[] = [
   {
     id: "m1",
     status: "completed",
-    phase: "Lorem ipsum",
-    title: "Lorem ipsum dolor sit amet, consectetur adipiscing elit",
+    title: "Master Plan & Statutory Approvals",
+    text: "In-principle master plan approval secured under MoRTH’s LEEP & PM Gati Shakti PPP framework.",
     date: null,
     media: progressMedia("01", "/client/warehouse-7.webp", "Warehouse 7, with yellow, green and blue wall panels, ringed by an access road and trees", "Warehouse 7"),
   },
   {
     id: "m2",
     status: "completed",
-    phase: "Lorem ipsum",
-    title: "Sed do eiusmod tempor incididunt ut labore et dolore",
+    title: "Land Development & Core Grading",
+    text: "Site preparation, boundary demarcation, and primary internal road corridors established across ~400 acres.",
     date: null,
     media: progressMedia("02", "/client/image-1729245560924.webp", "Render of the container yard with gantry cranes", "Project render"),
   },
   {
     id: "m3",
     status: "in-progress",
-    phase: "Lorem ipsum",
-    title: "Ut enim ad minim veniam, quis nostrud exercitation",
+    title: "Phase 1 Warehousing & Rail Terminal",
+    text: "Construction of initial Grade-A warehousing blocks, utility backbone, and rail siding integration.",
     date: null,
     media: progressMedia("03", "/client/warehouse-17-progress.webp", "Aerial view of Warehouse 17 at Path Logicity, with the access road and surrounding earthworks", "Site photograph · Warehouse 17"),
   },
   {
     id: "m4",
     status: "upcoming",
-    phase: "Lorem ipsum",
-    title: "Duis aute irure dolor in reprehenderit in voluptate",
+    title: "Phase 1 Operations & ICD Commissioning",
+    text: "Handover of Phase 1 Built-to-Suit / multi-user facilities and commencement of multimodal EXIM operations.",
     date: null,
     media: progressMedia("04", "/client/image-1720613648983.webp", "Aerial render of Path Logicity with the rail terminal and warehousing", "Project render"),
   },
@@ -232,11 +231,10 @@ export const milestones: Milestone[] = [
 export const statusLastUpdated: string | null = null;
 
 export const pathGroup = {
-  /** The "On this page" links of the About PATH page. */
-  onPage: [
-    { label: "Highlight", href: "/path-group#highlight" },
-    { label: "About Path", href: "/path-group#about" },
-  ] satisfies NavChild[],
+  /** client round 15 */
+  intro: "Delivering technically superior, commercially viable infrastructure that creates lasting value for clients, partners, and communities.",
+  /** the group's own logo, from pathltd.com (to be confirmed by the client) */
+  logo: { src: "/client/path-group/path-logo.png", width: 885, height: 81, alt: "PATH — Prakash Asphaltings and Toll Highways (India) Ltd." },
   headline: { from: "From Building Infrastructure", to: ["To Connecting", "India's *Supply Chains*"] },
   /** The four figures the client gave in round 5: 31 years · 18 states · 6,500 lane km · approximately 6,000 workforce. */
   metrics: [
@@ -273,10 +271,10 @@ export const pathGroup = {
   /** A highway photograph from the main PATH Group site (client round 5: "preferably a road or highway image"). */
   photo: {
     slot: "PATH Group Photography",
-    spec: "Highway project photograph · 21:9 · 1200px wide (largest on pathltd.com); ≥2560px wanted",
-    src: "/client/path-group/highway.webp",
-    alt: "Aerial view of a highway junction built by PATH, running through green farmland",
-    credit: "Photo: PATH Group · pathltd.com",
+    spec: "Project photograph · 21:9 · ≥2560px wide",
+    src: "/client/warehouse-7-wide.webp",
+    alt: "Warehouse 7, with yellow, green and blue wall panels, ringed by an access road and trees",
+    credit: "Warehouse 7",
   } satisfies MediaAsset,
   /** PATH Legacy — the group's verticals (pathltd.com → Verticals). Replaces the old four-step timeline. */
   verticals: [
@@ -293,7 +291,7 @@ export const pathGroup = {
       brand: "PATH",
       title: "Toll Operations",
       text: "Toll collection and toll management on national highways.",
-      image: { slot: "Toll Operations", spec: "Project photograph · 4:5", src: "/client/path-group/toll-operations.webp", alt: "A multi-lane toll plaza on a national highway" },
+      image: { slot: "Toll Operations", spec: "Project photograph · 4:5", src: "/client/path-group/toll-plaza.webp", alt: "A PATH toll plaza with FASTag lanes on a national highway" },
       href: "https://www.pathltd.com/verticals/toll-operation/",
     },
     {
@@ -352,6 +350,8 @@ export const pathGroup = {
  * supplies it or the Constra feed is connected; until then the block shows an enquiry fallback.
  */
 export const leasing: Leasing = {
+  // client round 15: the three leasing models, by name
+  models: ["Built-to-Suit (BTS)", "Multi-User Warehousing", "Customs-Bonded / Cold Storage"],
   totalSqFt: null,
   leasedSqFt: null,
   availableSqFt: null,
@@ -372,8 +372,8 @@ export const constra: { url: string | null; links: ConstraLink[] } = {
 
 /** Project at a glance — exact client facts. `zone` links a callout to the plan. */
 export const glance: (MetricData & { id: string; zone: string })[] = [
-  { id: "acres", zone: "site", prefix: "≈", value: 400, unit: "Acres", label: "of integrated logistics infrastructure" },
-  { id: "warehousing", zone: "warehousing", value: 5.2, decimals: 1, unit: "Mn sq. ft.", label: "Total warehousing area" },
+  { id: "acres", zone: "site", prefix: "~", value: 400, unit: "Acres", label: "of integrated logistics infrastructure" },
+  { id: "warehousing", zone: "warehousing", prefix: "~", value: 5.2, decimals: 1, unit: "Mn sq. ft.", label: "Total warehousing area" },
   { id: "commercial", zone: "commercial", prefix: "~", value: 1.76, decimals: 2, unit: "Mn sq. ft.", label: "of commercial space" },
   { id: "rail", zone: "rail", prefix: "~", value: 40, unit: "Acres", label: "dedicated to a state-of-the-art rail terminal" },
   { id: "sidings", zone: "rail", value: 6, unit: "Railway sidings", label: "enabling seamless multimodal movement" },
@@ -388,11 +388,11 @@ export const glance: (MetricData & { id: string; zone: string })[] = [
 const render = (src: string, alt: string): MediaAsset => ({ slot: "Render", spec: "Client render · 16:10", src, alt });
 const sketch = (name: string) => `/client/renders-sketch/${name}.webp`;
 export const renders: GalleryItem[] = [
-  { id: "aerial", title: "Warehousing", caption: "The park from above", media: render("/client/image-1720613648983.webp", "Aerial render of Path Logicity, with rows of warehouses beside the rail terminal"), sketch: sketch("aerial") },
-  { id: "rail", title: "Rail terminal", caption: "Illustrative photograph · containers and wagons at a rail terminal", tag: "Photo", media: render("/client/rail-yard.webp", "Illustrative photograph of a rail terminal with stacked containers, wagons and a gantry crane"), sketch: sketch("rail-yard") },
-  { id: "gate", title: "The entry gate", caption: "Arrival from the approach road", media: render("/client/image-1729245469753.webp", "Render of the Path Logicity entry gate"), sketch: sketch("gate") },
+  { id: "aerial", title: "Warehousing", caption: "Warehouse 7", tag: "Warehouse 7", media: render("/client/warehouse-7-wide.webp", "Warehouse 7, with yellow, green and blue wall panels, ringed by an access road and trees"), sketch: sketch("warehouse-7") },
+  { id: "rail", title: "Rail terminal", caption: "Illustrative picture · a freight train at a container terminal", tag: "Illustrative", media: render("/client/rail-icd.webp", "Illustrative picture of a rail terminal: a freight train beside stacked containers and warehouses"), sketch: sketch("rail-icd") },
+  { id: "gate", title: "The entry gate", caption: "Arrival from the approach road", media: render("/client/road-gate.webp", "Render of the Path Logicity entry gate"), sketch: sketch("gate") },
   { id: "icd", title: "Container yard & ICD", caption: "Gantry cranes at the inland container depot", media: render("/client/image-1729245560924.webp", "Render of the container yard with gantry cranes"), sketch: sketch("icd") },
-  { id: "warehousing", title: "Grade-A warehousing", caption: "5.2 million sq. ft. total warehousing area · solar roofs and green belts", media: render("/client/image-1729245699855.webp", "Render of Grade-A warehousing rows with rooftop solar and green belts"), sketch: sketch("warehousing") },
+  { id: "warehousing", title: "Grade-A warehousing", caption: "~5.2 million sq. ft. total warehousing area · solar roofs and green belts", media: render("/client/image-1729245699855.webp", "Render of Grade-A warehousing rows with rooftop solar and green belts"), sketch: sketch("warehousing") },
 ];
 
 /**
@@ -403,32 +403,30 @@ export const amenities: Amenity[] = [
   {
     id: "green",
     icon: "green",
-    title: "Green & Sustainable",
-    text: "Designed to bring nature into the logistics ecosystem, fostering well-being, balance and sustainable growth.",
+    title: "Green & Sustainable", headline: "Built for Net-Zero Readiness",
+    text: "Rooftop solar generation, rainwater harvesting, waste recycling, and GRIHA-compliant green design reduce operational footprint and help tenants meet corporate ESG mandates.",
     image: { slot: "Green & Sustainable", spec: "Site photograph · 4:5", src: "/client/image-1729245154858.webp", alt: "Render of warehouses with rooftop solar and green belts" },
   },
   {
     id: "multi",
     icon: "warehouse",
-    title: "Multi Commodity",
-    // wording as published on pathlogicity.com
-    text: "Standard storage facilities for various goods and commodities.",
+    title: "Multi-Commodity Yards & Cold Storage", headline: "Specialized Cargo & Cold Storage",
+    text: "Purpose-built temperature-controlled cold chain units alongside designated open yards for automobiles, steel, cement, and containerized freight—all managed within one park.",
     image: { slot: "Multi Commodity", spec: "Site photograph · 4:3", src: "/client/amenities/multi-commodity.webp", alt: "Aerial photograph of large warehouses with trucks at the loading bays" },
   },
-  { id: "food", icon: "food", title: "Food Facility", text: "A vibrant mix of conveniences that bring everyday essentials closer to the workforce.", image: { slot: "Food Facility", spec: "Site photograph · 4:3", src: "/client/amenities/food-retail.webp", alt: "A bright staff dining area with a kitchen counter, tables and chairs" } },
+  { id: "food", icon: "food", title: "Food Courts & Canteens", headline: "Food Courts & Hygienic Canteens", text: "Clean, accessible dining spaces and canteens serving nutritious meals around the clock for warehouse staff, corporate teams, and long-haul drivers.", image: { slot: "Food Facility", spec: "Site photograph · 4:3", src: "/client/amenities/food-retail.webp", alt: "A bright staff dining area with a kitchen counter, tables and chairs" } },
   {
     id: "truck",
     icon: "truck",
-    title: "Truck Facilities",
-    text: "Thoughtfully designed spaces that prioritize driver comfort, safety and well-being.",
-    image: { slot: "Truck Facilities", spec: "Site photograph · 4:5", src: "/client/image-1731136096535.webp", alt: "Illustration of a line of freight trucks at Path Logicity" },
+    title: "Truck Parking & Service Bays", headline: "Dedicated Parking & Service Bays",
+    text: "Organized heavy-vehicle parking bays, on-site maintenance and repair workshops, and driver rest dormitories that minimize fleet downtime and improve turnaround times.",
+    image: { slot: "Truck Facilities", spec: "Site photograph · 4:5", src: "/client/amenities/truck-bays.webp", alt: "Container lorries parked at the loading bays of a warehouse" },
   },
-  // Crèche and Dispensary: added at the client's request. Only the names were supplied; the two lines of text are ours, to be approved.
-  { id: "creche", icon: "creche", title: "Crèche", text: "Childcare support for the people who work at the hub.", image: { slot: "Crèche", spec: "Site photograph · 4:3", src: "/client/amenities/creche.webp", alt: "A bright children's room with small tables, chairs and bookshelves" } },
-  { id: "dispensary", icon: "dispensary", title: "Dispensary", text: "Everyday medical care and medicines, close to the workplace.", image: { slot: "Dispensary", spec: "Site photograph · 4:3", src: "/client/amenities/dispensary.webp", alt: "A pharmacist arranging medicines on dispensary shelves" } },
-  { id: "ev", icon: "ev", title: "EV Charging", text: "Infrastructure built to power the next generation of mobility.", image: { slot: "EV Charging", spec: "Site photograph · 4:3", src: "/client/amenities/ev-charging.webp", alt: "A row of electric cars plugged into charging points" } },
-  { id: "fuel", icon: "fuel", title: "Fuel Station", text: "Reliable fuel access designed to keep business moving without pause.", image: { slot: "Fuel Station", spec: "Site photograph · 4:3", src: "/client/amenities/fuel-station.webp", alt: "Row of fuel pump nozzles at a filling station" } },
-  { id: "atm", icon: "atm", title: "ATM & Essential Services", text: "Essential conveniences seamlessly integrated into the logistics ecosystem.", image: { slot: "ATM & Essential Services", spec: "Site photograph · 4:3", src: "/client/amenities/atm-services.webp", alt: "The keypad of a cash machine" } },
+  { id: "creche", icon: "creche", title: "Crèche", headline: "On-Site Childcare Support", text: "A safe, supervised crèche facility within the campus to support working parents across warehouse, commercial, and administrative teams.", image: { slot: "Crèche", spec: "Site photograph · 4:3", src: "/client/amenities/creche.webp", alt: "A bright children's room with small tables, chairs and bookshelves" } },
+  { id: "dispensary", icon: "dispensary", title: "Dispensary", headline: "24/7 Medical & First-Aid Care", text: "An on-site health dispensary equipped for routine check-ups, occupational safety support, and immediate first-aid response for the park workforce and visiting drivers.", image: { slot: "Dispensary", spec: "Site photograph · 4:3", src: "/client/amenities/dispensary.webp", alt: "A pharmacist arranging medicines on dispensary shelves" } },
+  { id: "ev", icon: "ev", title: "EV Charging", headline: "Future-Ready Fleet Electrification", text: "Dedicated EV charging stations for commercial delivery vans, passenger vehicles, and internal material-handling fleets—supporting low-emission last-mile operations.", image: { slot: "EV Charging", spec: "Site photograph · 4:3", src: "/client/amenities/ev-charging.webp", alt: "A row of electric cars plugged into charging points" } },
+  { id: "fuel", icon: "fuel", title: "Fuel Station", headline: "On-Campus Refueling Convenience", text: "An integrated fuel station inside the park perimeter so commercial fleets refuel without detouring onto external highways, saving transit time and fuel burn.", image: { slot: "Fuel Station", spec: "Site photograph · 4:3", src: "/client/amenities/fuel-station.webp", alt: "Row of fuel pump nozzles at a filling station" } },
+  { id: "atm", icon: "atm", title: "ATM & Essential Services", headline: "Everyday Conveniences, On-Site", text: "Banking ATMs, essential retail, and support utilities integrated directly into the logistics ecosystem so your workforce never has to leave the campus for daily needs.", image: { slot: "ATM & Essential Services", spec: "Site photograph · 4:3", src: "/client/amenities/atm-services.webp", alt: "The keypad of a cash machine" } },
 ];
 
 export const destinations: Destination[] = [
@@ -452,15 +450,30 @@ export const gatiShakti = {
     { label: "Commercial", icon: "commercial" },
     { label: "ICD", icon: "container" },
   ] as const,
-  /** "Contributing to India's Growth Story" — the six points from the concept note */
+  /** the PM Gati Shakti mark, as supplied in the client's round-15 document */
+  logo: { src: "/client/partners/pm-gati-shakti.png", width: 517, height: 179, alt: "PM Gati Shakti, National Master Plan for Multi-Modal Connectivity" },
+  /** "Contributing to India's growth story" (client round 15; the note says six points and lists these five) */
   points: [
-    "Strengthening multimodal connectivity through integrated infrastructure",
-    "Supporting the PM Gati Shakti vision of seamless logistics movement",
-    "Enhancing supply chain efficiency and reducing transit bottlenecks",
-    "Enabling faster movement of goods across key economic corridors",
-    "Creating infrastructure that supports industrial growth and investment",
-    "Contributing towards a more connected, competitive and future-ready India",
+    "Shifting long-haul freight from congested highways to 6 dedicated on-site rail sidings",
+    "Bringing India’s logistics costs closer to the 8–9% global benchmark under PM Gati Shakti & LEEP",
+    "Decentralizing industrial traffic between Nelamangala, Dobbaspet, and Tumakuru",
+    "Enabling port-to-hinterland EXIM velocity via on-site customs clearance",
+    "Catalyzing regional manufacturing, skill development, and local employment",
   ],
+  /**
+   * The 35 MMLP locations the client listed (PIB release PRID 1737646, checked 2026-12-25). `at` is [longitude, latitude] of
+   * the city or, for "North Gujarat" and "North Punjab", a point in the region: for drawing only, not site positions.
+   * Bengaluru is this park and is drawn as the hub.
+   */
+  mmlps: [
+    ["Ambala", 76.78, 30.38], ["Bengaluru", 77.24, 13.23], ["Bhatinda", 74.95, 30.21], ["Bhopal", 77.41, 23.26], ["Chennai", 80.27, 13.08],
+    ["Coimbatore", 76.96, 11.02], ["Delhi-NCR", 77.21, 28.61], ["Guwahati", 91.74, 26.14], ["Hisar", 75.72, 29.15], ["Hyderabad", 78.49, 17.39],
+    ["Indore", 75.86, 22.72], ["Jagatsinghpur", 86.17, 20.26], ["Jaipur", 75.79, 26.91], ["Jammu", 74.86, 32.73], ["Kandla", 70.22, 23.03],
+    ["Kochi", 76.27, 9.93], ["Kolkata", 88.36, 22.57], ["Kota", 75.85, 25.18], ["Mumbai", 72.88, 19.08], ["Nagpur", 79.09, 21.15],
+    ["Nashik", 73.79, 20.0], ["North Gujarat", 72.4, 23.75], ["North Punjab", 75.35, 31.65], ["Panaji", 73.83, 15.49], ["Patna", 85.14, 25.59],
+    ["Pune", 73.86, 18.52], ["Raipur", 81.63, 21.25], ["Rajkot", 70.8, 22.3], ["Sangrur", 75.84, 30.25], ["Solan", 77.1, 30.91],
+    ["Sundargarh", 84.03, 22.12], ["Surat", 72.83, 21.17], ["Valsad", 72.93, 20.61], ["Vijayawada", 80.65, 16.51], ["Visakhapatnam", 83.22, 17.69],
+  ] as [name: string, lon: number, lat: number][],
   impact: "A logistics ecosystem designed not just for businesses, but for the future of India's economic growth and infrastructure development.",
   mmlp: "Bengaluru is the largest amongst the MMLPs being built currently.",
   /** pathlogicity.com — "The Future of Indian Logistics is here" */

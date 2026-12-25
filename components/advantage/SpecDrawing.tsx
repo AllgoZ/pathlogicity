@@ -156,6 +156,7 @@ export function SpecDrawing({ glance }: { glance: Homepage["glance"] }) {
         <ul className="order-2 col-span-2 sm:col-span-4 lg:order-1 lg:col-span-3 lg:border-r lg:border-ink/10">{LEFT.map((id) => callout(id, "l"))}</ul>
 
         <div className="order-1 col-span-4 sm:col-span-8 lg:order-2 lg:col-span-6">
+          <h3 className="t-s mb-4 text-center text-ink">Master Plan · PATH Logicity, Bengaluru</h3>
           <OfficialPlanMap
             zone={activeZone}
             tag={active ? ANCHORS[active].label : null}
@@ -169,7 +170,6 @@ export function SpecDrawing({ glance }: { glance: Homepage["glance"] }) {
             onZoneLeave={() => setHover(null)}
             sizes="(min-width: 1024px) 50vw, 100vw"
           />
-          <p className="t-micro mt-2 text-center text-steel-500">Official master plan · Path Logicity, Dobbaspet</p>
         </div>
 
         <ul className="order-3 col-span-2 sm:col-span-4 lg:col-span-3 lg:border-l lg:border-ink/10">{RIGHT.map((id) => callout(id, "r"))}</ul>
@@ -187,7 +187,7 @@ export function SpecDrawing({ glance }: { glance: Homepage["glance"] }) {
             </p>
           </div>
           <p className="t-s col-span-4 max-w-[36ch] text-ink sm:col-span-4 lg:col-span-4">
-            A Multimodal Logistics Park brings road, rail, warehousing, commercial space and an inland container depot into one connected ecosystem.
+            Fragmented supply chains lose time and margins across disconnected facilities. A Multimodal Logistics Park brings road, rail, Grade-A warehousing, commercial space, and an Inland Container Depot into one connected ecosystem—cutting freight costs and port-to-hinterland turnaround times.
           </p>
           <div className="col-span-4 flex flex-col items-start gap-4 sm:col-span-8 lg:col-span-3 lg:items-end">
             <ArrowLink href="/logicity-advantage">Explore the advantage</ArrowLink>

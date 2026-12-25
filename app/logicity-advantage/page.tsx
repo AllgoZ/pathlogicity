@@ -6,6 +6,7 @@ import { Amenities } from "@/components/advantage/Amenities";
 import { GatiShaktiBand } from "@/components/advantage/GatiShaktiBand";
 import { MasterPlan } from "@/components/master-plan/MasterPlan";
 import { ConnectivityMap } from "@/components/connectivity-map/ConnectivityMap";
+import { BusinessValue } from "@/components/sustainability/BusinessValue";
 
 export const metadata: Metadata = {
   title: "The Logicity Advantage",
@@ -25,6 +26,7 @@ export default function LogicityAdvantagePage() {
         <ConnectivityMap destinations={home.destinations} />
       </div>
       <GatiShaktiBand data={home.gatiShakti} partners={getPartners()} destinations={home.destinations} />
+      <BusinessValue benefits={home.benefits} />
     </div>
   );
 }

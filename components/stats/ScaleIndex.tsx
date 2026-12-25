@@ -172,7 +172,7 @@ export function ScaleIndex({ data }: { data: Homepage["scale"] }) {
             </div>
             <p className="t-label ml-3 mt-[0.4em] text-green-700 [writing-mode:vertical-rl] lg:ml-4">{data.metric.unit}</p>
           </div>
-          <p className="t-label mt-6 text-steel-700">{data.metric.label}</p>
+          {data.metric.label ? <p className="t-label mt-6 text-steel-700">{data.metric.label}</p> : null}
 
           <div className="mt-10 flex items-start gap-5">
             <span aria-hidden className="mt-3 block h-[clamp(64px,8vw,120px)] w-px bg-gradient-to-b from-yellow-400 to-transparent" />
@@ -198,7 +198,7 @@ export function ScaleIndex({ data }: { data: Homepage["scale"] }) {
                 {n.image ? (
                   <span
                     aria-hidden
-                    className={`pointer-events-none absolute right-[calc(100%+48px)] top-1/2 ${active === n.id ? "z-20" : "z-10"} hidden h-[180px] w-[280px] -translate-y-1/2 overflow-hidden rounded-[2px] shadow-[var(--shadow-card)] transition-[clip-path] duration-700 ease-[var(--ease-out-expo)] lg:block`}
+                    className={`pointer-events-none absolute right-[calc(100%+48px)] top-1/2 ${active === n.id ? "z-20" : "z-10"} hidden h-[180px] w-[280px] -translate-y-1/2 overflow-hidden rounded-[4px] border-[3px] border-indigo-700/70 shadow-[var(--shadow-card)] transition-[clip-path] duration-700 ease-[var(--ease-out-expo)] lg:block`}
                     style={{ clipPath: shown(n.id) ? "inset(0 0 0 0)" : "inset(0 0 0 100%)" }}
                   >
                     <Image
@@ -240,7 +240,7 @@ export function ScaleIndex({ data }: { data: Homepage["scale"] }) {
                   {n.image ? (
                     <span
                       aria-hidden
-                      className="relative mt-4 block aspect-[16/9] overflow-hidden rounded-[2px] shadow-[var(--shadow-card)] transition-[clip-path] duration-1000 ease-[var(--ease-out-expo)] lg:hidden"
+                      className="relative mt-4 block aspect-[16/9] overflow-hidden rounded-[4px] border-[3px] border-indigo-700/70 shadow-[var(--shadow-card)] transition-[clip-path] duration-1000 ease-[var(--ease-out-expo)] lg:hidden"
                       style={{ clipPath: seen.includes(n.id) ? "inset(0 0 0 0)" : "inset(0 100% 0 0)" }}
                     >
                       <Image

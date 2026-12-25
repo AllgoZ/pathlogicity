@@ -14,7 +14,7 @@ export function EnquireBlock({ content, settings }: { content: Content; settings
     { icon: "phone", label: "Call us", value: settings.phone ?? undefined, href: settings.phone ? telHref(settings.phone) : null },
     { icon: "mail", label: "Email", value: settings.email ?? undefined, href: settings.email ? `mailto:${settings.email}` : null },
     { icon: "whatsapp", label: "WhatsApp", href: settings.whatsapp ? `https://wa.me/${settings.whatsapp}` : null },
-    { icon: "download", label: "Download brochure", href: settings.brochureUrl },
+    { icon: "download", label: "Download Park Brochure / Spec Sheet", href: settings.brochureUrl },
   ];
 
   return (
@@ -71,16 +71,23 @@ export function EnquireBlock({ content, settings }: { content: Content; settings
               </li>
             ))}
           </ul>
-          {settings.address ? (
-            <address className="mt-6 text-[0.9375rem] not-italic leading-relaxed text-steel-700">
-              <span className="t-micro block text-steel-500">Registered office</span>
-              {settings.address.map((l) => (
-                <span key={l} className="block">
-                  {l}
-                </span>
-              ))}
-            </address>
-          ) : null}
+          <div className="mt-6 grid gap-6 sm:grid-cols-2">
+            {[
+              { label: "Project site (Bengaluru)", lines: settings.siteAddress },
+              { label: "Registered Head Office", lines: settings.headOffice },
+            ].map((o) =>
+              o.lines ? (
+                <address key={o.label} className="text-[0.9375rem] not-italic leading-relaxed text-steel-700">
+                  <span className="t-micro block text-steel-500">{o.label}</span>
+                  {o.lines.map((l) => (
+                    <span key={l} className="block">
+                      {l}
+                    </span>
+                  ))}
+                </address>
+              ) : null,
+            )}
+          </div>
           <div className="mt-6 flex gap-2">
             {settings.socials.map((s) =>
               s.href ? (

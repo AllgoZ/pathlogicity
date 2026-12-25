@@ -25,6 +25,17 @@ shows one of the two lockups by tone.
 | `main2.webp` | Secondary hero visual | 657×818 |
 | `image-1731136566206.webp` | **REAL MASTER PLAN** — labelled zones, railway terminal, roads, N arrow | 2774×1583 |
 
+## Round 15 (2026-12-25)
+| File | What it is | Source |
+|---|---|---|
+| `rail-icd.webp` | Rail terminal (looks computer-generated; labelled "Illustrative"; rights to be confirmed) | `reference/images/WhatsApp Image 2026-12-24 at 1.12.24 PM.jpeg` |
+| `warehouse-7-wide.webp` | Warehouse 7, large | `reference/images/warehouse 7.jpg.jpeg` |
+| `road-gate.webp` | Entry gate render | client document |
+| `path-group/toll-plaza.webp` | Toll plaza | client document |
+| `amenities/truck-bays.webp` | Lorries at loading bays ("Illustrative"; rights to be confirmed) | client document |
+| `partners/pm-gati-shakti.png` | PM Gati Shakti mark | client document |
+| `path-group/path-logo.png` | PATH logo (to be confirmed) | pathltd.com `path-c-logo-2025.png` |
+
 ## Project renders / aerials (logistics park)
 | File | Size |
 |---|---|

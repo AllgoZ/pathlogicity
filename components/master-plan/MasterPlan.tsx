@@ -94,7 +94,6 @@ export function MasterPlan({ zones }: { zones: Zone[] }) {
           chapter="Explore Path Logicity"
           id="explore-title"
           lines={["Explore the", "*Ecosystem*"]}
-          body="Warehousing, rail, dry port, commercial, yards, roads and green infrastructure — one connected plan. Select a zone to explore it."
         />
         <div className="col-span-4 self-end sm:col-span-8 lg:col-span-4 lg:col-start-9">
           <div className="border-l-[3px] border-yellow-400 pl-5">
@@ -106,7 +105,7 @@ export function MasterPlan({ zones }: { zones: Zone[] }) {
 
       <div className="shell relative mt-12 lg:mt-16">
         {/* Zone chips — the accessible primary control, keyed to the drawing's own legend colours */}
-        <p className="t-label hidden text-steel-700 lg:block">Zones · {zones.length}</p>
+        <p className="t-label hidden text-steel-700 lg:block">{zones.length} Zones</p>
         <ul className="no-scrollbar -mx-[var(--margin)] flex gap-2 overflow-x-auto px-[var(--margin)] pb-1 lg:mx-0 lg:mt-3 lg:flex-wrap lg:overflow-visible lg:px-0">
           {zones.map((z) => {
             const on = active === z.id;
@@ -269,28 +268,15 @@ function ZonePanel({ zone, onClose }: { zone: Zone; onClose: () => void }) {
       <span aria-hidden className="absolute -top-px left-0 h-[2px] w-16 bg-yellow-400" />
       <div className="p-6">
         <div className="flex items-start justify-between">
-          <p className="t-label text-indigo-700">Zone {zone.index}</p>
+          <h3 className="t-m text-ink">
+            <span className="tnum text-indigo-700">{zone.index}</span> · {zone.name}
+          </h3>
           <button type="button" onClick={onClose} aria-label="Close zone details" className="-m-2 p-2 text-steel-500 hover:text-ink">
             <Icon name="x" size={16} />
           </button>
         </div>
-        <h3 className="t-m mt-2 text-ink">{zone.name}</h3>
-        <p className="mt-2 text-[0.9375rem] text-steel-700">{zone.short}</p>
-        {zone.facts.length ? (
-          <ul className="mt-4 space-y-2.5 border-t border-ink/10 pt-4">
-            {zone.facts.map((f) => (
-              <li key={f} className="flex gap-3 text-[0.9375rem] leading-snug text-ink">
-                <span aria-hidden className="mt-[7px] h-1.5 w-1.5 shrink-0 bg-yellow-400" />
-                {f}
-              </li>
-            ))}
-          </ul>
-        ) : null}
-        {zone.pending ? (
-          <p className="mt-4">
-            <ContentSlot>{zone.pending}</ContentSlot>
-          </p>
-        ) : null}
+        <p className="mt-3 text-[0.9375rem] font-bold leading-snug text-ink">{zone.short}</p>
+        <p className="mt-2 text-[0.9375rem] leading-relaxed text-steel-700">{zone.text}</p>
       </div>
       {zone.media.src ? (
         <AssetSlot slot={zone.media.slot} spec={zone.media.spec} ratio="16/7" compact variant={2} label={zone.media.alt} src={zone.media.src} focus="center" sizes="(min-width: 1024px) 30rem, 100vw">

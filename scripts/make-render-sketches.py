@@ -20,10 +20,10 @@ PAPER = np.array([250, 247, 240], dtype=np.float32)
 
 # output name -> source render in public/client
 RENDERS = {
-    "gate": "image-1729245469753.webp",
+    "gate": "road-gate.webp",
     "icd": "image-1729245560924.webp",
-    "aerial": "image-1720613648983.webp",
-    "rail-yard": "rail-yard.webp",
+    "warehouse-7": "warehouse-7-wide.webp",
+    "rail-icd": "rail-icd.webp",
     "warehousing": "image-1729245699855.webp",
     "plan": "image-1731136566206.webp",
 }

@@ -2,7 +2,7 @@
 
 > Living status document. **Update the "Status" and "Change log" sections whenever work lands**
 > (newest first). How the system works is in [`ARCHITECTURE.md`](./ARCHITECTURE.md).
-> **Last updated: 2026-12-23** — round 14, the hub animation, the Business value colours and the new logo are committed and pushed to `main`. See §1 and the change log.
+> **Last updated: 2026-12-25** — round 15 (client document) is implemented and committed on `main`. See the change log and `docs/NEEDS-INPUT-ROUND-15.md`.
 
 ---
 
@@ -18,6 +18,7 @@
 | Client round 5 | **Done and on `main`**: plan in `docs/PLAN-CLIENT-ROUND-5.md`, audit in `docs/AUDIT-CLIENT-ROUND-5.md`. Warehouse 17 photo and the Constra URL are in; still waiting on the Constra figures and collateral links (see §4) |
 | Client round 6 | **Implemented, on `main`** (2026-10-30): section numbers removed (main sections show their name only; sub-sections and item counters show a bullet), PATH Group **not** moved (client: "skip for now"), larger PATH Group images from pathltd.com, site yellow now the map's `#FFCA00`. Plan and what shipped: `docs/PLAN-CLIENT-ROUND-6.md` |
 | Client round 7 | **Implemented, on `main`** (2026-11-04): tab icon, Path Group tab last, darker dropdown text, verticals heading "PATH Group", Renders before it and renamed "Path Logicity, in renders", new Highway Construction and Road Engineering photos, CSR tab (empty), hero cursor fix, 400-acre previews autoplay, 5.2 Mn sq. ft. total warehousing area, authorities = NHLML + Bengaluru MMLP. Plan, questions and image audit: `docs/PLAN-CLIENT-ROUND-7.md` |
+| Round 15 | **Implemented, on `main`** (2026-12-25). Plan: `docs/PLAN-CLIENT-ROUND-15.md`; waiting on the client: `docs/NEEDS-INPUT-ROUND-15.md` (newer than the list in §4, whose item 27 on the METRANS picture is now closed) |
 | Round 14 | **Implemented, on `main`** (2026-12-23). Plan and questions: `docs/PLAN-CLIENT-ROUND-14.md` |
 | Round 13 | **Implemented, on `main`** (2026-12-21, client feedback v5, plus follow-ups). Four items still wait on the client. Plan, results and questions: `docs/PLAN-CLIENT-ROUND-13.md` |
 | Round 12 | **Done** (2026-12-18, client: "hero has so much clutter and the same animation"): the hero is one picture, headline, copy, two actions and a quiet picture indicator; four pictures crossfade with a slow push-in; the opening is an aperture and the text glides in from the left. Hero only. Plan: `docs/PLAN-CLIENT-ROUND-12.md` |
@@ -183,6 +184,7 @@ drop.
 
 | Date | Change |
 |---|---|
+| 2026-12-25 | **Round 15** (`docs/PLAN-CLIENT-ROUND-15.md`, from the client's Word document; open items in `docs/NEEDS-INPUT-ROUND-15.md`): header reordered ("About" is **PATH Group** again, News last, no dropdown notes, Business Value under Logicity Advantage); new hero line and road render; new Scale, MMLP, zone, project status (no more Lorem ipsum), space availability, sustainability, amenity and growth-point copy; Sustainability now sits above Project status; new rail, warehouse, toll and truck pictures; **35 MMLP locations** and the programme logo on the Gati Shakti map; project site + Registered Head Office. The METRANS photograph is removed |
 | 2026-12-23 | **New logo** (`prompts/new images/logo-logicity.png`) in the header and footer: `logo-lockup.png` plus a white-lettering copy; the old mark + text images are replaced. The supplied file is only 217×66 once trimmed |
 | 2026-12-23 | **Business value: orange removed** (client feedback: brand colours, no orange). The light orange on the switches, beat bars, link underline and schematic is now the logo's green (`green-500`); the unused `orange-300` token is gone. Type check and a browser look |
 | 2026-12-23 | **Hub animation redone** (`advantage/HubOpener`): cargo comes in by one link, is handled at the hub and leaves by another, with vehicles on every link and the three steps written out; click-to-aim removed. |

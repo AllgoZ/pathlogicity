@@ -58,7 +58,7 @@ export function Sustainability({ data }: { data: Homepage["sustainability"] }) {
           <RevealLines id="sus-title" lines={data.headline} lineClassNames={["", "[--accent-color:var(--color-green-700)]"]} className="t-l mt-5 text-ink" />
         </div>
         <p className="t-body-l col-span-4 self-end text-steel-700 sm:col-span-8 lg:col-span-3 lg:col-start-10">
-          Infrastructure, efficiency and sustainability — engineered to work together.
+          Engineered to help enterprise tenants meet Scope 3 decarbonization and global ESG mandates through road-to-rail modal shift and green-certified buildings.
         </p>
       </div>
 

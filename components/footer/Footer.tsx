@@ -68,15 +68,21 @@ export function Footer({ navigation, settings }: { navigation: NavItem[]; settin
             {settings.leasingName ? <p>{settings.leasingName}</p> : null}
             <p>{settings.phone ? <a href={telHref(settings.phone)} className="hover:text-paper">{settings.phone}</a> : <ContentSlot tone="dark">Phone</ContentSlot>}</p>
             <p>{settings.email ? <a href={`mailto:${settings.email}`} className="hover:text-paper">{settings.email}</a> : <ContentSlot tone="dark">Email</ContentSlot>}</p>
-            {settings.address ? (
-              <address className="pt-2 not-italic leading-relaxed text-paper/70">
-                {settings.address.map((l) => (
-                  <span key={l} className="block">
-                    {l}
-                  </span>
-                ))}
-              </address>
-            ) : null}
+            {[
+              { label: "Project site", lines: settings.siteAddress },
+              { label: "Registered Head Office", lines: settings.headOffice },
+            ].map((o) =>
+              o.lines ? (
+                <address key={o.label} className="pt-2 not-italic leading-relaxed text-paper/70">
+                  <span className="t-micro block text-paper/60">{o.label}</span>
+                  {o.lines.map((l) => (
+                    <span key={l} className="block">
+                      {l}
+                    </span>
+                  ))}
+                </address>
+              ) : null,
+            )}
           </div>
           <Link
             href="#enquire"
@@ -84,19 +90,6 @@ export function Footer({ navigation, settings }: { navigation: NavItem[]; settin
           >
             Explore Leasing Opportunity <Icon name="arrow-right" size={16} className="arrow-nudge shrink-0" />
           </Link>
-          <div className="mt-6 flex gap-2">
-            {settings.socials.map((s) =>
-              s.href ? (
-                <a key={s.label} href={s.href} aria-label={s.label} target="_blank" rel="noopener noreferrer" className="flex h-10 w-10 items-center justify-center border border-paper/25 transition-colors hover:border-paper hover:bg-paper hover:text-ink">
-                  <Icon name={s.icon} size={16} />
-                </a>
-              ) : (
-                <span key={s.label} role="img" aria-label={`${s.label} (link to be supplied)`} className="slot-annotation flex h-10 w-10 items-center justify-center border border-paper/15 text-paper/40">
-                  <Icon name={s.icon} size={16} />
-                </span>
-              ),
-            )}
-          </div>
         </div>
       </div>
 
@@ -121,6 +114,7 @@ export function Footer({ navigation, settings }: { navigation: NavItem[]; settin
 
       <div className="relative border-t border-paper/15">
         <div className="shell flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
           <p className="t-micro text-paper/60">
             © {new Date().getFullYear()} PATH India Ltd.
             <span className="slot-annotation">
@@ -128,6 +122,20 @@ export function Footer({ navigation, settings }: { navigation: NavItem[]; settin
               · <ContentSlot tone="dark">Privacy</ContentSlot> · <ContentSlot tone="dark">Terms</ContentSlot>
             </span>
           </p>
+          <div className="flex gap-2">
+            {settings.socials.map((s) =>
+              s.href ? (
+                <a key={s.label} href={s.href} aria-label={s.label} target="_blank" rel="noopener noreferrer" className="flex h-10 w-10 items-center justify-center border border-paper/25 transition-colors hover:border-paper hover:bg-paper hover:text-ink">
+                  <Icon name={s.icon} size={16} />
+                </a>
+              ) : (
+                <span key={s.label} role="img" aria-label={`${s.label} (link to be supplied)`} className="slot-annotation flex h-10 w-10 items-center justify-center border border-paper/15 text-paper/40">
+                  <Icon name={s.icon} size={16} />
+                </span>
+              ),
+            )}
+          </div>
+          </div>
           <a href="#main" className="group t-micro flex items-center gap-2 text-paper/75 hover:text-paper">
             Back to top <Icon name="arrow-up" size={14} />
           </a>

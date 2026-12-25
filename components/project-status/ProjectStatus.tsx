@@ -180,14 +180,12 @@ export function ProjectStatus({
                     {x.status === "in-progress" ? <span className="absolute inset-0 rounded-full bg-yellow-400 animate-pulse-soft" /> : null}
                   </span>
                   <div>
-                    <p className={`t-micro ${s.text}`}>{s.label}</p>
-                    <p className={`mt-2 text-[clamp(2.5rem,3.6vw,3.5rem)] font-bold leading-none tracking-[-0.03em] text-indigo-700 transition-opacity duration-500 ${on ? "opacity-100" : "opacity-60"}`} aria-hidden>
-                      {String(i + 1).padStart(2, "0")}
-                    </p>
-                    <div className="mt-4 space-y-2.5">
-                      <p className="t-s text-ink">{x.title ?? <ContentSlot>Milestone — to be supplied</ContentSlot>}</p>
+                    {/* client round 15: three headings only, one where each status begins */}
+                    {milestones[i - 1]?.status !== x.status ? <h3 className={`t-m mb-4 ${s.text}`}>{s.label}</h3> : <p className="sr-only">{s.label}</p>}
+                    <div className="space-y-2.5">
+                      <p className={`t-s transition-colors duration-500 ${on ? "text-indigo-700" : "text-ink"}`}>{x.title ?? <ContentSlot>Milestone — to be supplied</ContentSlot>}</p>
+                      {x.text ? <p className="text-[0.9375rem] leading-relaxed text-steel-700">{x.text}</p> : null}
                       <p className="flex flex-wrap gap-3">
-                        {x.phase ? <span className="t-micro text-steel-700">{x.phase}</span> : <ContentSlot>Phase</ContentSlot>}
                         {x.date ? <span className="t-micro text-indigo-700">{x.date}</span> : <ContentSlot>Date — CMS</ContentSlot>}
                       </p>
                     </div>

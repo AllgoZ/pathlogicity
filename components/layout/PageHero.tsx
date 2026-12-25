@@ -8,11 +8,11 @@ import { Reveal } from "@/components/ui/Reveal";
  * Page header for the inner pages: the one `h1`, a short intro and an "On this page" list.
  * Pages wrap their body in `<div data-inner>` so the homepage chapter numbers are hidden.
  */
-export function PageHero({ kicker, lines, intro, links }: { kicker: string; lines: string[]; intro: ReactNode; links?: NavChild[] }) {
+export function PageHero({ kicker, lines, intro, links, wide = false }: { kicker: string; lines: string[]; intro: ReactNode; links?: NavChild[]; wide?: boolean }) {
   return (
     <section data-stage="discover" aria-labelledby="page-title" className="relative overflow-hidden bg-stone pb-16 pt-[calc(88px+56px)] lg:pb-24 lg:pt-[calc(88px+96px)]">
       <div className="shell grid-12 gap-y-10">
-        <div className="col-span-4 sm:col-span-8 lg:col-span-7">
+        <div className={`col-span-4 sm:col-span-8 ${wide ? "lg:col-span-12" : "lg:col-span-7"}`}>
           <p className="t-label flex items-center gap-2 text-steel-700">
             <Link href="/" className="transition-colors hover:text-indigo-700">
               Path Logicity

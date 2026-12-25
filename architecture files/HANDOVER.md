@@ -185,6 +185,7 @@ drop.
 
 | Date | Change |
 |---|---|
+| 2026-12-25 | **Google Earth picture** of Dobbaspet is the Scale section's location picture (needs a re-export with Google's credit line) |
 | 2026-12-25 | **Handover for new chats:** root `HANDOVER.md` added; out-of-date lines in this file corrected |
 | 2026-12-25 | **Round 15 follow-up:** the PM Gati Shakti map again draws a line with a travelling dot from Dobbaspet to the named location (`GatiShaktiMap`) |
 | 2026-12-25 | **Round 15** (`docs/PLAN-CLIENT-ROUND-15.md`, from the client's Word document; open items in `docs/NEEDS-INPUT-ROUND-15.md`): header reordered ("About" is **PATH Group** again, News last, no dropdown notes, Business Value under Logicity Advantage); new hero line and road render; new Scale, MMLP, zone, project status (no more Lorem ipsum), space availability, sustainability, amenity and growth-point copy; Sustainability now sits above Project status; new rail, warehouse, toll and truck pictures; **35 MMLP locations** and the programme logo on the Gati Shakti map; project site + Registered Head Office. The METRANS photograph is removed |

@@ -38,7 +38,9 @@ The full list is in `docs/NEEDS-INPUT-ROUND-15.md`. The ones that matter most:
 - **Enquiry destination.** Without `ENQUIRY_WEBHOOK_URL` the live form cannot deliver.
 - **To confirm before publishing:** GRIHA against IGBC Platinum, the "real-time" inventory wording, rights to the new
   rail picture, the hospital advert visible in the toll picture, the PATH logo (taken from pathltd.com).
-- **To be supplied:** Google Earth picture or site pin, warehouse technical specifications, brochure PDF, Privacy and
+- **Location picture:** the Google Earth view is in the Scale section, but its Google credit line was cropped off.
+  Ask for a re-export with the credit before publishing.
+- **To be supplied:** project site pin, warehouse technical specifications, brochure PDF, Privacy and
   Terms text, YouTube link, transit hours, a new ATM picture, the sixth growth point.
 
 ## Not checked

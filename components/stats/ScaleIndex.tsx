@@ -11,7 +11,7 @@ import { Icon } from "@/components/ui/Icon";
 import { Route } from "@/components/ui/Route";
 import { RevealLines } from "@/components/ui/Reveal";
 
-/** "Illustrative" on a preview that is not a picture of the site */
+/** A preview's corner note: "Illustrative" where it is not a picture of the site, or the picture's source */
 function PreviewNote({ children }: { children: string }) {
   return <span className="t-micro absolute bottom-2 right-2 rounded-full bg-paper/90 px-2.5 py-0.5 text-steel-700">{children}</span>;
 }

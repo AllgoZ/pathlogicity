@@ -55,6 +55,13 @@ dotted line. The caption says the yellow lines illustrate reach and are not plan
 (was 1.6 s). Reduced motion: a still line for a picked location only. Checked in Chromium at 1900, 390 and 1440 (reduced
 motion), with a type check; no new production build or Lighthouse run.
 
+## Follow-up (2026-12-25): Google Earth location picture
+
+Supplied by the user (`reference/images/dobbaspet .png`, 575×535) and now the Scale section's "Strategic Location"
+picture (`public/client/location-dobbaspet.webp`), with a "Google Earth" note. Open: the file has no Google credit
+line, which Google requires on its imagery, and its pin and outline mark Dobbaspet town, not the project site. The §07
+connectivity map is unchanged.
+
 ## 4. Also changed while doing it
 
 - The METRANS photograph (`rail-yard.webp`, unknown rights) and its drawing are removed: nothing uses them now.

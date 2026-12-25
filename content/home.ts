@@ -113,7 +113,7 @@ export const scale = {
   metric: { prefix: "~", value: 400, unit: "Acres", label: "" } satisfies MetricData,
   result: ["Integrated", "Logistics", "Ecosystem"],
   nodes: [
-    { id: "location", icon: "crosshair", label: "Strategic Location", text: "Dobbaspet, Bengaluru · Direct NH-648 (STRR) frontage", image: "/client/345.webp" },
+    { id: "location", icon: "crosshair", label: "Strategic Location", text: "Dobbaspet, Bengaluru · Direct NH-648 (STRR) frontage", image: "/client/location-dobbaspet.webp", imageNote: "Google Earth" },
     { id: "connectivity", icon: "network", label: "Multimodal Connectivity", text: "Road · 6 Rail Sidings · Airport · Twin Ports", image: "/client/connectivity-ports.webp", imageNote: "Illustrative" },
     { id: "ecosystem", icon: "warehouse", label: "Integrated Ecosystem", text: "Grade-A Warehousing · ICD · Cold Chain · Commercial", image: "/client/ecosystem-park.webp", imageNote: "Illustrative" },
     { id: "legacy", icon: "legacy", label: "Legacy", text: "Three decades of PATH Group infrastructure execution", image: "/client/legacy-path.webp", imageFit: "contain" },

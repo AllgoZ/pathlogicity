@@ -4,9 +4,10 @@ Open items from the document "PATH LOGICITY WEBSITE" (25 December 2026). Everyth
 
 ## A. Not done yet: please send these
 
+
 | # | Your request | What we need from you | On the site now |
 |---|---|---|---|
-| 1 | Location picture as a Google Earth image | The Google Earth image (with its Google credit left visible), or the exact site pin so we can make one | The earlier location map |
+| 1 | Location picture as a Google Earth image | Received and in use. Please send the same view exported with Google's credit line left on it (it has been cropped off), ideally larger and with the project site marked | Your picture of Dobbaspet, labelled "Google Earth" |
 | 2 | Grade-A technical specifications block | Real values: clear height, floor load (MT/sq. m), floor flatness (FM2 or other), dock-to-area ratio, fire sprinklers (ESFR or other), power backup | No block. We have not used the "12m+" example as a figure |
 | 3 | Download Park Brochure / Spec Sheet | The PDF | The button is ready and stays hidden until the file is added |
 | 4 | Privacy Policy and Terms of Use in the footer | The approved text of both pages | No links |

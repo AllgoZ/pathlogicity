@@ -115,3 +115,5 @@ is unused.
 `hero.scenes` in `content/home.ts` reuses files listed above: `hero-v4.webp` (the hub), `image-1729245469753.webp` (Road,
 tagged "Render"), `image-1729245560924.webp` (Rail, "Render") and `main.webp` (Air and Ports, "Illustrative image"; two crops
 of one composite, because no airport or port photograph has been supplied).
+
+`location-dobbaspet.webp`: Google Earth view of Dobbaspet supplied by the user on 2026-12-25 (`reference/images/dobbaspet .png`), used in the Scale section. Google requires its credit line on the imagery; the supplied file has none, so ask for a re-export.

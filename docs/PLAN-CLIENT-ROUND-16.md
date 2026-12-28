@@ -50,3 +50,9 @@
 Type check and production build. Chromium at 1440 (with and without motion), 390 and 320 on `/`, `/path-group`,
 `/logicity-advantage` and `/sustainability`: no console errors, no sideways overflow, no placeholder text with
 `?annotations=on` on the changed areas. **Not checked:** Lighthouse, Firefox, Safari, a physical phone.
+
+## Follow-up (2026-12-28): ATM picture
+
+The ATM & Essential Services card uses the picture supplied by the user (`docs/images.jfif`), cropped square as
+`public/client/amenities/atm-keypad.webp`; `atm-services.webp` is removed. It is small (385 px) and its source and
+permission are not confirmed.

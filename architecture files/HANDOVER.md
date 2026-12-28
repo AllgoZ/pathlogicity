@@ -131,7 +131,7 @@ drop.
 | 24 | **Round 10**: is there a separate render for "Solar roofs, green belts" (it was the same file as "Grade-A warehousing", so they are one stop now)? News, media-coverage, events and CSR items with date, source and link: the story deck has only three project updates | `renders`, `news` in `content/home.ts` |
 | 17 | ~~Footer address~~ — **closed in round 15**: project site and Registered Head Office are both shown | `settings.headOffice`, `settings.siteAddress` |
 | 26 | **Round 13**: whether Project status is where the Warehouse 7 picture was meant to go; which Rail Terminal / Warehouse section becomes its own page, and its content; which sections need more text; the Logicity 360 link or content; whether `masterplan.png` is the "latest map"; approval of the India boundary; the renders' "additional components" | `docs/PLAN-CLIENT-ROUND-13.md` §3 |
-| 28 | **Round 15**: warehouse technical specifications, brochure PDF, Privacy and Terms text, YouTube link, project site pin, transit hours, ATM picture, sixth growth point; GRIHA or IGBC; the "real-time" wording; picture rights; a Google Earth export with Google's credit line | `docs/NEEDS-INPUT-ROUND-15.md` |
+| 28 | **Round 15**: warehouse technical specifications, brochure PDF, Privacy and Terms text, YouTube link, project site pin, transit hours, ATM picture rights, sixth growth point; GRIHA or IGBC; the "real-time" wording; picture rights; a Google Earth export with Google's credit line | `docs/NEEDS-INPUT-ROUND-15.md` |
 | 27 | ~~METRANS rail photograph~~ — **removed in round 15**. The new picture (`rail-icd.webp`) still needs its source and permission confirmed | `renders` in `content/home.ts`; `public/client/MANIFEST.md` |
 | 25 | **Round 11 / 12**: is there a real aerial or drone film for the hero, and an airport or port picture for "Air and ports" (it is one composite, `main.webp`)? | `hero.scenes`, `hero.video.src` |
 
@@ -187,6 +187,7 @@ drop.
 
 | Date | Change |
 |---|---|
+| 2026-12-28 | **ATM picture replaced** with the one supplied by the user (`amenities/atm-keypad.webp`, 385 px square). Source and permission not confirmed |
 | 2026-12-28 | **Round 16 (nine-point list):** About PATH removed; specification lists on four zone cards; "Coming soon" and the CMS placeholders removed; separate brochure and datasheet links (hidden until the PDFs exist). Type check, build and Chromium at 1440 / 390 / 320. `docs/PLAN-CLIENT-ROUND-16.md` |
 | 2026-12-25 | **Docs checked against the code:** ARCHITECTURE section order, directory list, motion catalogue and asset notes corrected; closed items in this file updated |
 | 2026-12-25 | **Google Earth picture** of Dobbaspet is the Scale section's location picture (needs a re-export with Google's credit line) |

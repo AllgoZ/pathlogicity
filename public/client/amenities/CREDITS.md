@@ -16,7 +16,7 @@ from 2026-10-16; the others were replaced or added on 2026-12-23.
 | `dispensary.webp` | Pharmacist at dispensary shelves | Public domain (U.S. Department of Agriculture) | Wikimedia Commons — https://commons.wikimedia.org/wiki/File:20180316-OC-PJK-3459_TONED.jpg |
 | `ev-charging.webp` | Electric cars at charging points | CC0 1.0 | rawpixel — https://www.rawpixel.com/image/6020562/photo-image-public-domain-space-free |
 | `fuel-station.webp` | Fuel pump nozzles | CC0 1.0 | rawpixel — https://www.rawpixel.com/image/6037353/photo-image-public-domain-free |
-| `atm-services.webp` | Cash machine keypad | CC0 1.0 | rawpixel — https://www.rawpixel.com/image/5912776/free-atm-keypad-public-domain-cc0-photo |
+| `atm-keypad.webp` | Hand on a cash machine keypad | **Not confirmed** | Supplied by the user on 2026-12-28 (`docs/images.jfif`, 385×519, cropped square). Confirm the source and permission before publishing |
 | `vehicle-repair.webp` | Mechanic under a lifted vehicle | **CC BY 2.0 — attribution required** | "Car mechanic worker repairing suspension of lifted automobile at auto repair garage shop" by **Shixart1985**, Wikimedia Commons — https://commons.wikimedia.org/w/index.php?curid=194512646 · https://creativecommons.org/licenses/by/2.0 |
 
 Since round 13 `vehicle-repair.webp` is not used (the client's list no longer has that amenity); it keeps its licence if it is

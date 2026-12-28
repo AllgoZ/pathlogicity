@@ -14,7 +14,7 @@ Open items from the document "PATH LOGICITY WEBSITE" (25 December 2026). Everyth
 | 5 | YouTube icon in the footer | The channel link | LinkedIn and Instagram only |
 | 6 | Map pin for the project site | The exact map pin or coordinates | The address, without a pin |
 | 7 | Transit hours beside the kilometres (your suggestion) | Approximate hours for each route | Distances only |
-| 8 | New picture for ATM and Essential Services | The picture. The document shows the current screen but no replacement | The earlier picture |
+| 8 | New picture for ATM and Essential Services | Received 28 December. Please confirm its source and our permission to use it, and send a larger file if there is one | Your picture, labelled "Illustrative" |
 | 9 | Six growth points | The sixth point. The document lists five | Five points |
 | 10 | Cargo workflows on "One Hub. Every Route." (your suggestion) | Two or three more real examples like "Import via Chennai Port → Bonded ICD → NH-48 distribution" | Your one example; the other journeys show their start and end |
 | 11 | "The MMLP Concept: no details, to be checked" | Tell us what details you expected there | Your new paragraph, and the existing "Explore the advantage" link |

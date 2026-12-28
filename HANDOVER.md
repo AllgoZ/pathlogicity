@@ -1,6 +1,6 @@
 # Start here: handover for a new chat
 
-**As of 2026-12-25.** A short note on where the work stopped. The long-running status and change log are in
+**As of 2026-12-28.** A short note on where the work stopped. The long-running status and change log are in
 [`architecture files/HANDOVER.md`](./architecture%20files/HANDOVER.md).
 
 ## Read in this order
@@ -13,13 +13,18 @@
 
 ## Where things stand
 
-- `main` is pushed to `origin`. This note was written on top of `d23baf7`. Check `git log` and `git status`.
+- `main` is pushed to `origin`. This note was last updated on top of `ddc61a8`. Check `git log` and `git status`.
 - **Client round 15** (the client's Word document) is done, committed and pushed (`b360a39`).
 - **Follow-up** (`d23baf7`): the PM Gati Shakti map draws a line with a travelling dot from Dobbaspet to the named
   location again. Round 15 had removed it by mistake.
-- **Next.js is 16.5.3** (upgraded in `a3ccf7b`). A production build on `d23baf7` passed with no security warning.
+- **Follow-up** (`ddc61a8`): the user's Google Earth view of Dobbaspet is the Scale section's location picture.
+- **Round 16** (a nine-point list, 2026-12-28) is done as far as the material allows and is on `main`: see
+  [`docs/PLAN-CLIENT-ROUND-16.md`](./docs/PLAN-CLIENT-ROUND-16.md) and
+  [`docs/STATUS-CHECK-2026-12-28.md`](./docs/STATUS-CHECK-2026-12-28.md). Confirm with the client that the whole About
+  PATH section was meant to go.
+- **Next.js is 16.5.3** (upgraded in `a3ccf7b`). A production build on `ddc61a8` passed with no security warning.
 - **Uncommitted:** only a block in `AGENTS.md` about Next.js upgrade reminders, left out of the commits on purpose
-  (`next dev` adds it).
+  (`next dev` adds it). `docs/Path_Website.docx` is an untracked copy of `reference/Path_Website.docx`.
 - **No task is in progress.** The next step depends on new feedback or on the client's material.
 
 ## What round 15 changed

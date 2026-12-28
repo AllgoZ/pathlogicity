@@ -14,7 +14,8 @@ export function EnquireBlock({ content, settings }: { content: Content; settings
     { icon: "phone", label: "Call us", value: settings.phone ?? undefined, href: settings.phone ? telHref(settings.phone) : null },
     { icon: "mail", label: "Email", value: settings.email ?? undefined, href: settings.email ? `mailto:${settings.email}` : null },
     { icon: "whatsapp", label: "WhatsApp", href: settings.whatsapp ? `https://wa.me/${settings.whatsapp}` : null },
-    { icon: "download", label: "Download Park Brochure / Spec Sheet", href: settings.brochureUrl },
+    { icon: "download", label: "Download Park Brochure", href: settings.brochureUrl },
+    { icon: "download", label: "Download Infrastructure Datasheet", href: settings.datasheetUrl },
   ];
 
   return (

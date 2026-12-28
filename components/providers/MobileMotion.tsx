@@ -64,17 +64,6 @@ const SCRUBS: Scrub[] = [
       el.style.translate = `${(f * 8).toFixed(1)}px 0`;
     },
   },
-  // §05 — the About quote fills from grey to ink as it is read down the screen
-  {
-    sel: "#path-group #about blockquote",
-    apply: (el, _p, r, vh) => {
-      const q = clamp01((vh * 0.85 - r.top) / (r.height + vh * 0.35)) * 100;
-      el.style.backgroundImage = `linear-gradient(to bottom, var(--color-ink) ${(q - 6).toFixed(1)}%, rgb(100 102 120 / 0.38) ${(q + 4).toFixed(1)}%)`;
-      el.style.backgroundClip = "text";
-      el.style.setProperty("-webkit-background-clip", "text");
-      el.style.color = "transparent";
-    },
-  },
 ];
 const SCRUB_PROPS = ["scale", "translate", "transform-origin", "background-image", "background-clip", "-webkit-background-clip", "color"];
 

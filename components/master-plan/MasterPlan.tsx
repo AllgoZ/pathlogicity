@@ -277,6 +277,16 @@ function ZonePanel({ zone, onClose }: { zone: Zone; onClose: () => void }) {
         </div>
         <p className="mt-3 text-[0.9375rem] font-bold leading-snug text-ink">{zone.short}</p>
         <p className="mt-2 text-[0.9375rem] leading-relaxed text-steel-700">{zone.text}</p>
+        {zone.specs ? (
+          <dl className="mt-4 border-t border-ink/10">
+            {zone.specs.map((s) => (
+              <div key={s.label} className="flex items-baseline justify-between gap-4 border-b border-ink/10 py-2">
+                <dt className="t-micro shrink-0 text-steel-500">{s.label}</dt>
+                <dd className="text-right text-sm font-semibold text-ink">{s.value}</dd>
+              </div>
+            ))}
+          </dl>
+        ) : null}
       </div>
       {zone.media.src ? (
         <AssetSlot slot={zone.media.slot} spec={zone.media.spec} ratio="16/7" compact variant={2} label={zone.media.alt} src={zone.media.src} focus="center" sizes="(min-width: 1024px) 30rem, 100vw">

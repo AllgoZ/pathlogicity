@@ -35,6 +35,7 @@ export const settings: SiteSettings = {
   whatsapp: null,
   email: "mmlp.blr@pathltd.com",
   brochureUrl: null,
+  datasheetUrl: null,
   coordinates: null,
   headOffice: ["76, Mall Road, Mhow, Dr. Ambedkar Nagar", "Indore (M.P.) – 453441, India"],
   // client round 15
@@ -127,6 +128,11 @@ export const zones: Zone[] = [
     name: "Warehousing",
     short: "Grade-A space engineered for scale.",
     text: "~5.2 Mn sq. ft. of high-bay warehousing across Built-to-Suit (BTS), multi-user, and temperature-controlled cold storage models—built for FMCG, automotive, pharma, and e-commerce fulfillment.",
+    specs: [
+      { label: "Warehousing area", value: "~5.2 Mn sq. ft." },
+      { label: "Models", value: "Built-to-Suit, multi-user, cold storage" },
+      { label: "Built for", value: "FMCG, automotive, pharma, e-commerce" },
+    ],
     media: { slot: "Warehousing", spec: "Site photograph · 3:2", src: "/client/warehouse-7-wide.webp", alt: "Warehouse 7, with yellow, green and blue wall panels, ringed by an access road and trees", credit: "Warehouse 7" },
   },
   {
@@ -135,6 +141,12 @@ export const zones: Zone[] = [
     name: "Rail Terminal",
     short: "Direct tracks into the heart of the park.",
     text: "A ~40-acre internal rail terminal featuring 6 dedicated sidings linked to the Bengaluru–Hubballi–Mumbai trunk line (3.5 km from Dodbele Station), enabling seamless road-to-rail freight shift.",
+    specs: [
+      { label: "Terminal area", value: "~40 acres" },
+      { label: "Rail sidings", value: "6" },
+      { label: "Trunk line", value: "Bengaluru–Hubballi–Mumbai" },
+      { label: "Dodbele Station", value: "3.5 km" },
+    ],
     media: { slot: "Rail Terminal", spec: "Site photograph · 3:2", src: "/client/rail-icd.webp", alt: "Illustrative picture of a rail terminal: a freight train beside stacked containers and warehouses", credit: "Illustrative" },
   },
   {
@@ -143,6 +155,10 @@ export const zones: Zone[] = [
     name: "Dry Port / ICD",
     short: "Port-level customs clearance, inland.",
     text: "~0.78 Mn sq. ft. of customs-bonded warehousing and an on-site Inland Container Depot (ICD) with EXIM clearance desks—eliminating port-gate delays and container demurrage.",
+    specs: [
+      { label: "Customs-bonded warehousing", value: "~0.78 Mn sq. ft." },
+      { label: "On site", value: "Inland Container Depot, EXIM clearance desks" },
+    ],
     media: { slot: "Dry Port / ICD", spec: "Site photograph · 3:2", src: "/client/image-1729245560924.webp", alt: "Inland Container Depot at Path Logicity" },
   },
   {
@@ -151,6 +167,10 @@ export const zones: Zone[] = [
     name: "Commercial",
     short: "Where business meets operations.",
     text: "~1.76 Mn sq. ft. of Grade-A office spaces, retail outlets, and administrative hubs so tenants can house corporate teams, customs brokers, and logistics planners on the same campus.",
+    specs: [
+      { label: "Commercial space", value: "~1.76 Mn sq. ft." },
+      { label: "Uses", value: "Grade-A offices, retail, administrative hubs" },
+    ],
     media: { slot: "Commercial", spec: "Render or photograph · 3:2", src: "/client/zone-commercial.webp", alt: "Illustrative photograph of a modern glass office building", credit: "Illustrative" },
   },
   {

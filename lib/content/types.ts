@@ -116,6 +116,8 @@ export interface Zone {
   /** the drawer's sub-line and description (client round 15) */
   short: string;
   text: string;
+  /** key facts listed under the description; only for zones the client gave figures or uses for */
+  specs?: { label: string; value: string }[];
   media: MediaAsset;
 }
 
@@ -174,6 +176,8 @@ export interface SiteSettings {
   whatsapp: string | null;
   email: string | null;
   brochureUrl: string | null;
+  /** the infrastructure datasheet, a PDF of its own beside the brochure */
+  datasheetUrl: string | null;
   /** Only rendered when verified — never fabricated */
   coordinates: { lat: number; lng: number } | null;
   /** Registered head office and project site, as given by the client */

@@ -6,7 +6,7 @@ Deeper docs (keep them current when work lands):
 - [`HANDOVER.md`](./HANDOVER.md): **start here in a new chat**: where the work stopped and what is waiting.
 - [`architecture files/ARCHITECTURE.md`](./architecture%20files/ARCHITECTURE.md): how the system works (stack, directories, tokens, motion catalogue M1–M36, section order).
 - [`architecture files/HANDOVER.md`](./architecture%20files/HANDOVER.md): status, where to change things, items waiting on the client, change log (newest first).
-- `docs/PLAN-CLIENT-ROUND-N.md`: the latest feedback and what changed (round 15 is the newest: `PLAN-CLIENT-ROUND-15.md`, open items in `NEEDS-INPUT-ROUND-15.md`; round 14 is in `PLAN-CLIENT-ROUND-14.md`; round 13 and its follow-ups are in `PLAN-CLIENT-ROUND-13.md`). `prompts/clientv*.md` hold the raw client feedback.
+- `docs/PLAN-CLIENT-ROUND-N.md`: the latest feedback and what changed (round 16 is the newest: `PLAN-CLIENT-ROUND-16.md`; round 15 is in `PLAN-CLIENT-ROUND-15.md`, open items in `NEEDS-INPUT-ROUND-15.md`; round 14 is in `PLAN-CLIENT-ROUND-14.md`; round 13 and its follow-ups are in `PLAN-CLIENT-ROUND-13.md`). `prompts/clientv*.md` hold the raw client feedback.
 
 ## What this is
 

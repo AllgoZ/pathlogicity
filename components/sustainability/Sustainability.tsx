@@ -6,7 +6,6 @@ import type { Homepage } from "@/lib/content";
 import { gsap, MQ } from "@/lib/motion/gsap";
 import { useMotion } from "@/lib/motion/hooks";
 import { AssetSlot } from "@/components/ui/AssetSlot";
-import { ContentSlot } from "@/components/ui/ContentSlot";
 import { Icon } from "@/components/ui/Icon";
 import { Metric } from "@/components/ui/Metric";
 import { Flow } from "@/components/ui/Flow";
@@ -142,7 +141,7 @@ export function Sustainability({ data }: { data: Homepage["sustainability"] }) {
                 <span aria-hidden className="t-micro pt-1 text-green-700">•</span>
                 <div className="flex-1">
                   <p className="t-label text-ink">{it.name}</p>
-                  <p className="mt-1.5">{it.text ? <span className="text-sm text-steel-700">{it.text}</span> : <ContentSlot tone="light">Verified detail to be supplied</ContentSlot>}</p>
+                  {it.text ? <p className="mt-1.5 text-sm text-steel-700">{it.text}</p> : null}
                 </div>
                 <Icon name={it.icon} size={20} draw className="mt-0.5 text-ink/40 transition-colors group-hover:text-green-700 group-data-[lit=true]:text-green-700 group-data-[lit=true]:[&_*]:[animation:draw_.9s_var(--ease-out-expo)_both]" />
               </li>

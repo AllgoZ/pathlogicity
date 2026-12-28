@@ -82,13 +82,15 @@ export function ProjectStatus({
           body="Milestones from approval to operations, with on-site progress captured through Constra construction monitoring."
         />
         <div className="col-span-4 flex flex-col justify-end gap-6 sm:col-span-8 lg:col-span-4">
-          <p className={`t-micro flex flex-wrap items-center gap-x-3 gap-y-2 text-steel-700 ${lastUpdated ? "" : "slot-annotation"}`}>
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inset-0 rounded-full bg-green-500 animate-pulse-soft" />
-              <span className="relative h-2 w-2 rounded-full bg-green-500" />
-            </span>
-            Last updated · {lastUpdated ?? <ContentSlot>CMS date</ContentSlot>}
-          </p>
+          {lastUpdated ? (
+            <p className="t-micro flex flex-wrap items-center gap-x-3 gap-y-2 text-steel-700">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inset-0 rounded-full bg-green-500 animate-pulse-soft" />
+                <span className="relative h-2 w-2 rounded-full bg-green-500" />
+              </span>
+              Last updated · {lastUpdated}
+            </p>
+          ) : null}
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {(Object.keys(STATUS) as MilestoneStatus[]).map((s) => (
               <li key={s} className={`t-micro flex items-center gap-2 ${STATUS[s].text}`}>
@@ -185,9 +187,7 @@ export function ProjectStatus({
                     <div className="space-y-2.5">
                       <p className={`t-s transition-colors duration-500 ${on ? "text-indigo-700" : "text-ink"}`}>{x.title ?? <ContentSlot>Milestone — to be supplied</ContentSlot>}</p>
                       {x.text ? <p className="text-[0.9375rem] leading-relaxed text-steel-700">{x.text}</p> : null}
-                      <p className="flex flex-wrap gap-3">
-                        {x.date ? <span className="t-micro text-indigo-700">{x.date}</span> : <ContentSlot>Date — CMS</ContentSlot>}
-                      </p>
+                      {x.date ? <p className="t-micro text-indigo-700">{x.date}</p> : null}
                     </div>
                   </div>
                 </li>

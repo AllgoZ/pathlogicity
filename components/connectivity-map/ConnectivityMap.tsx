@@ -437,11 +437,13 @@ function Callout({ x, y, side, title, meta }: { x: number; y: number; side: "lef
   );
 }
 
+/** A fact that has not been supplied is left out altogether. */
 function Row({ k, v }: { k: string; v: string | null }) {
+  if (!v) return null;
   return (
     <div>
       <dt className="t-micro text-steel-500">{k}</dt>
-      <dd className={`mt-1 text-[0.875rem] ${v ? "font-semibold capitalize text-ink" : "t-micro text-steel-500"}`}>{v ?? "Coming soon"}</dd>
+      <dd className="mt-1 text-[0.875rem] font-semibold capitalize text-ink">{v}</dd>
     </div>
   );
 }

@@ -1,6 +1,5 @@
 import type { ConstraLink, Leasing, SpaceStatus } from "@/lib/content/types";
 import { ArrowLink } from "@/components/ui/Button";
-import { ContentSlot } from "@/components/ui/ContentSlot";
 import { Icon } from "@/components/ui/Icon";
 import { Metric } from "@/components/ui/Metric";
 import { Flow } from "@/components/ui/Flow";
@@ -18,14 +17,13 @@ const sqft = (n: number | null) => (n === null ? "—" : n.toLocaleString("en-IN
  * §04.1 — Space availability, linked with Constra (client round 5: "link the leased and available space
  * details with Constra … and any other relevant collaterals"). Every figure and link comes from content and
  * stays empty until the client supplies it: with no figures visitors see an enquiry card, never a made-up
- * number, and the review view (?annotations=on) lists exactly what is missing.
+ * number, and nothing is shown in place of a missing date or link.
  */
 export function SpaceAvailability({ leasing, constra }: { leasing: Leasing; constra: { url: string | null; links: ConstraLink[] } }) {
   const { totalSqFt, leasedSqFt, availableSqFt, units } = leasing;
   const hasFigures = totalSqFt !== null && leasedSqFt !== null && availableSqFt !== null;
   const leasedShare = hasFigures && totalSqFt > 0 ? Math.round((leasedSqFt / totalSqFt) * 100) : 0;
   const links = constra.links.filter((l) => l.href);
-  const missing = constra.links.filter((l) => !l.href);
 
   return (
     <div id="availability" aria-labelledby="availability-title" className="shell mt-24 lg:mt-32">
@@ -39,7 +37,7 @@ export function SpaceAvailability({ leasing, constra }: { leasing: Leasing; cons
           </h3>
         </div>
         <div className="col-span-4 flex flex-col items-start gap-3 sm:col-span-8 lg:col-span-4 lg:col-start-9 lg:items-end">
-          <p className={`t-micro text-steel-700 ${leasing.updatedAt ? "" : "slot-annotation"}`}>Last updated · {leasing.updatedAt ?? <ContentSlot>Constra sync date</ContentSlot>}</p>
+          {leasing.updatedAt ? <p className="t-micro text-steel-700">Last updated · {leasing.updatedAt}</p> : null}
           {constra.url ? (
             <a
               href={constra.url}
@@ -53,9 +51,7 @@ export function SpaceAvailability({ leasing, constra }: { leasing: Leasing; cons
               </span>
               <Icon name="arrow-right" size={18} className="arrow-nudge" />
             </a>
-          ) : (
-            <ContentSlot>Constra project URL</ContentSlot>
-          )}
+          ) : null}
         </div>
       </div>
 
@@ -110,9 +106,6 @@ export function SpaceAvailability({ leasing, constra }: { leasing: Leasing; cons
               <p className="mt-3 max-w-[56ch] text-[1rem] leading-relaxed text-steel-700">
                 Share your space requirement and timeline—our leasing desk will send a tailored availability map and layout proposal.
               </p>
-              <p className="mt-3">
-                <ContentSlot>Leased / available / total sq. ft. and the unit list, from Constra</ContentSlot>
-              </p>
             </div>
             <div className="col-span-4 sm:col-span-8 lg:col-span-4 lg:justify-self-end">
               <ArrowLink href="#enquire">Enquire about available space</ArrowLink>
@@ -157,11 +150,6 @@ export function SpaceAvailability({ leasing, constra }: { leasing: Leasing; cons
           ))}
         </Reveal>
         </Flow>
-      ) : null}
-      {missing.length ? (
-        <p className="mt-6">
-          <ContentSlot>{`Constra links to supply: ${missing.map((l) => l.label).join(" · ")}`}</ContentSlot>
-        </p>
       ) : null}
     </div>
   );

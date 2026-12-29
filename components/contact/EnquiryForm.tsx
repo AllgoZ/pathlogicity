@@ -191,7 +191,11 @@ export function EnquiryForm({ industries, contact }: { industries: string[]; con
           </span>
           <span className="text-sm leading-relaxed text-steel-700">
             I agree to be contacted by the Path Logicity leasing team about this enquiry.{" "}
-            <span className="slot-annotation t-micro text-steel-500">[ Privacy notice link & consent wording — client legal ]</span>
+            {/* a new tab, so a half-filled form is not lost */}
+            <a href="/privacy-policy" target="_blank" rel="noopener" className="font-semibold text-indigo-700 underline underline-offset-2">
+              Privacy Policy
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
           </span>
         </label>
         {errors.consent ? <ErrorText id={errId("consent")}>{errors.consent}</ErrorText> : null}

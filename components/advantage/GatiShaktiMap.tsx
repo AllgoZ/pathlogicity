@@ -166,7 +166,7 @@ export function GatiShaktiMap({ destinations, mmlps }: { destinations: Destinati
           {LINKS.map((l) => (
             <span key={l.id} aria-hidden className={`pointer-events-none absolute z-10 block w-max rounded-[3px] bg-paper/95 px-2 py-1 text-[0.625rem] font-bold leading-tight text-ink shadow-sm sm:text-[0.75rem] ${SIDE_CLASS[l.side]}`} style={{ left: pct(l.x, W), top: pct(l.y, H) }}>
               {l.name}
-              {km(l.id) ? <span className="tnum block text-indigo-700">{km(l.id)} km</span> : null}
+              {km(l.id) ? <span className="tnum block text-indigo-700">~{km(l.id)} km</span> : null}
             </span>
           ))}
 

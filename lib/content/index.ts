@@ -33,5 +33,6 @@ export const getHomepage = () => ({
 
 export const getEnquiry = () => home.enquiry;
 export const getBlogs = () => home.blogs;
+export const getPrivacy = () => home.privacy;
 
 export type Homepage = ReturnType<typeof getHomepage>;

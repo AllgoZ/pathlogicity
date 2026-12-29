@@ -23,6 +23,19 @@ import { progressStyle, useAutoplay } from "@/lib/motion/useAutoplay";
  */
 const DWELL = 4800;
 
+/**
+ * The whole picture, never cropped (the client found them over-zoomed): the frames here are squarer or wider than most of
+ * the pictures, so a soft, blurred copy of the same picture fills what is left over.
+ */
+function WholePicture({ src, alt, sizes }: { src: string; alt: string; sizes: string }) {
+  return (
+    <>
+      <Image src={src} alt="" fill sizes="120px" className="scale-125 object-cover blur-2xl brightness-[0.6]" />
+      <Image src={src} alt={alt} fill sizes={sizes} className="img-grade object-contain" />
+    </>
+  );
+}
+
 /** The verticals as a section of its own (homepage: after the renders). Client round 7: its heading reads "PATH Group". */
 export function PathLegacy({ items }: { items: Vertical[] }) {
   return (
@@ -122,18 +135,12 @@ export function PathVerticals({ items }: { items: Vertical[] }) {
                   </h3>
 
                   <div id={`vertical-panel-${v.id}`} role="region" aria-labelledby={`vertical-${v.id}`} className="v-panel" inert={mounted && !open}>
-                    <div className="v-panel-in">
-                      <div className="relative aspect-[16/10] overflow-hidden rounded-[2px] lg:absolute lg:inset-0 lg:aspect-auto lg:rounded-none">
-                        <Image
-                          src={v.image.src as string}
-                          alt={v.image.alt}
-                          fill
-                          sizes="(min-width: 1024px) 46vw, 92vw"
-                          className={`img-grade object-cover transition-transform duration-[1.4s] ease-[var(--ease-out-expo)] ${open ? "scale-100" : "scale-[1.14]"}`}
-                        />
-                        <span aria-hidden className="absolute inset-0 hidden bg-gradient-to-t from-ink/95 via-ink/55 to-transparent lg:block" />
+                    {/* desktop: the picture takes the room above, the words sit under it rather than over it */}
+                    <div className="v-panel-in lg:flex lg:flex-col">
+                      <div className="relative aspect-[4/3] overflow-hidden rounded-[2px] lg:aspect-auto lg:min-h-0 lg:flex-1 lg:rounded-none">
+                        <WholePicture src={v.image.src as string} alt={v.image.alt} sizes="(min-width: 1024px) 46vw, 92vw" />
                       </div>
-                      <div className="pb-6 pt-4 lg:absolute lg:inset-x-0 lg:bottom-0 lg:p-8">
+                      <div className="pb-6 pt-4 lg:px-8 lg:pb-4 lg:pt-5">
                         <p aria-hidden className="t-micro hidden text-yellow-400 lg:block">
                           {v.brand}
                           {here ? " · You are here" : ""}
@@ -238,7 +245,7 @@ function VerticalsFlat({ items }: { items: Vertical[] }) {
             {items.map((v, i) =>
               i === pair.cur || i === pair.prev ? (
                 <div key={v.id} className={`absolute inset-0 ${i === pair.cur ? "z-[1] [animation:wipe-in_.8s_var(--ease-out-expo)_both]" : ""}`}>
-                  <Image src={v.image.src as string} alt={i === pair.cur ? v.image.alt : ""} fill sizes="(min-width: 1024px) 54vw, 92vw" className="img-grade object-cover" />
+                  <WholePicture src={v.image.src as string} alt={i === pair.cur ? v.image.alt : ""} sizes="(min-width: 1024px) 54vw, 92vw" />
                 </div>
               ) : null,
             )}

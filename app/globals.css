@@ -503,7 +503,7 @@ em.accent {
   .v-deck {
     container-type: inline-size;
     position: relative;
-    height: clamp(500px, 68svh, 600px);
+    height: clamp(560px, 76svh, 660px);
     overflow: hidden;
     border-radius: 3px;
     background: var(--color-paper);

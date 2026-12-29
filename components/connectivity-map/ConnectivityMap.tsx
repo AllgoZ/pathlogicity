@@ -207,7 +207,7 @@ export function ConnectivityMap({ destinations }: { destinations: Destination[] 
                 {m}
               </span>
               <span className="t-micro ml-auto text-right text-steel-500">
-                {m === "road" ? "NH 648 · NH 48 · STRR" : m === "rail" ? "6 sidings · Dodbele 3.5 km" : m === "air" ? "Kempegowda Int'l · 55 km" : "Mangalore · Chennai"}
+                {m === "road" ? "NH 648 · NH 48 · STRR" : m === "rail" ? "6 sidings · Dodbele ~3.5 km" : m === "air" ? "Kempegowda Int'l · ~55 km" : "Mangalore · Chennai"}
               </span>
             </li>
           ))}
@@ -383,7 +383,7 @@ export function ConnectivityMap({ destinations }: { destinations: Destination[] 
                         <span className="block truncate text-[0.9375rem] font-bold text-ink">{d.name}</span>
                         {d.subtitle ? <span className={`block text-[0.8125rem] ${on ? "text-ink/75" : "text-steel-500"}`}>{d.subtitle}</span> : null}
                       </span>
-                      <span className={`tnum shrink-0 text-[0.9375rem] font-bold ${on ? "text-ink" : "text-indigo-700"}`}>{d.distanceKm !== null ? `${d.distanceKm} km` : ""}</span>
+                      <span className={`tnum shrink-0 text-[0.9375rem] font-bold ${on ? "text-ink" : "text-indigo-700"}`}>{d.distanceKm !== null ? `~${d.distanceKm} km` : ""}</span>
                     </button>
                   </li>
                 );
@@ -443,7 +443,7 @@ function Row({ k, v }: { k: string; v: string | null }) {
   return (
     <div>
       <dt className="t-micro text-steel-500">{k}</dt>
-      <dd className="mt-1 text-[0.875rem] font-semibold capitalize text-ink">{v}</dd>
+      <dd className="mt-1 text-[0.875rem] font-semibold text-ink first-letter:uppercase">{v}</dd>
     </div>
   );
 }

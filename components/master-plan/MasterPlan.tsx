@@ -87,7 +87,7 @@ export function MasterPlan({ zones }: { zones: Zone[] }) {
   const enter = (id: string) => setHover(id);
 
   return (
-    <section ref={section} id="explore" data-stage="explore" aria-labelledby="explore-title" className="relative overflow-hidden bg-stone section-pad">
+    <section ref={section} id="explore" data-stage="explore" aria-labelledby="explore-title" className="relative overflow-clip bg-stone section-pad">
       <div className="shell relative grid-12 gap-y-8">
         <SectionHeader
           className="col-span-4 sm:col-span-8 lg:col-span-7"
@@ -139,7 +139,7 @@ export function MasterPlan({ zones }: { zones: Zone[] }) {
         {/* The official drawing. Desktop: its width follows the window's height, so the whole plan stays on screen
             under the header and the zone list, and the zone card sits beside it instead of on top of it */}
         <div className="mt-4 lg:flex lg:items-start lg:gap-4" style={{ "--plan-ratio": W / H } as CSSProperties}>
-          <div ref={planWrap} className="card relative overflow-hidden lg:min-w-0 lg:flex-[0_1_max(34rem,calc((100svh_-_14rem)*var(--plan-ratio)))]">
+          <div ref={planWrap} className="card relative overflow-hidden lg:sticky lg:top-28 lg:min-w-0 lg:flex-[0_1_max(34rem,calc((100svh_-_14rem)*var(--plan-ratio)))]">
             <figure onMouseLeave={() => setHover(null)}>
               <div ref={panner} onScroll={() => !panned && setPanned(true)} className="no-scrollbar max-lg:overflow-x-auto">
               {/* choosing a zone tips the whole plan back, like a table, so the raised block reads in depth */}
@@ -258,6 +258,37 @@ function ZoneHint() {
   );
 }
 
+/** Specification sheets for named buildings: what they share, then each one's size, docks and PDF */
+function Buildings({ data }: { data: NonNullable<Zone["buildings"]> }) {
+  return (
+    <div className="mt-6">
+      <h4 className="t-label text-indigo-700">{data.title}</h4>
+      <dl className="mt-3 border-t border-ink/10">
+        {data.specs.map((s) => (
+          <div key={s.label} className="flex items-baseline justify-between gap-4 border-b border-ink/10 py-2">
+            <dt className="t-micro shrink-0 text-steel-500">{s.label}</dt>
+            <dd className="text-right text-sm font-semibold text-ink">{s.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <ul className="mt-3 grid grid-cols-[repeat(auto-fit,minmax(7.75rem,1fr))] gap-2">
+        {data.units.map((u) => (
+          <li key={u.name} className="flex flex-col border border-ink/10 bg-porcelain p-2.5">
+            <p className="text-sm font-bold text-ink">{u.name}</p>
+            <p className="tnum mt-1 text-[0.8125rem] text-steel-700">{u.area}</p>
+            <p className="tnum text-[0.8125rem] text-steel-700">{u.docks} docks</p>
+            <a href={u.sheet.url} download className="mt-2 flex min-h-11 items-center gap-2 text-sm font-semibold text-indigo-700 underline decoration-yellow-400 decoration-2 underline-offset-4">
+              <Icon name="download" size={16} className="shrink-0" />
+              Spec sheet
+              <span className="sr-only"> for {u.name} (PDF download)</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 function ZonePanel({ zone, onClose }: { zone: Zone; onClose: () => void }) {
   return (
     <div
@@ -287,6 +318,7 @@ function ZonePanel({ zone, onClose }: { zone: Zone; onClose: () => void }) {
             ))}
           </dl>
         ) : null}
+        {zone.buildings ? <Buildings data={zone.buildings} /> : null}
       </div>
       {zone.media.src ? (
         <AssetSlot slot={zone.media.slot} spec={zone.media.spec} ratio="16/7" compact variant={2} label={zone.media.alt} src={zone.media.src} focus="center" sizes="(min-width: 1024px) 30rem, 100vw">

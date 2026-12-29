@@ -3,7 +3,8 @@
  * (reference/Concept Note for Path Logicity.pdf) or the client's live site
  * (pathlogicity.com, re-crawled 2026-10-15). Anything not supplied is
  * null / placeholder and renders as a labelled slot. Do not add facts here
- * without a client source.
+ * without a client source. Client round 17 sources: prompts/clientv6.md, the two
+ * warehouse specification sheets and the brochure (the airport travel time).
  */
 import type {
   Benefit,
@@ -15,6 +16,7 @@ import type {
   HeroScene,
   Initiative,
   Leasing,
+  LegalPage,
   MediaAsset,
   MetricData,
   Milestone,
@@ -28,22 +30,26 @@ import type {
   Zone,
 } from "@/lib/content/types";
 
+/** The client's specification sheets (client round 17), renamed for download. */
+const warehouseSheet = (n: "07" | "17") => ({ label: `Warehouse ${n} Specification Sheet`, url: `/downloads/Path-Logicity-Warehouse-${n}-Specification-Sheet.pdf` });
+
 /** Contact + socials as published on pathlogicity.com (Contact section / footer). */
 export const settings: SiteSettings = {
   leasingName: null,
   phone: "+91 98998 80388",
+  phoneAlt: "+91 94832 09132",
   whatsapp: null,
   email: "mmlp.blr@pathltd.com",
-  brochureUrl: null,
-  datasheetUrl: null,
+  brochureUrl: "/downloads/Path-Logicity-Brochure.pdf",
+  datasheets: [warehouseSheet("07"), warehouseSheet("17")],
   coordinates: null,
   headOffice: ["76, Mall Road, Mhow, Dr. Ambedkar Nagar", "Indore (M.P.) – 453441, India"],
   // client round 15
   siteAddress: ["Path Logicity — Bengaluru MMLP", "Obalapura / Dobbaspet, adjacent to STRR (NH-648)", "Nelamangala Taluk, Bengaluru Rural, Karnataka – 562111"],
+  siteMapUrl: "https://maps.app.goo.gl/oiazpnV54kB3SiqY6",
   socials: [
     { label: "LinkedIn", icon: "linkedin", href: "https://www.linkedin.com/company/path-logicity/" },
     { label: "Instagram", icon: "instagram", href: "https://www.instagram.com/pathlogicity/" },
-    { label: "YouTube", icon: "youtube", href: null },
     { label: "X", icon: "x", href: null },
   ],
 };
@@ -133,6 +139,23 @@ export const zones: Zone[] = [
       { label: "Models", value: "Built-to-Suit, multi-user, cold storage" },
       { label: "Built for", value: "FMCG, automotive, pharma, e-commerce" },
     ],
+    // From the client's two specification sheets (29.05.2025). Only what both sheets state is listed as common to them.
+    // Neither sheet gives power backup, ESFR sprinklers or a dock-to-area ratio, so none is claimed.
+    buildings: {
+      title: "Warehouse 07 and 17 specifications",
+      specs: [
+        { label: "Clear height at eave", value: "12 m" },
+        { label: "Floor load", value: "10 T/sq. m" },
+        { label: "Floor flatness", value: "FM2 industrial concrete" },
+        { label: "Docking", value: "Single-side, with dock levellers" },
+        { label: "Fire safety", value: "Hydrant / sprinkler and fire detection systems" },
+        { label: "Power", value: "3-phase 300 kVA supply, solar panel provision" },
+      ],
+      units: [
+        { name: "Warehouse 07", area: "11,454 sq. m", docks: 12, sheet: warehouseSheet("07") },
+        { name: "Warehouse 17", area: "23,848.70 sq. m", docks: 25, sheet: warehouseSheet("17") },
+      ],
+    },
     media: { slot: "Warehousing", spec: "Site photograph · 3:2", src: "/client/warehouse-7-wide.webp", alt: "Warehouse 7, with yellow, green and blue wall panels, ringed by an access road and trees", credit: "Warehouse 7" },
   },
   {
@@ -455,7 +478,7 @@ export const destinations: Destination[] = [
   { id: "strr", name: "STRR", subtitle: "4-lane Satellite Town Ring Road · south-west", mode: "road", kind: "corridor", level: "region", distanceKm: null, durationText: null, note: null },
   { id: "sidings", name: "6 Railway Sidings", subtitle: "On-site rail terminal", mode: "rail", kind: "onsite", level: "site", distanceKm: null, durationText: null, note: "~40 acres dedicated to a state-of-the-art rail terminal" },
   { id: "dodbele", name: "Dodbele Railway Station", subtitle: "Nearest railway station", mode: "rail", kind: "destination", level: "region", distanceKm: 3.5, durationText: null, note: null },
-  { id: "kia", name: "Kempegowda International Airport", subtitle: "Bengaluru", mode: "air", kind: "destination", level: "region", distanceKm: 55, durationText: null, note: null },
+  { id: "kia", name: "Kempegowda International Airport", subtitle: "Bengaluru", mode: "air", kind: "destination", level: "region", distanceKm: 55, durationText: "~55 min", note: null },
   { id: "mangalore", name: "Mangalore Port", subtitle: "Port", mode: "port", kind: "destination", level: "india", distanceKm: 339, durationText: null, note: null },
   { id: "chennai", name: "Chennai Port", subtitle: "Port", mode: "port", kind: "destination", level: "india", distanceKm: 376, durationText: null, note: null },
 ];
@@ -507,11 +530,11 @@ export const sustainability = {
   headline: ["Moving Business Forward,", "*Responsibly.*"],
   certification: { body: "IGBC", level: "Platinum", type: "Pre-Certification" },
   initiatives: [
-    { id: "solar", icon: "solar", name: "Solar Energy", text: null, metric: null },
-    { id: "rain", icon: "rain", name: "Rainwater Harvesting", text: null, metric: null },
-    { id: "waste", icon: "waste", name: "Waste Management", text: null, metric: null },
-    { id: "ev", icon: "ev", name: "EV Infrastructure", text: null, metric: null },
-    { id: "efficiency", icon: "efficiency", name: "Resource Efficiency", text: null, metric: null },
+    { id: "solar", icon: "solar", name: "Solar Energy", text: "Rooftop solar-ready Grade-A structures powering cleaner, lower-carbon warehouse operations.", metric: null },
+    { id: "rain", icon: "rain", name: "Rainwater Harvesting", text: "Integrated water capture and recharge systems engineered for responsible campus-wide water stewardship.", metric: null },
+    { id: "waste", icon: "waste", name: "Waste Management", text: "Structured recycling and circular waste protocols designed to minimize operational landfill impact.", metric: null },
+    { id: "ev", icon: "ev", name: "EV Infrastructure", text: "Dedicated charging bays for commercial delivery fleets and internal material-handling vehicles supporting low-emission logistics.", metric: null },
+    { id: "efficiency", icon: "efficiency", name: "Resource Efficiency", text: "GRIHA-compliant green architecture, natural daylighting, and road-to-rail modal shift built to help tenants meet Scope 3 ESG targets.", metric: null },
   ] satisfies Initiative[],
   story: ["More efficient infrastructure", "Smarter logistics", "More sustainable growth"],
   media: { slot: "Sustainability Imagery", spec: "Solar / green spaces on site · 4:5", src: "/client/image-1729245154858.webp", alt: "Render of warehouses with rooftop solar and green belts" } satisfies MediaAsset,
@@ -568,6 +591,16 @@ export const news: NewsItem[] = [
 
 /** Blog posts. Empty until the client publishes real articles — never invent any. */
 export const blogs: BlogPost[] = [];
+
+/** The client's privacy policy summary (client round 17), word for word. No Terms of Use has been supplied. */
+export const privacy: LegalPage = {
+  sections: [
+    { heading: "Information We Collect", text: "Name, company name, business email, phone number, industry sector, and space requirements submitted voluntarily through our enquiry forms." },
+    { heading: "How We Use It", text: "Strictly to process leasing enquiries, schedule site walkthroughs, share requested datasheets, and communicate project updates." },
+    { heading: "Data Protection & Retention", text: "Information is stored securely and accessed only by authorized Path Logicity / PATH India Ltd. commercial personnel. We do not sell or rent user data to third parties." },
+    { heading: "Your Rights", text: "You may request access to, correction of, or deletion of your submitted contact details at any time by writing to mmlp.blr@pathltd.com." },
+  ],
+};
 
 export const enquiry = {
   headline: ["Let's Build", "Your", "*Logistics*", "Advantage"],

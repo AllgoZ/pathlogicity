@@ -67,10 +67,11 @@ export function Footer({ navigation, settings }: { navigation: NavItem[]; settin
           <div className="mt-5 space-y-2 text-[0.9375rem] text-paper/85">
             {settings.leasingName ? <p>{settings.leasingName}</p> : null}
             <p>{settings.phone ? <a href={telHref(settings.phone)} className="hover:text-paper">{settings.phone}</a> : <ContentSlot tone="dark">Phone</ContentSlot>}</p>
+            {settings.phoneAlt ? <p><a href={telHref(settings.phoneAlt)} className="hover:text-paper">{settings.phoneAlt}</a></p> : null}
             <p>{settings.email ? <a href={`mailto:${settings.email}`} className="hover:text-paper">{settings.email}</a> : <ContentSlot tone="dark">Email</ContentSlot>}</p>
             {[
-              { label: "Project site", lines: settings.siteAddress },
-              { label: "Registered Head Office", lines: settings.headOffice },
+              { label: "Project site", lines: settings.siteAddress, map: settings.siteMapUrl },
+              { label: "Registered Head Office", lines: settings.headOffice, map: null },
             ].map((o) =>
               o.lines ? (
                 <address key={o.label} className="pt-2 not-italic leading-relaxed text-paper/70">
@@ -80,6 +81,12 @@ export function Footer({ navigation, settings }: { navigation: NavItem[]; settin
                       {l}
                     </span>
                   ))}
+                  {o.map ? (
+                    <a href={o.map} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block py-1 text-paper underline decoration-yellow-400 underline-offset-4">
+                      View on Google Maps
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  ) : null}
                 </address>
               ) : null,
             )}
@@ -116,10 +123,13 @@ export function Footer({ navigation, settings }: { navigation: NavItem[]; settin
         <div className="shell flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
           <p className="t-micro text-paper/60">
-            © {new Date().getFullYear()} PATH India Ltd.
+            © {new Date().getFullYear()} PATH India Ltd. ·{" "}
+            <Link href="/privacy-policy" className="inline-block py-1 text-paper/85 underline underline-offset-4 hover:text-paper">
+              Privacy Policy
+            </Link>
             <span className="slot-annotation">
               {" "}
-              · <ContentSlot tone="dark">Privacy</ContentSlot> · <ContentSlot tone="dark">Terms</ContentSlot>
+              · <ContentSlot tone="dark">Terms</ContentSlot>
             </span>
           </p>
           <div className="flex gap-2">

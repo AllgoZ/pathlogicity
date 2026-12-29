@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     default: "Path Logicity — India's Largest Multimodal Logistics Hub · Dobbaspet, Bengaluru",
     template: "%s · Path Logicity",
   },
-  description: "A connected logistics ecosystem at Dobbaspet, Bengaluru, built to move businesses faster.",
+  description: "India’s largest integrated Multimodal Logistics Park Ecosystem on NH-648 (STRR) at Dobbaspet, Bengaluru to move enterprise supply chains faster.",
 };
 
 export const viewport: Viewport = {

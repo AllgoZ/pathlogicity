@@ -118,7 +118,20 @@ export interface Zone {
   text: string;
   /** key facts listed under the description; only for zones the client gave figures or uses for */
   specs?: { label: string; value: string }[];
+  /** specification sheets for named buildings in this zone (client round 17) */
+  buildings?: {
+    title: string;
+    /** what every building listed has in common */
+    specs: { label: string; value: string }[];
+    units: { name: string; area: string; docks: number; sheet: Download }[];
+  };
   media: MediaAsset;
+}
+
+/** A file the visitor can download, with the words that name it */
+export interface Download {
+  label: string;
+  url: string;
 }
 
 export type MilestoneStatus = "completed" | "in-progress" | "upcoming";
@@ -173,16 +186,20 @@ export interface NewsItem {
 export interface SiteSettings {
   leasingName: string | null;
   phone: string | null;
+  /** a second number, shown beside `phone`; call buttons dial `phone` */
+  phoneAlt: string | null;
   whatsapp: string | null;
   email: string | null;
   brochureUrl: string | null;
-  /** the infrastructure datasheet, a PDF of its own beside the brochure */
-  datasheetUrl: string | null;
+  /** the specification sheets, listed beside the brochure */
+  datasheets: Download[];
   /** Only rendered when verified — never fabricated */
   coordinates: { lat: number; lng: number } | null;
   /** Registered head office and project site, as given by the client */
   headOffice: string[] | null;
   siteAddress: string[] | null;
+  /** the client's map pin for the project site */
+  siteMapUrl: string | null;
   socials: { label: string; icon: IconName; href: string | null }[];
 }
 
@@ -207,6 +224,11 @@ export interface BlogPost {
   readMinutes: number | null;
   href: string;
   image: MediaAsset;
+}
+
+/** A legal page (the privacy policy): an optional lead and headed paragraphs, as the client wrote them */
+export interface LegalPage {
+  sections: { heading: string; text: string }[];
 }
 
 /** An amenity panel (Concept Note: Logicity Advantage → Amenities). `image` stays null until a real site photograph is supplied. */

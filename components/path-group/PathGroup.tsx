@@ -18,16 +18,15 @@ export function PathGroup({ data, standalone = false, legacy = true }: { data: H
         </h2>
       </div>
 
-      {/* Infrastructure photography with the group's numbers on a glass strip */}
+      {/* Infrastructure photography, then the group's numbers under it. The frame is kept close to the picture's own shape
+          and the picture does not zoom or drift (the client found it over-zoomed), so the whole building stays in view */}
       <div id="highlight" className="shell mt-12 lg:mt-16">
-        <div className="relative overflow-hidden rounded-[2px] shadow-[var(--shadow-card)]">
-          <AssetSlot slot={data.photo.slot} spec={data.photo.spec} ratio="21/9" id="05" variant={3} className="min-h-[260px] w-full lg:min-h-[500px]" label={data.photo.alt} src={data.photo.src} focus="center 68%" sizes="(min-width: 1600px) 1600px, 100vw" />
-          {data.photo.credit ? <p className="t-micro absolute right-3 top-3 z-10 bg-midnight/70 px-2.5 py-1 text-paper backdrop-blur-md">{data.photo.credit}</p> : null}
-          <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-2/3 bg-gradient-to-t from-ink/55 via-ink/10 to-transparent lg:block" />
-          <Reveal
-            className="grid grid-cols-2 bg-paper text-ink lg:absolute lg:inset-x-6 lg:bottom-6 lg:grid-cols-4 lg:rounded-[2px] lg:bg-paper/92 lg:shadow-[var(--shadow-card)] lg:backdrop-blur-xl"
-            stagger={0.1}
-          >
+        <div className="overflow-hidden rounded-[2px] shadow-[var(--shadow-card)]">
+          <div className="relative">
+            <AssetSlot slot={data.photo.slot} spec={data.photo.spec} id="05" variant={3} reveal={false} className="aspect-[4/3] w-full sm:aspect-[16/10] lg:aspect-[16/9]" label={data.photo.alt} src={data.photo.src} focus="center 70%" sizes="(min-width: 1600px) 1600px, 100vw" />
+            {data.photo.credit ? <p className="t-micro absolute right-3 top-3 z-10 bg-midnight/70 px-2.5 py-1 text-paper backdrop-blur-md">{data.photo.credit}</p> : null}
+          </div>
+          <Reveal className="grid grid-cols-2 bg-paper text-ink lg:grid-cols-4" stagger={0.1}>
             {data.metrics.map((m, i) => (
               <div key={m.unit} className={`px-5 py-7 lg:px-8 lg:py-8 ${i % 2 === 1 ? "border-l border-ink/10" : ""} ${i > 1 ? "border-t border-ink/10 lg:border-t-0" : ""} ${i === 2 ? "lg:border-l" : ""}`}>
                 <Metric data={m} size="l" valueClassName="text-indigo-700" />

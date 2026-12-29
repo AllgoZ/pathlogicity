@@ -3,7 +3,7 @@
 > Living status document. **Update the "Status" and "Change log" sections whenever work lands**
 > (newest first). How the system works is in [`ARCHITECTURE.md`](./ARCHITECTURE.md).
 > Starting a new chat? Read [`../HANDOVER.md`](../HANDOVER.md) first: it says where the work stopped.
-> **Last updated: 2026-12-25.** Round 15 (client document) and its follow-ups are on `main`. See the change log and `docs/NEEDS-INPUT-ROUND-15.md`.
+> **Last updated: 2026-12-29.** Round 17 (client answers and files, and the verticals picture fix) is on `main`. See the change log and `docs/NEEDS-INPUT-ROUND-15.md`.
 
 ---
 
@@ -11,7 +11,7 @@
 
 | Item | State |
 |---|---|
-| Homepage | **Rounds up to 15 are on `main`**: light theme, Manrope + Inter, a four-picture hero, the interactive official master plan (§03, §06.1, §09), nine amenities, the India map with 35 locations, the route spine. Section order: ARCHITECTURE §8 |
+| Homepage | **Rounds up to 16 are on `main`**: light theme, Manrope + Inter, a four-picture hero, the interactive official master plan (§03, §06.1, §09), nine amenities, the India map with 35 locations, the route spine. Section order: ARCHITECTURE §8 |
 | Inner pages | **Built:** `/path-group`, `/logicity-advantage`, `/sustainability`, `/site-tour`, `/news`, `/blogs` (each a `PageHero` plus the homepage sections). Blogs shows a designed empty state until real posts exist |
 | Enquiry form | Wired to `POST /api/enquiry`. **Needs `ENQUIRY_WEBHOOK_URL`** (e.g. in Vercel) or production shows a call/email fallback instead of sending |
 | Parked by decision | **Constra** project-status content (the viewer is built; the footage is not on the site) |
@@ -19,6 +19,8 @@
 | Client round 5 | **Done and on `main`**: plan in `docs/PLAN-CLIENT-ROUND-5.md`, audit in `docs/AUDIT-CLIENT-ROUND-5.md`. Warehouse 17 photo and the Constra URL are in; still waiting on the Constra figures and collateral links (see §4) |
 | Client round 6 | **Implemented, on `main`** (2026-10-30): section numbers removed (main sections show their name only; sub-sections and item counters show a bullet), PATH Group **not** moved (client: "skip for now"), larger PATH Group images from pathltd.com, site yellow now the map's `#FFCA00`. Plan and what shipped: `docs/PLAN-CLIENT-ROUND-6.md` |
 | Client round 7 | **Implemented, on `main`** (2026-11-04): tab icon, Path Group tab last, darker dropdown text, verticals heading "PATH Group", Renders before it and renamed "Path Logicity, in renders", new Highway Construction and Road Engineering photos, CSR tab (empty), hero cursor fix, 400-acre previews autoplay, 5.2 Mn sq. ft. total warehousing area, authorities = NHLML + Bengaluru MMLP. Plan, questions and image audit: `docs/PLAN-CLIENT-ROUND-7.md` |
+| Round 17 | **Implemented, on `main`** (2026-12-29): spec sheets and brochure, sustainability text, privacy policy, second number, map link; PATH Group pictures shown whole. Plan and questions: `docs/PLAN-CLIENT-ROUND-17.md` |
+| Round 16 | **Done as far as the material allows, on `main`** (2026-12-28): three of nine points done, one partly, five waiting on material. Plan: `docs/PLAN-CLIENT-ROUND-16.md`; summary: `docs/STATUS-CHECK-2026-12-28.md` |
 | Round 15 | **Implemented, on `main`** (2026-12-25). Plan: `docs/PLAN-CLIENT-ROUND-15.md`; waiting on the client: `docs/NEEDS-INPUT-ROUND-15.md` (newer than the list in §4, whose item 27 on the METRANS picture is now closed) |
 | Round 14 | **Implemented, on `main`** (2026-12-23). Plan and questions: `docs/PLAN-CLIENT-ROUND-14.md` |
 | Round 13 | **Implemented, on `main`** (2026-12-21, client feedback v5, plus follow-ups). Four items still wait on the client. Plan, results and questions: `docs/PLAN-CLIENT-ROUND-13.md` |
@@ -30,8 +32,8 @@
 | Hero redesign (round 6, superseded by round 8) | **Implemented, on `main`** (2026-10-30, client: "hero is plain, make it interactive"): see `docs/PLAN-HERO-REDESIGN.md` and ARCHITECTURE M23. Desktop and phone; **not yet tried on a physical device** |
 | Pull request | PR #1 (round 2) was merged earlier. Round 4 went to `main` by fast-forward/merge, with no PR |
 | Uncommitted | Run `git status`; the root `HANDOVER.md` says what was left out and why |
-| Quality | Round 15: typecheck and build pass; Lighthouse accessibility / best practices / SEO **100** on `/`, `/path-group`, `/logicity-advantage`, `/sustainability` (performance not run). Earlier: round 13 follow-ups: typecheck and build only (the user tests in the browser). Round 13: typecheck clean, build passes, no sideways overflow at 320–1440px (Chromium), **Lighthouse not re-run**. Last Lighthouse (round 11): accessibility / best practices / SEO **100** on `/`, `/sustainability`, `/path-group`, `/logicity-advantage` · CLS 0 · performance on `/`, round 11, two runs: desktop 75 and 96, mobile 67 and 68 (not compared side by side; round 10 recorded ~90 and ~46) · no sideways overflow at 320–1440px (Chromium) |
-| Browsers | Rounds 10 to 15 checked in Chromium only. Firefox and WebKit were last checked in round 4. **No physical-device pass yet** |
+| Quality | Round 16 and the ATM picture: typecheck and build pass, Chromium checks; Lighthouse not re-run. Round 15: typecheck and build pass; Lighthouse accessibility / best practices / SEO **100** on `/`, `/path-group`, `/logicity-advantage`, `/sustainability` (performance not run). Earlier: round 13 follow-ups: typecheck and build only (the user tests in the browser). Round 13: typecheck clean, build passes, no sideways overflow at 320–1440px (Chromium), **Lighthouse not re-run**. Last Lighthouse (round 11): accessibility / best practices / SEO **100** on `/`, `/sustainability`, `/path-group`, `/logicity-advantage` · CLS 0 · performance on `/`, round 11, two runs: desktop 75 and 96, mobile 67 and 68 (not compared side by side; round 10 recorded ~90 and ~46) · no sideways overflow at 320–1440px (Chromium) |
+| Browsers | Rounds 10 to 16 checked in Chromium only. Firefox and WebKit were last checked in round 4. **No physical-device pass yet** |
 
 ---
 
@@ -62,10 +64,10 @@ npm run typecheck
 | A headline accent word | Wrap it in `*asterisks*` in the content string (rendered by `lib/accent.tsx`, colour only) |
 | Colours, type scale, utilities | `app/globals.css` (`@theme` + `@utility`) |
 | Hero pictures (round 12) | `hero.scenes` in `content/home.ts`: picture, label, tag ("Render" / "Illustrative image") and crop (`focus`: desktop, phone). `DWELL_FIRST` / `DWELL` / `FADE` in `hero/Hero.tsx` |
-| Round 11 sections | `advantage/EcosystemBuilder.tsx` (`STEP`, `WHOLE`) · `sustainability/BusinessValue.tsx` + `HubSchematic.tsx` (`STEP`, `WHOLE`; the drawing) · `path-group/TrackRecord.tsx` (`DWELL`) |
+| Round 11 sections | `advantage/EcosystemBuilder.tsx` (`STEP`, `WHOLE`) · `sustainability/BusinessValue.tsx` + `HubSchematic.tsx` (`STEP`, `WHOLE`; the drawing) (`path-group/TrackRecord.tsx` is unused since round 16) |
 | Hero image / copy | `hero` in `content/home.ts`: `video.poster` = `/client/hero-v4.webp` (2560 px, from `reference/images/hero2.png`); set `video.src` for a film (it plays only while the hub picture shows). Headline lines are set as two rows and `*word*` is gold; timings are the `animation-delay`s in `Hero.tsx` (`INTRO`, `ROW_STEP`) and the `hero-*` block of `globals.css`. The round 8 pencil layer (`hero-v4-sketch.webp`, `scripts/make-hero-sketch.py`) is no longer used by the hero |
 | Fonts and type scale | `app/layout.tsx` (Manrope + Inter) · `@utility t-*` in `app/globals.css` · `ui/Metric.tsx` sizes |
-| PATH Group verticals, About, figures | `pathGroup` in `content/home.ts` (`verticals`, `about`, `metrics`); images and sources in `public/client/path-group/` |
+| PATH Group verticals, About, figures | `pathGroup` in `content/home.ts` (`verticals`, `metrics`; `about`, `story` and `sectors` are kept but not shown); images and sources in `public/client/path-group/` |
 | Leased / available space and Constra links | `leasing` and `constra` in `content/home.ts`, shown by `project-status/SpaceAvailability.tsx` |
 | Scale previews (open one at a time on scroll) | `components/stats/ScaleIndex.tsx` (the `ScrollTrigger.create` pin: `end` = pin length, `sync` = which preview is open at which progress) |
 | Renders stage | `components/gallery/RendersGallery.tsx`; the stops are `renders` in `content/home.ts` (`src` + `sketch`). New render: add it to `RENDERS` in `scripts/make-render-sketches.py`, run it, point `sketch` at the file |
@@ -81,7 +83,8 @@ npm run typecheck
 | The hub map ("One hub. Every route.") | `components/advantage/HubOpener.tsx`: `JOURNEYS` (which link feeds which), `IN` / `HANDLE` / `OUT` / `REST` (timing), `SPOTS`, `TONE` |
 | The India map (PM Gati Shakti) | locations in `gatiShakti.mmlps` (`content/home.ts`); `components/advantage/GatiShaktiMap.tsx` (`PORTS`, `REACH_LINES`, `DWELL`); the outline is `advantage/indiaOutline.ts`, generated by `scripts/generate-india-map.py` |
 | Pictures on the Scale rows | `scale.nodes[].image` and `imageNote` (the corner label) in `content/home.ts`; the location one is `/client/location-dobbaspet.webp` |
-| Addresses, brochure button, social links | `settings` in `content/home.ts` (`headOffice`, `siteAddress`, `brochureUrl`, `socials`) |
+| Addresses, download buttons, social links | `settings` in `content/home.ts` (`headOffice`, `siteAddress`, `brochureUrl`, `datasheetUrl`, `socials`) |
+| Zone specification lists (§03 cards) | `zones[].specs` in `content/home.ts` |
 | Zone zoom levels / tour order (§09) | `ZOOM` and `TOUR` in `components/site-tour/SiteTourPreview.tsx` |
 | Map routes / pins (§07) | `components/connectivity-map/mapGeometry.ts` (pixel space of `public/client/345.webp`, 1320×1232) |
 | Amenities and their photos | `amenities` in `content/home.ts`; files and licences in `public/client/amenities/` (+ `CREDITS.md`) |
@@ -109,12 +112,12 @@ drop.
 | 1 | **Enquiry destination** — where leads should go (CRM, email relay, automation webhook) | `ENQUIRY_WEBHOOK_URL` in the host environment |
 | 2 | **Constra collaterals**: timelapse, drone and progress photos with dates (parked; round 15 replaced the Lorem ipsum milestones with the client's four entries). The Constra project holds about 12 edited comparison and aerial MP4s per capture round; confirm which may be published | `public/constra/` → `milestones` |
 | 3 | **Confirm the official-plan zone mapping** — we read the legend as: Warehousing = warehouse + transit warehouse; Rail Terminal = railway terminal; Dry Port/ICD = CFS shed; Commercial = commercial area; Yards = open warehouse + surface parking; Roads; Green. A wrong mapping would mislabel the drawing | `ZONES` in `scripts/generate-plan-zones.py` |
-| 4 | **PATH Group figures**: now the client's round-5 numbers (31 years · 18 states · 6,500 lane km · ~6,000 workforce); pathltd.com itself lists 30 / 18 / 6,100. The new "track record" strip (45 toll plazas, 30 wayside amenities, 26 EPC …) and the About text were taken from pathltd.com on 2026-10-22: **confirm them**, and the "more than three decades" wording | `pathGroup.metrics`, `pathGroup.about` |
+| 4 | **PATH Group figures**: now the client's round-5 numbers (31 years · 18 states · 6,500 lane km · ~6,000 workforce); pathltd.com itself lists 30 / 18 / 6,100. The "track record" strip and the About text (from pathltd.com) are not shown since round 16; confirm them only if the block comes back. Also confirm the "more than three decades" wording | `pathGroup.metrics`, `pathGroup.about` |
 | 5 | **Confirm IGBC Platinum Pre-Certification** (their site lists *GRIHA*, and the round 15 copy says *GRIHA-compliant*) | `sustainability.certification` |
-| 6 | **Real photographs for the amenities** (six cards use stock: Food, Crèche, Dispensary, EV, Fuel, ATM) and for the **Commercial / Yards / Roads** zones | `amenities[].image`, `zones[].media.src` |
-| 7 | Leasing contact name, **WhatsApp number**, **brochure PDF** | `settings` |
-| 8 | YouTube and X links | `settings.socials` |
-| 9 | Privacy notice and terms pages; consent wording for the form | Footer + `EnquiryForm` |
+| 6 | **Real photographs for the amenities** (five cards use stock: Food, Crèche, Dispensary, EV, Fuel; ATM uses a user-supplied picture of unconfirmed source) and for the **Commercial / Yards / Roads** zones | `amenities[].image`, `zones[].media.src` |
+| 7 | Leasing contact name, **WhatsApp number** | `settings` |
+| 8 | X link (YouTube removed in round 17) | `settings.socials` |
+| 9 | Terms of Use page (the privacy policy is live since round 17) | Footer + a page beside `app/privacy-policy` |
 | 10 | Milestone dates (01, 03), "last updated" date, two news dates, and **years for the PATH Group timeline** | `milestones`, `statusLastUpdated`, `news`, `pathGroup.evolution[].year` |
 | 11 | Verified site coordinates (hero HUD, directions) | `settings.coordinates` |
 | 12 | Sustainability initiative details / metrics | `sustainability.initiatives[]` |
@@ -132,6 +135,8 @@ drop.
 | 17 | ~~Footer address~~ — **closed in round 15**: project site and Registered Head Office are both shown | `settings.headOffice`, `settings.siteAddress` |
 | 26 | **Round 13**: whether Project status is where the Warehouse 7 picture was meant to go; which Rail Terminal / Warehouse section becomes its own page, and its content; which sections need more text; the Logicity 360 link or content; whether `masterplan.png` is the "latest map"; approval of the India boundary; the renders' "additional components" | `docs/PLAN-CLIENT-ROUND-13.md` §3 |
 | 28 | **Round 15**: warehouse technical specifications, brochure PDF, Privacy and Terms text, YouTube link, project site pin, transit hours, ATM picture rights, sixth growth point; GRIHA or IGBC; the "real-time" wording; picture rights; a Google Earth export with Google's credit line | `docs/NEEDS-INPUT-ROUND-15.md` |
+| 29 | **Round 16**: is the whole About PATH section to go; figures for Yards, Roads and Green Infrastructure; inventory data | `docs/PLAN-CLIENT-ROUND-16.md` §4 |
+| 30 | **Round 17**: which master plan is current; is the brochure final, given where it differs from the site; other transit hours; Terms text; sixth growth point | `docs/PLAN-CLIENT-ROUND-17.md` §3–4 |
 | 27 | ~~METRANS rail photograph~~ — **removed in round 15**. The new picture (`rail-icd.webp`) still needs its source and permission confirmed | `renders` in `content/home.ts`; `public/client/MANIFEST.md` |
 | 25 | **Round 11 / 12**: is there a real aerial or drone film for the hero, and an airport or port picture for "Air and ports" (it is one composite, `main.webp`)? | `hero.scenes`, `hero.video.src` |
 
@@ -187,6 +192,8 @@ drop.
 
 | Date | Change |
 |---|---|
+| 2026-12-29 | **Pictures no longer over-zoomed** (user): the verticals slats and Browse by name show each picture whole over a blurred copy of itself; the deck is taller (`.v-deck`); the PATH Group banner figures moved below the Warehouse 7 picture. Checked in Chromium at 390 to 1920 wide; Lighthouse a11y / best practices / SEO 100 on `/` and `/path-group` |
+| 2026-12-29 | **Round 17** (`docs/PLAN-CLIENT-ROUND-17.md`): Warehouse 07 / 17 specifications in the Warehousing card; brochure and two spec sheets for download (`public/downloads/`); five sustainability texts; `/privacy-policy`; second phone number; Google Maps link; YouTube removed; airport ~55 min; search description and distance `~` fixed. Type check, build, Chromium at 1440 / 390 / 320, Lighthouse a11y / best practices / SEO 100 on five pages |
 | 2026-12-28 | **ATM picture replaced** with the one supplied by the user (`amenities/atm-keypad.webp`, 385 px square). Source and permission not confirmed |
 | 2026-12-28 | **Round 16 (nine-point list):** About PATH removed; specification lists on four zone cards; "Coming soon" and the CMS placeholders removed; separate brochure and datasheet links (hidden until the PDFs exist). Type check, build and Chromium at 1440 / 390 / 320. `docs/PLAN-CLIENT-ROUND-16.md` |
 | 2026-12-25 | **Docs checked against the code:** ARCHITECTURE section order, directory list, motion catalogue and asset notes corrected; closed items in this file updated |

@@ -1,6 +1,6 @@
 # Start here: handover for a new chat
 
-**As of 2026-12-29.** A short note on where the work stopped. The long-running status and change log are in
+**As of 2026-12-30.** A short note on where the work stopped. The long-running status and change log are in
 [`architecture files/HANDOVER.md`](./architecture%20files/HANDOVER.md).
 
 ## Read in this order
@@ -26,6 +26,8 @@
   Confirm with the client that the whole About PATH section was meant to go.
 - **Follow-up** (`07d7598`): the ATM & Essential Services card uses a picture supplied by the user. Its source and
   permission are not confirmed.
+- **Yards picture** (2026-12-30): the Master plan Yards card uses the user's `reference/images/Aerial Industrial Warehouse Yard.png`
+  (`public/client/zone-yards-v3.webp`). Its source and permission are not confirmed.
 - **Next.js is 16.5.3** (upgraded in `a3ccf7b`).
 - **Left out of the commits on purpose:** a block in `AGENTS.md` about Next.js upgrade reminders (`next dev` adds it),
   `docs/Path_Website.docx` (a copy of `reference/Path_Website.docx`) and `docs/images.jfif` (the source of the ATM

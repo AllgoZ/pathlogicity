@@ -202,7 +202,7 @@ export const zones: Zone[] = [
     name: "Yards",
     short: "Heavy-duty open storage, organized.",
     text: "Dedicated, paved open yards engineered for containers, automobiles, steel, iron, cement, and oversized industrial cargo with streamlined loading access.",
-    media: { slot: "Yards", spec: "Site photograph · 3:2", src: "/client/zone-yards.webp", alt: "Illustrative aerial view of a logistics yard with rows of parked trailers", credit: "Illustrative" },
+    media: { slot: "Yards", spec: "Site photograph · 3:2", src: "/client/zone-yards-v3.webp", alt: "Illustrative aerial view of a paved open yard with stacked pipes and pallets beside a warehouse", credit: "Illustrative" },
   },
   {
     id: "roads",

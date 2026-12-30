@@ -192,6 +192,7 @@ drop.
 
 | Date | Change |
 |---|---|
+| 2026-12-30 | **Yards picture replaced** (user): the Master plan Yards card now shows `zone-yards-v3.webp`, a wide crop of `reference/images/Aerial Industrial Warehouse Yard.png`, still labelled "Illustrative". Source and rights not confirmed. Type check |
 | 2026-12-29 | **Pictures no longer over-zoomed** (user): the verticals slats and Browse by name show each picture whole over a blurred copy of itself; the deck is taller (`.v-deck`); the PATH Group banner figures moved below the Warehouse 7 picture. Checked in Chromium at 390 to 1920 wide; Lighthouse a11y / best practices / SEO 100 on `/` and `/path-group` |
 | 2026-12-29 | **Round 17** (`docs/PLAN-CLIENT-ROUND-17.md`): Warehouse 07 / 17 specifications in the Warehousing card; brochure and two spec sheets for download (`public/downloads/`); five sustainability texts; `/privacy-policy`; second phone number; Google Maps link; YouTube removed; airport ~55 min; search description and distance `~` fixed. Type check, build, Chromium at 1440 / 390 / 320, Lighthouse a11y / best practices / SEO 100 on five pages |
 | 2026-12-28 | **ATM picture replaced** with the one supplied by the user (`amenities/atm-keypad.webp`, 385 px square). Source and permission not confirmed |

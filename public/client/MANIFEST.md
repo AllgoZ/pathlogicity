@@ -99,7 +99,7 @@ Made from the files in `prompts/new images/` (originals copied to `reference/ima
 | `master-plan.webp` | `masterplan.png` | **The current official plan**, 2724×1668 (`scripts/generate-plan-zones.py`) |
 | `master-plan-16x9.webp` | `masterplan.png` | The same, padded to 16:9. Not used now (Warehouse 7 took its place); the plan script still writes it |
 | `warehouse-7.webp` | `warehouse 7.jpeg` | Project status, milestone 01. Cropped to 16:9, 2560×1440 |
-| `zone-yards.webp` | `image-1729245444632.webp` (already here) | Master plan → Yards panel, "Illustrative". Crop of a client render: the trailer yard (2026-12-23; replaced a shipyard photograph of unknown rights) |
+| `zone-yards-v3.webp` | `reference/images/Aerial Industrial Warehouse Yard.png` (supplied by the user, 2026-12-30) | Master plan → Yards panel, "Illustrative". Paved open yard with stacked steel and pallets. A 1254×549 band of the square original (from 120 px down), to fit the 16:7 card. Source and rights not confirmed. Replaced `zone-yards.webp`, a crop of the client render `image-1729245444632.webp` |
 | `zone-commercial.webp` | rawpixel, CC0 — https://www.rawpixel.com/image/5907594/photo-image-public-domain-glass-business | Master plan → Commercial panel, "Illustrative". A glass office building, 1024×683 (2026-12-23) |
 | `legacy-path.webp` | `legacy.jpeg` | Scale → Legacy preview, 1600×1030 |
 | `ecosystem-park.webp` | `eco system.jpeg` | Scale → Ecosystem preview, labelled "Illustrative" |

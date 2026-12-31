@@ -19,11 +19,11 @@ export function PathGroup({ data, standalone = false, legacy = true }: { data: H
       </div>
 
       {/* Infrastructure photography, then the group's numbers under it. The frame is kept close to the picture's own shape
-          and the picture does not zoom or drift (the client found it over-zoomed), so the whole building stays in view */}
+          and the picture does not zoom or drift (the client found it over-zoomed). Phones crop the sides a little so it is not a thin strip */}
       <div id="highlight" className="shell mt-12 lg:mt-16">
         <div className="overflow-hidden rounded-[2px] shadow-[var(--shadow-card)]">
           <div className="relative">
-            <AssetSlot slot={data.photo.slot} spec={data.photo.spec} id="05" variant={3} reveal={false} className="aspect-[4/3] w-full sm:aspect-[16/10] lg:aspect-[16/9]" label={data.photo.alt} src={data.photo.src} focus="center 70%" sizes="(min-width: 1600px) 1600px, 100vw" />
+            <AssetSlot slot={data.photo.slot} spec={data.photo.spec} id="05" variant={3} reveal={false} className="aspect-[16/10] w-full sm:aspect-[1600/649]" label={data.photo.alt} src={data.photo.src} sizes="(min-width: 1600px) 1600px, (min-width: 640px) 100vw, 160vw" />
             {data.photo.credit ? <p className="t-micro absolute right-3 top-3 z-10 bg-midnight/70 px-2.5 py-1 text-paper backdrop-blur-md">{data.photo.credit}</p> : null}
           </div>
           <Reveal className="grid grid-cols-2 bg-paper text-ink lg:grid-cols-4" stagger={0.1}>

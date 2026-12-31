@@ -111,6 +111,11 @@ Made from the files in `prompts/new images/` (originals copied to `reference/ima
 `image-1731136566206.webp` (the earlier plan) is now used only by `scripts/make-render-sketches.py`; `renders-sketch/plan.webp`
 is unused.
 
+## PATH Group banner (2026-12-31)
+| File | What |
+|---|---|
+| `path-group/highway-banner.webp` | `reference/images/warehouse 7v2.jfif` (supplied by the user; a highway despite the file name), 1600×649, q86. The banner above the PATH Group figures, labelled "Illustrative". Where it was taken and the rights are not confirmed. Replaced `warehouse-7-wide.webp` there only |
+
 ## Hero route board (round 11)
 `hero.scenes` in `content/home.ts` reuses files listed above: `hero-v4.webp` (the hub), `image-1729245469753.webp` (Road,
 tagged "Render"), `image-1729245560924.webp` (Rail, "Render") and `main.webp` (Air and Ports, "Illustrative image"; two crops

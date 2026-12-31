@@ -311,13 +311,13 @@ export const pathGroup = {
     ] satisfies MetricData[],
     source: { label: "Read the full overview on pathltd.com", href: "https://www.pathltd.com/about-us/overview/" },
   },
-  /** A highway photograph from the main PATH Group site (client round 5: "preferably a road or highway image"). */
+  /** A highway photograph (client round 5: "preferably a road or highway image"), supplied by the user on 2026-12-31. Where it was taken is not confirmed, so it stays labelled "Illustrative". */
   photo: {
     slot: "PATH Group Photography",
     spec: "Project photograph · 21:9 · ≥2560px wide",
-    src: "/client/warehouse-7-wide.webp",
-    alt: "Warehouse 7, with yellow, green and blue wall panels, ringed by an access road and trees",
-    credit: "Warehouse 7",
+    src: "/client/path-group/highway-banner.webp",
+    alt: "Illustrative aerial view of a divided highway with side carriageways, running through farmland",
+    credit: "Illustrative",
   } satisfies MediaAsset,
   /** PATH Legacy — the group's verticals (pathltd.com → Verticals). Replaces the old four-step timeline. */
   verticals: [

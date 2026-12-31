@@ -10,9 +10,9 @@ type Content = { headline: string[]; copy: string[]; industries: string[] };
 
 /** Final CTA — shared by every page (PDF: "FOOTER for all pages"). The route's destination. */
 export function EnquireBlock({ content, settings }: { content: Content; settings: SiteSettings }) {
-  const actions: { icon: IconName; label: string; value?: string; href: string | null; download?: boolean }[] = [
+  const actions: { icon: IconName; label?: string; value?: string; href: string | null; download?: boolean }[] = [
     { icon: "phone", label: "Call us", value: settings.phone ?? undefined, href: settings.phone ? telHref(settings.phone) : null },
-    ...(settings.phoneAlt ? [{ icon: "phone" as const, label: "Additional number", value: settings.phoneAlt, href: telHref(settings.phoneAlt) }] : []),
+    ...(settings.phoneAlt ? [{ icon: "phone" as const, value: settings.phoneAlt, href: telHref(settings.phoneAlt) }] : []),
     { icon: "mail", label: "Email", value: settings.email ?? undefined, href: settings.email ? `mailto:${settings.email}` : null },
     { icon: "whatsapp", label: "WhatsApp", href: settings.whatsapp ? `https://wa.me/${settings.whatsapp}` : null },
     { icon: "download", label: "Download Park Brochure", href: settings.brochureUrl, download: true },
@@ -53,12 +53,12 @@ export function EnquireBlock({ content, settings }: { content: Content; settings
 
           <ul className="mt-10 border-t border-ink/10">
             {actions.map((a) => (
-              <li key={a.label} className={`border-b border-ink/10 ${a.href ? "" : "slot-annotation"}`}>
+              <li key={a.label ?? a.value} className={`border-b border-ink/10 ${a.href ? "" : "slot-annotation"}`}>
                 {a.href ? (
                   <a href={a.href} download={a.download} className="group flex min-h-16 items-center gap-4 py-3 text-ink">
                     <Icon name={a.icon} size={22} draw className="text-indigo-700" />
                     <span>
-                      <span className="t-micro block text-steel-500">{a.label}</span>
+                      {a.label ? <span className="t-micro block text-steel-500">{a.label}</span> : null}
                       {a.value ? <span className="mt-0.5 block text-[1rem] font-bold">{a.value}</span> : null}
                     </span>
                     <Icon name="arrow-right" size={18} className="arrow-nudge ml-auto text-indigo-700" />
